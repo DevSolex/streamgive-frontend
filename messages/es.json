@@ -605,5 +605,18 @@
     "intro": "Revisa las solicitudes de ONG pendientes. Solo la billetera configurada como <code>ADMIN_ADDRESS</code> de la plataforma puede actuar aquí: aprobar llama al registro en la cadena y guarda la revisión.",
     "connectPrompt": "Conecta la billetera de administración de la plataforma.",
     "retry": "Reintentar"
+  },
+  "WithdrawalHistory": {
+    "title": "Historial de transacciones",
+    "exportCsv": "Exportar CSV",
+    "loading": "Cargando retiros…",
+    "loadError": "No se pudo cargar el historial de retiros. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "empty": "Aún no hay retiros.",
+    "caption": "Historial de retiros, {count, plural, one {# transacción} other {# transacciones}}",
+    "date": "Fecha",
+    "stream": "Flujo",
+    "amount": "Importe",
+    "loadMore": "Cargar más"
   }
 }

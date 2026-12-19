@@ -555,5 +555,18 @@
     "intro": "Examinez les candidatures d'ONG en attente. Seul le portefeuille configuré comme <code>ADMIN_ADDRESS</code> de la plateforme peut agir ici : l'approbation appelle le registre sur la chaîne et enregistre la révision.",
     "connectPrompt": "Connectez le portefeuille d'administration de la plateforme.",
     "retry": "Réessayer"
+  },
+  "WithdrawalHistory": {
+    "title": "Historique des transactions",
+    "exportCsv": "Exporter en CSV",
+    "loading": "Chargement des retraits…",
+    "loadError": "Impossible de charger l'historique des retraits. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "empty": "Aucun retrait pour le moment.",
+    "caption": "Historique des retraits, {count, plural, one {# transaction} other {# transactions}}",
+    "date": "Date",
+    "stream": "Flux",
+    "amount": "Montant",
+    "loadMore": "Voir plus"
   }
 }
