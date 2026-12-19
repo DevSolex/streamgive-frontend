@@ -537,5 +537,17 @@
     "retryMark": "Réessayer de marquer comme approuvée",
     "reviewNote": "Note de révision",
     "noNote": "Aucune note fournie."
+  },
+  "ApplicationQueue": {
+    "statusTabs": "Statut de la candidature",
+    "pending": "En attente",
+    "approved": "Approuvées",
+    "rejected": "Refusées",
+    "loading": "Chargement…",
+    "emptyPending": "Aucune candidature en attente.",
+    "emptyApproved": "Aucune candidature approuvée.",
+    "emptyRejected": "Aucune candidature refusée.",
+    "submitted": "Soumise le {date}",
+    "loadMore": "Voir plus ({shown} sur {total})"
   }
 }

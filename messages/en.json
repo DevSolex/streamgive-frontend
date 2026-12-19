@@ -587,5 +587,17 @@
     "retryMark": "Retry marking approved",
     "reviewNote": "Review note",
     "noNote": "No note provided."
+  },
+  "ApplicationQueue": {
+    "statusTabs": "Application status",
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "loading": "Loading…",
+    "emptyPending": "No pending applications.",
+    "emptyApproved": "No approved applications.",
+    "emptyRejected": "No rejected applications.",
+    "submitted": "Submitted {date}",
+    "loadMore": "Load more ({shown} of {total})"
   }
 }

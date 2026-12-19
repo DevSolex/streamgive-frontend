@@ -587,5 +587,17 @@
     "retryMark": "Reintentar marcar como aprobada",
     "reviewNote": "Nota de revisión",
     "noNote": "No se proporcionó ninguna nota."
+  },
+  "ApplicationQueue": {
+    "statusTabs": "Estado de la solicitud",
+    "pending": "Pendientes",
+    "approved": "Aprobadas",
+    "rejected": "Rechazadas",
+    "loading": "Cargando…",
+    "emptyPending": "No hay solicitudes pendientes.",
+    "emptyApproved": "No hay solicitudes aprobadas.",
+    "emptyRejected": "No hay solicitudes rechazadas.",
+    "submitted": "Enviada el {date}",
+    "loadMore": "Cargar más ({shown} de {total})"
   }
 }

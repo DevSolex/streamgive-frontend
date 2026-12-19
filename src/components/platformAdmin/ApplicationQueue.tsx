@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { ApplicationReviewActions } from '@/components/platformAdmin/ApplicationReviewActions';
 import type { ApplicationStatus } from '@/components/platformAdmin/usePlatformAdminData';
@@ -32,11 +32,22 @@ export function ApplicationQueue({
   review: ReturnType<typeof useApplicationReview>;
 }) {
   const locale = useLocale();
+  const t = useTranslations('ApplicationQueue');
+  const statusLabels = {
+    PENDING: t('pending'),
+    APPROVED: t('approved'),
+    REJECTED: t('rejected'),
+  } as const;
+  const emptyLabels = {
+    PENDING: t('emptyPending'),
+    APPROVED: t('emptyApproved'),
+    REJECTED: t('emptyRejected'),
+  } as const;
 
   return (
     <>
       <div className="mt-8 border-b border-gray-200 dark:border-gray-800">
-        <div role="tablist" aria-label="Application status" className="-mb-px flex space-x-8">
+        <div role="tablist" aria-label={t('statusTabs')} className="-mb-px flex space-x-8">
           {(['PENDING', 'APPROVED', 'REJECTED'] as const).map((status) => (
             <button
               key={status}
@@ -50,7 +61,7 @@ export function ApplicationQueue({
                   : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:text-gray-300'
               }`}
             >
-              {status.charAt(0) + status.slice(1).toLowerCase()}
+              {statusLabels[status]}
             </button>
           ))}
         </div>
@@ -58,14 +69,14 @@ export function ApplicationQueue({
 
         {loading && (
           <p role="status" className="mt-8 text-gray-500 dark:text-gray-400">
-            Loading…
+            {t('loading')}
           </p>
         )}
 
         {error && <p className="mt-8 text-red-600 dark:text-red-400">{error}</p>}
 
         {!loading && !error && applications.length === 0 && (
-          <p className="mt-8 text-gray-600 dark:text-gray-400">No {statusFilter.toLowerCase()} applications.</p>
+          <p className="mt-8 text-gray-600 dark:text-gray-400">{emptyLabels[statusFilter]}</p>
         )}
 
         {!loading && applications.length > 0 && (
@@ -93,11 +104,12 @@ export function ApplicationQueue({
                       <CopyAddressButton address={app.ownerAddress} />
                     </div>
                     <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
-                      Submitted{' '}
-                      {formatDate(app.createdAt, locale, {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
+                      {t('submitted', {
+                        date: formatDate(app.createdAt, locale, {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        }),
                       })}
                     </p>
                   </div>
@@ -117,8 +129,8 @@ export function ApplicationQueue({
               className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:hover:bg-gray-800"
             >
               {loadingMore
-                ? 'Loading…'
-                : `Load more (${applications.length} of ${totalApplications})`}
+                ? t('loading')
+                : t('loadMore', { shown: applications.length, total: totalApplications })}
             </button>
           </div>
         )}
