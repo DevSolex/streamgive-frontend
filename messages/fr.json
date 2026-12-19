@@ -519,5 +519,23 @@
       "reject": "Impossible de rejeter la candidature.",
       "revoke": "Impossible de révoquer l'approbation."
     }
+  },
+  "ApplicationReviewActions": {
+    "noteOptional": "Note de révision (facultatif)",
+    "notePlaceholder": "Pourquoi est-elle approuvée ou refusée ?",
+    "approveConfirm": "Approuver {name} ?",
+    "estimatedFee": "Frais estimés : {fee}.",
+    "working": "Traitement…",
+    "yesApprove": "Oui, approuver",
+    "neverMind": "Annuler",
+    "rejectConfirm": "Refuser cette candidature ?",
+    "yesReject": "Oui, refuser",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "retryNotice": "L'ONG a été vérifiée sur la chaîne, mais n'a pas pu être marquée comme approuvée dans le système.",
+    "retrying": "Nouvelle tentative…",
+    "retryMark": "Réessayer de marquer comme approuvée",
+    "reviewNote": "Note de révision",
+    "noNote": "Aucune note fournie."
   }
 }

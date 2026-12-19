@@ -569,5 +569,23 @@
     ],
     "footerNote": "You can report a concern about an NGO from its profile page.",
     "backToNgos": "Explore verified NGOs"
+  },
+  "ApplicationReviewActions": {
+    "noteOptional": "Review note (optional)",
+    "notePlaceholder": "Why is this approved or rejected?",
+    "approveConfirm": "Approve {name}?",
+    "estimatedFee": "Estimated fee: {fee}.",
+    "working": "Working…",
+    "yesApprove": "Yes, approve",
+    "neverMind": "Never mind",
+    "rejectConfirm": "Reject this application?",
+    "yesReject": "Yes, reject",
+    "approve": "Approve",
+    "reject": "Reject",
+    "retryNotice": "NGO verified on-chain but couldn't mark approved in the system.",
+    "retrying": "Retrying…",
+    "retryMark": "Retry marking approved",
+    "reviewNote": "Review note",
+    "noNote": "No note provided."
   }
 }

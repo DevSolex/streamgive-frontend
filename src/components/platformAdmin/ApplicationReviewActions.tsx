@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import type { NgoApplication } from '@/lib/api';
 import type { ApplicationStatus } from '@/components/platformAdmin/usePlatformAdminData';
 import type { useApplicationReview } from '@/components/platformAdmin/useApplicationReview';
@@ -29,6 +31,7 @@ export function ApplicationReviewActions({
     handleRetryMarkApproved,
     handleReject,
   } = review;
+  const t = useTranslations('ApplicationReviewActions');
 
   return (
     <div className="flex w-full shrink-0 flex-col gap-2 sm:w-64">
@@ -36,7 +39,7 @@ export function ApplicationReviewActions({
         <>
       <label className="block">
         <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-          Review note (optional)
+          {t('noteOptional')}
         </span>
         <textarea
           value={reviewNotes[app.id] ?? ''}
@@ -44,7 +47,7 @@ export function ApplicationReviewActions({
             setReviewNotes((notes) => ({ ...notes, [app.id]: event.target.value }))
           }
           rows={2}
-          placeholder="Why is this approved or rejected?"
+          placeholder={t('notePlaceholder')}
           className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
         />
       </label>
@@ -52,8 +55,8 @@ export function ApplicationReviewActions({
         {confirmingApproveId === app.id ? (
           <div className="flex flex-wrap items-center justify-end gap-2">
             <span className="text-sm text-gray-600 dark:text-gray-400">
-              Approve {app.name}?
-              {estimatedFee ? ` Estimated fee: ${estimatedFee}.` : ''}
+              {t('approveConfirm', { name: app.name })}
+              {estimatedFee ? ` ${t('estimatedFee', { fee: estimatedFee })}` : ''}
             </span>
             <button
               type="button"
@@ -61,7 +64,7 @@ export function ApplicationReviewActions({
               disabled={busyId === app.id}
               className="rounded-md bg-black px-3 py-1 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-gray-200"
             >
-              {busyId === app.id ? 'Working…' : 'Yes, approve'}
+              {busyId === app.id ? t('working') : t('yesApprove')}
             </button>
             <button
               type="button"
@@ -69,13 +72,13 @@ export function ApplicationReviewActions({
               disabled={busyId === app.id}
               className="rounded-md border border-gray-300 px-3 py-1 text-sm font-medium disabled:opacity-50 dark:border-gray-700"
             >
-              Never mind
+              {t('neverMind')}
             </button>
           </div>
         ) : confirmingRejectId === app.id ? (
           <div className="flex flex-wrap items-center justify-end gap-2">
             <span className="text-sm text-gray-600 dark:text-gray-400">
-              Reject this application?
+              {t('rejectConfirm')}
             </span>
             <button
               type="button"
@@ -83,7 +86,7 @@ export function ApplicationReviewActions({
               disabled={busyId === app.id}
               className="rounded-md bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50 dark:bg-red-500 dark:hover:bg-red-600"
             >
-              {busyId === app.id ? 'Working…' : 'Yes, reject'}
+              {busyId === app.id ? t('working') : t('yesReject')}
             </button>
             <button
               type="button"
@@ -91,7 +94,7 @@ export function ApplicationReviewActions({
               disabled={busyId === app.id}
               className="rounded-md border border-gray-300 px-3 py-1 text-sm font-medium disabled:opacity-50 dark:border-gray-700"
             >
-              Never mind
+              {t('neverMind')}
             </button>
           </div>
         ) : (
@@ -102,7 +105,7 @@ export function ApplicationReviewActions({
               disabled={busyId === app.id}
               className="rounded-md bg-black px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-gray-200"
             >
-              {busyId === app.id ? 'Working…' : 'Approve'}
+              {busyId === app.id ? t('working') : t('approve')}
             </button>
             <button
               type="button"
@@ -110,7 +113,7 @@ export function ApplicationReviewActions({
               disabled={busyId === app.id}
               className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:hover:bg-gray-800"
             >
-              Reject
+              {t('reject')}
             </button>
           </>
         )}
@@ -118,7 +121,7 @@ export function ApplicationReviewActions({
       {retryApprovingId === app.id && (
         <div className="flex flex-wrap items-center justify-end gap-2 rounded-md bg-amber-50 p-2 dark:bg-amber-900/20">
           <span className="text-xs text-amber-900 dark:text-amber-200">
-            NGO verified on-chain but couldn&apos;t mark approved in the system.
+            {t('retryNotice')}
           </span>
           <button
             type="button"
@@ -126,7 +129,7 @@ export function ApplicationReviewActions({
             disabled={busyId === app.id}
             className="rounded bg-amber-600 px-2 py-1 text-xs font-medium text-white hover:bg-amber-700 disabled:opacity-50 dark:bg-amber-500 dark:hover:bg-amber-600"
           >
-            {busyId === app.id ? 'Retrying…' : 'Retry marking approved'}
+            {busyId === app.id ? t('retrying') : t('retryMark')}
           </button>
         </div>
       )}
@@ -134,10 +137,10 @@ export function ApplicationReviewActions({
       ) : (
         <div>
           <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-            Review note
+            {t('reviewNote')}
           </span>
           <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
-            {app.reviewNote || 'No note provided.'}
+            {app.reviewNote || t('noNote')}
           </p>
         </div>
       )}
