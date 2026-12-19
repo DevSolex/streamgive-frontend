@@ -599,5 +599,11 @@
     "emptyRejected": "No hay solicitudes rechazadas.",
     "submitted": "Enviada el {date}",
     "loadMore": "Cargar más ({shown} de {total})"
+  },
+  "PlatformAdminPage": {
+    "title": "Administración de la plataforma",
+    "intro": "Revisa las solicitudes de ONG pendientes. Solo la billetera configurada como <code>ADMIN_ADDRESS</code> de la plataforma puede actuar aquí: aprobar llama al registro en la cadena y guarda la revisión.",
+    "connectPrompt": "Conecta la billetera de administración de la plataforma.",
+    "retry": "Reintentar"
   }
 }

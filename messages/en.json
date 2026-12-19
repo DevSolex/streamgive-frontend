@@ -599,5 +599,11 @@
     "emptyRejected": "No rejected applications.",
     "submitted": "Submitted {date}",
     "loadMore": "Load more ({shown} of {total})"
+  },
+  "PlatformAdminPage": {
+    "title": "Platform admin",
+    "intro": "Review pending NGO applications. Only the wallet configured as the platform's <code>ADMIN_ADDRESS</code> can act here — approving both calls the on-chain registry and records the review.",
+    "connectPrompt": "Connect the platform admin wallet.",
+    "retry": "Retry"
   }
 }
