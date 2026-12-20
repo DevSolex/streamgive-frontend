@@ -1,4 +1,5 @@
 import { API_URL } from './config';
+import type { ApplicationStatus, StreamStatus } from './status';
 
 // A hung backend should fail loudly rather than leave the UI on a loading
 // spinner forever. AbortSignal.timeout() rejects the fetch with a
@@ -156,7 +157,7 @@ export type Stream = {
   balance: string;
   withdrawn: string;
   /** PAUSED is only sent by backends that track paused streams. */
-  status: 'ACTIVE' | 'PAUSED' | 'CANCELLED';
+  status: StreamStatus;
   createdAt: string;
   updatedAt: string;
   /** Optional start time of a stream created with a delayed start. */
@@ -244,7 +245,7 @@ export type NgoApplication = {
   website: string | null;
   contactEmail: string;
   country: string | null;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: ApplicationStatus;
   reviewNote: string | null;
   createdAt: string;
   updatedAt: string;

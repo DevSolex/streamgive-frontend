@@ -1,4 +1,5 @@
 import type { Stream } from '@/lib/api';
+import { isActiveStream, isCancelledStream } from '@/lib/status';
 
 export type StreamFilter = 'ALL' | 'ACTIVE' | 'CANCELLED';
 
@@ -6,7 +7,7 @@ export type SortOrder = 'newest' | 'oldest' | 'largest-committed' | 'ending-soon
 
 // A donor with live streams lands on the Active tab, anyone else on All.
 export function initialStreamFilter(streams: Stream[]): StreamFilter {
-  return streams.some((s) => s.status === 'ACTIVE') ? 'ACTIVE' : 'ALL';
+  return streams.some(isActiveStream) ? 'ACTIVE' : 'ALL';
 }
 
 // `query` is expected to be trimmed. An empty query never excludes anything,
@@ -20,8 +21,8 @@ export function filterStreams(
 ): Stream[] {
   return streams.filter((s) => {
     if (token && s.tokenAddress !== token) return false;
-    if (filter === 'ACTIVE' && s.status !== 'ACTIVE') return false;
-    if (filter === 'CANCELLED' && s.status !== 'CANCELLED') return false;
+    if (filter === 'ACTIVE' && !isActiveStream(s)) return false;
+    if (filter === 'CANCELLED' && !isCancelledStream(s)) return false;
     if (query && !s.onChainId.includes(query)) return false;
     return true;
   });
@@ -44,7 +45,7 @@ export function sortStreams(streams: Stream[], sortOrder: SortOrder): Stream[] {
     }
     if (sortOrder === 'ending-soonest') {
       const getRemaining = (s: Stream) => {
-        if (s.status !== 'ACTIVE' || BigInt(s.rate) <= 0n) return 999999999999999n;
+        if (!isActiveStream(s) || BigInt(s.rate) <= 0n) return 999999999999999n;
         const b = BigInt(s.balance);
         if (b <= 0n) return 0n;
         return b / BigInt(s.rate);
