@@ -459,6 +459,22 @@
       "actions": "Actions"
     }
   },
+  "NgoAdminPage": {
+    "title": "NGO admin",
+    "connectPrompt": "Connect your NGO's wallet to manage your streams.",
+    "loading": "Loading…",
+    "loadError": "Couldn't load your NGO data. Please check your connection and try again.",
+    "retry": "Retry",
+    "refreshError": "Couldn't refresh — showing the last data we loaded.",
+    "notRegistered": "This wallet isn't registered as an NGO yet.",
+    "applyHere": "Apply here",
+    "awaitingReview": "Your application is awaiting review.",
+    "awaitingReviewHelp": "We've received the application for {name}. You'll be able to manage streams here once it's verified.",
+    "managing": "Managing streams for {name}.",
+    "totalWithdrawn": "Total withdrawn",
+    "remainingBalance": "Remaining balance",
+    "activeStreams": "Active streams"
+  },
   "NgoAdminStreamList": {
     "status": "Status",
     "all": "All",

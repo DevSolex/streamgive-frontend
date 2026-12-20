@@ -469,6 +469,22 @@
       "actions": "Actions"
     }
   },
+  "NgoAdminPage": {
+    "title": "Administration de l'ONG",
+    "connectPrompt": "Connectez le portefeuille de votre ONG pour gérer vos flux.",
+    "loading": "Chargement…",
+    "loadError": "Impossible de charger les données de votre ONG. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "refreshError": "Actualisation impossible — les dernières données chargées sont affichées.",
+    "notRegistered": "Ce portefeuille n'est pas encore enregistré comme ONG.",
+    "applyHere": "Postulez ici",
+    "awaitingReview": "Votre candidature est en cours d'examen.",
+    "awaitingReviewHelp": "Nous avons reçu la candidature de {name}. Vous pourrez gérer les flux ici une fois qu'elle sera vérifiée.",
+    "managing": "Gestion des flux de {name}.",
+    "totalWithdrawn": "Total retiré",
+    "remainingBalance": "Solde restant",
+    "activeStreams": "Flux actifs"
+  },
   "NgoAdminStreamList": {
     "status": "Statut",
     "all": "Tous",

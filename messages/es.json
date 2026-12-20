@@ -459,6 +459,22 @@
       "actions": "Acciones"
     }
   },
+  "NgoAdminPage": {
+    "title": "Administración de la ONG",
+    "connectPrompt": "Conecta la billetera de tu ONG para gestionar tus flujos.",
+    "loading": "Cargando…",
+    "loadError": "No pudimos cargar los datos de tu ONG. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "refreshError": "No pudimos actualizar: se muestran los últimos datos cargados.",
+    "notRegistered": "Esta billetera aún no está registrada como ONG.",
+    "applyHere": "Solicita aquí",
+    "awaitingReview": "Tu solicitud está pendiente de revisión.",
+    "awaitingReviewHelp": "Hemos recibido la solicitud de {name}. Podrás gestionar los flujos aquí una vez que sea verificada.",
+    "managing": "Gestionando los flujos de {name}.",
+    "totalWithdrawn": "Total retirado",
+    "remainingBalance": "Saldo restante",
+    "activeStreams": "Flujos activos"
+  },
   "NgoAdminStreamList": {
     "status": "Estado",
     "all": "Todos",
