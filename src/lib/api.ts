@@ -14,6 +14,23 @@ function withTimeout(signal?: AbortSignal): AbortSignal {
   return signal ? AbortSignal.any([signal, timeout]) : timeout;
 }
 
+/** Fetches `url` with the request timeout (and any caller signal) applied. */
+function request(
+  url: string,
+  init: RequestInit & { next?: { revalidate: number } } = {},
+  signal?: AbortSignal,
+): Promise<Response> {
+  return fetch(url, { ...init, signal: withTimeout(signal) });
+}
+
+/** Parses a JSON response, throwing `${failure}: ${status}` when it is not ok. */
+async function parseJson<T>(res: Response, failure: string): Promise<T> {
+  if (!res.ok) {
+    throw new Error(`${failure}: ${res.status}`);
+  }
+  return res.json();
+}
+
 /** Thrown by API calls that need callers to branch on the HTTP status
  * (e.g. 409 conflict vs. other failures) rather than just knowing a
  * request failed. */
@@ -37,7 +54,7 @@ export class ApiError extends Error {
  */
 export async function getBackendReady(signal?: AbortSignal): Promise<boolean> {
   try {
-    const res = await fetch(`${API_URL}/health/ready`, { signal: withTimeout(signal) });
+    const res = await request(`${API_URL}/health/ready`, {}, signal);
     if (!res.ok) {
       return false;
     }
@@ -70,14 +87,8 @@ export type Ngo = {
  * @throws {Error} if the response is not ok.
  */
 export async function getNgos(signal?: AbortSignal): Promise<Ngo[]> {
-  const res = await fetch(`${API_URL}/ngos`, {
-    next: { revalidate: 30 },
-    signal: withTimeout(signal),
-  });
-  if (!res.ok) {
-    throw new Error(`Failed to fetch NGOs: ${res.status}`);
-  }
-  return res.json();
+  const res = await request(`${API_URL}/ngos`, { next: { revalidate: 30 } }, signal);
+  return parseJson(res, 'Failed to fetch NGOs');
 }
 
 export type NgoProfile = Ngo & {
@@ -110,17 +121,15 @@ export type NgoProfile = Ngo & {
  * @throws {Error} if the response is not ok and not a 404.
  */
 export async function getNgo(id: string, signal?: AbortSignal): Promise<NgoProfile | null> {
-  const res = await fetch(`${API_URL}/ngos/${encodeURIComponent(id)}`, {
-    next: { revalidate: 30 },
-    signal: withTimeout(signal),
-  });
+  const res = await request(
+    `${API_URL}/ngos/${encodeURIComponent(id)}`,
+    { next: { revalidate: 30 } },
+    signal,
+  );
   if (res.status === 404) {
     return null;
   }
-  if (!res.ok) {
-    throw new Error(`Failed to fetch NGO ${id}: ${res.status}`);
-  }
-  return res.json();
+  return parseJson(res, `Failed to fetch NGO ${id}`);
 }
 
 /**
@@ -136,16 +145,11 @@ export async function getNgo(id: string, signal?: AbortSignal): Promise<NgoProfi
  */
 export async function lookupNgoByAddress(address: string): Promise<NgoProfile | null> {
   const params = new URLSearchParams({ address });
-  const res = await fetch(`${API_URL}/ngos/lookup?${params.toString()}`, {
-    signal: withTimeout(),
-  });
+  const res = await request(`${API_URL}/ngos/lookup?${params.toString()}`);
   if (res.status === 404) {
     return null;
   }
-  if (!res.ok) {
-    throw new Error(`Failed to look up NGO for ${address}: ${res.status}`);
-  }
-  return res.json();
+  return parseJson(res, `Failed to look up NGO for ${address}`);
 }
 
 export type Stream = {
@@ -185,13 +189,8 @@ export async function getStreams(
   if (filter.ngo) params.set('ngo', filter.ngo);
   if (filter.limit) params.set('limit', String(filter.limit));
 
-  const res = await fetch(`${API_URL}/streams?${params.toString()}`, {
-    signal: withTimeout(signal),
-  });
-  if (!res.ok) {
-    throw new Error(`Failed to fetch streams: ${res.status}`);
-  }
-  return res.json();
+  const res = await request(`${API_URL}/streams?${params.toString()}`, {}, signal);
+  return parseJson(res, 'Failed to fetch streams');
 }
 
 export type Withdrawal = {
@@ -218,13 +217,12 @@ export type Withdrawal = {
  * @throws {Error} if the response is not ok.
  */
 export async function getWithdrawals(ngoId: string, signal?: AbortSignal): Promise<Withdrawal[]> {
-  const res = await fetch(`${API_URL}/ngos/${encodeURIComponent(ngoId)}/withdrawals`, {
-    signal: withTimeout(signal),
-  });
-  if (!res.ok) {
-    throw new Error(`Failed to fetch withdrawals for NGO ${ngoId}: ${res.status}`);
-  }
-  return res.json();
+  const res = await request(
+    `${API_URL}/ngos/${encodeURIComponent(ngoId)}/withdrawals`,
+    {},
+    signal,
+  );
+  return parseJson(res, `Failed to fetch withdrawals for NGO ${ngoId}`);
 }
 
 export type NgoApplicationInput = {
@@ -264,16 +262,11 @@ export async function getApplicationStatus(
   ownerAddress: string,
 ): Promise<NgoApplicationStatus | null> {
   const params = new URLSearchParams({ ownerAddress });
-  const res = await fetch(`${API_URL}/ngo-applications/status?${params.toString()}`, {
-    signal: withTimeout(),
-  });
+  const res = await request(`${API_URL}/ngo-applications/status?${params.toString()}`);
   if (res.status === 404) {
     return null;
   }
-  if (!res.ok) {
-    throw new Error(`Failed to fetch application status: ${res.status}`);
-  }
-  return res.json();
+  return parseJson(res, 'Failed to fetch application status');
 }
 
 /** Shape of the backend's error responses: a top-level message plus,
@@ -312,11 +305,10 @@ async function readErrorMessage(res: Response, fallback: string): Promise<string
  * response's status for any other non-ok response.
  */
 export async function submitNgoApplication(input: NgoApplicationInput): Promise<NgoApplication> {
-  const res = await fetch(`${API_URL}/ngo-applications`, {
+  const res = await request(`${API_URL}/ngo-applications`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(input),
-    signal: withTimeout(),
   });
 
   if (res.status === 409) {
