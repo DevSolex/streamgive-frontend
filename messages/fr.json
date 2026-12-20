@@ -519,5 +519,10 @@
       "reject": "Impossible de rejeter la candidature.",
       "revoke": "Impossible de révoquer l'approbation."
     }
+  },
+  "Offline": {
+    "title": "Vous êtes hors ligne",
+    "description": "Il semble que vous ayez perdu votre connexion Internet. Certaines fonctionnalités peuvent être indisponibles jusqu'à votre reconnexion.",
+    "retry": "Réessayer"
   }
 }
