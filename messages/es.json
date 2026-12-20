@@ -74,6 +74,12 @@
   "ImpactPage": {
     "updated": "Actualizado {time}"
   },
+  "DonatePage": {
+    "loadError": "No pudimos cargar los detalles de esta ONG. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "heading": "Empieza a enviar un flujo a {ngoName}",
+    "unverified": "{ngoName} aún no está verificada y no puede recibir flujos por el momento."
+  },
   "NotFoundPage": {
     "title": "Página no encontrada",
     "body": "No pudimos encontrar lo que buscabas. Puede que se haya movido o que el enlace esté desactualizado.",
