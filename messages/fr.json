@@ -127,7 +127,11 @@
     "hoursRemaining": "~{count, plural, one {# heure} other {# heures}} restantes",
     "daysRemaining": "~{count, plural, one {# jour} other {# jours}} restantes",
     "viewDetails": "Voir les détails",
-    "loadMore": "Afficher plus"
+    "loadMore": "Afficher plus",
+    "tokenLabel": "Jeton :",
+    "tokenFilterLabel": "Filtrer par jeton",
+    "allTokens": "Tous les jetons",
+    "endedStreamsSection": "Flux terminés ({count})"
   },
   "StreamControls": {
     "topUpSuccess": "Flux rechargé — les données ci-dessous peuvent mettre quelques secondes à s'afficher.",
