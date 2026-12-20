@@ -72,7 +72,18 @@
     "troubleConnecting": "Trouble connecting?"
   },
   "ImpactPage": {
-    "updated": "Updated {time}"
+    "updated": "Updated {time}",
+    "title": "Platform impact",
+    "autoUpdate": "Updates automatically every {seconds} seconds.",
+    "loadError": "Couldn't load platform stats. Please check your connection and try again.",
+    "retry": "Retry",
+    "refreshError": "Couldn't refresh — showing the last numbers we loaded.",
+    "refreshErrorAt": "Couldn't refresh — showing the last numbers we loaded (last updated {time}).",
+    "loading": "Loading…",
+    "totalCommitted": "Total committed",
+    "totalWithdrawn": "Withdrawn by NGOs",
+    "activeStreams": "Active streams",
+    "verifiedNgos": "Verified NGOs"
   },
   "DonatePage": {
     "loadError": "Couldn't load this NGO's details. Please check your connection and try again.",

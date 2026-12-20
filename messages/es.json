@@ -72,7 +72,18 @@
     "troubleConnecting": "¿Problemas para conectar?"
   },
   "ImpactPage": {
-    "updated": "Actualizado {time}"
+    "updated": "Actualizado {time}",
+    "title": "Impacto de la plataforma",
+    "autoUpdate": "Se actualiza automáticamente cada {seconds} segundos.",
+    "loadError": "No pudimos cargar las estadísticas de la plataforma. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "refreshError": "No pudimos actualizar: se muestran los últimos números cargados.",
+    "refreshErrorAt": "No pudimos actualizar: se muestran los últimos números cargados (última actualización {time}).",
+    "loading": "Cargando…",
+    "totalCommitted": "Total comprometido",
+    "totalWithdrawn": "Retirado por las ONG",
+    "activeStreams": "Flujos activos",
+    "verifiedNgos": "ONG verificadas"
   },
   "DonatePage": {
     "loadError": "No pudimos cargar los detalles de esta ONG. Revisa tu conexión e inténtalo de nuevo.",
