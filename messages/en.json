@@ -459,6 +459,25 @@
       "actions": "Actions"
     }
   },
+  "NgoAdminStreamList": {
+    "status": "Status",
+    "all": "All",
+    "active": "Active",
+    "paused": "Paused",
+    "cancelled": "Cancelled",
+    "sortBy": "Sort by",
+    "sort": {
+      "date-desc": "Newest first",
+      "date-asc": "Oldest first",
+      "amount-desc": "Largest balance first",
+      "amount-asc": "Smallest balance first"
+    },
+    "empty": "No one has started a stream to you yet.",
+    "noMatch": "No streams match this filter.",
+    "balance": "Balance {amount}",
+    "withdrawn": "Withdrawn {amount}",
+    "viewDetails": "View details"
+  },
   "Offline": {
     "title": "You are offline",
     "description": "It looks like you've lost your internet connection. Some features may be unavailable until you reconnect.",

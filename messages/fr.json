@@ -469,6 +469,25 @@
       "actions": "Actions"
     }
   },
+  "NgoAdminStreamList": {
+    "status": "Statut",
+    "all": "Tous",
+    "active": "Actif",
+    "paused": "En pause",
+    "cancelled": "Annulé",
+    "sortBy": "Trier par",
+    "sort": {
+      "date-desc": "Les plus récents d'abord",
+      "date-asc": "Les plus anciens d'abord",
+      "amount-desc": "Solde le plus élevé d'abord",
+      "amount-asc": "Solde le plus bas d'abord"
+    },
+    "empty": "Personne n'a encore lancé de flux vers vous.",
+    "noMatch": "Aucun flux ne correspond à ce filtre.",
+    "balance": "Solde {amount}",
+    "withdrawn": "Retiré {amount}",
+    "viewDetails": "Voir les détails"
+  },
   "PlatformAdmin": {
     "title": "Administration de la plateforme",
     "description": "Gérez les candidatures et les approbations d'ONG.",

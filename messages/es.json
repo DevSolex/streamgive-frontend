@@ -459,6 +459,25 @@
       "actions": "Acciones"
     }
   },
+  "NgoAdminStreamList": {
+    "status": "Estado",
+    "all": "Todos",
+    "active": "Activo",
+    "paused": "En pausa",
+    "cancelled": "Cancelado",
+    "sortBy": "Ordenar por",
+    "sort": {
+      "date-desc": "Más recientes primero",
+      "date-asc": "Más antiguos primero",
+      "amount-desc": "Mayor saldo primero",
+      "amount-asc": "Menor saldo primero"
+    },
+    "empty": "Nadie ha iniciado un flujo hacia ti todavía.",
+    "noMatch": "Ningún flujo coincide con este filtro.",
+    "balance": "Saldo {amount}",
+    "withdrawn": "Retirado {amount}",
+    "viewDetails": "Ver detalles"
+  },
   "Offline": {
     "title": "Estás sin conexión",
     "description": "Parece que has perdido tu conexión a internet. Algunas funciones pueden no estar disponibles hasta que te reconectes.",
