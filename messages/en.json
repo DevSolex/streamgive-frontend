@@ -85,6 +85,15 @@
     "activeStreams": "Active streams",
     "verifiedNgos": "Verified NGOs"
   },
+  "VerifiedNgoList": {
+    "title": "Verified NGOs",
+    "empty": "No verified NGOs.",
+    "registered": "Registered {date}",
+    "cancel": "Cancel",
+    "working": "Working…",
+    "confirmRevoke": "Confirm Revoke",
+    "revoke": "Revoke"
+  },
   "DonatePage": {
     "loadError": "Couldn't load this NGO's details. Please check your connection and try again.",
     "retry": "Retry",

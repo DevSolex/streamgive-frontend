@@ -83,6 +83,15 @@
     "activeStreams": "Flux actifs",
     "verifiedNgos": "ONG vérifiées"
   },
+  "VerifiedNgoList": {
+    "title": "ONG vérifiées",
+    "empty": "Aucune ONG vérifiée.",
+    "registered": "Inscrite le {date}",
+    "cancel": "Annuler",
+    "working": "En cours…",
+    "confirmRevoke": "Confirmer la révocation",
+    "revoke": "Révoquer"
+  },
   "DonatePage": {
     "loadError": "Impossible de charger les détails de cette ONG. Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer",
