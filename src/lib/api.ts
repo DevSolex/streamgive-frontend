@@ -1,3 +1,11 @@
+import {
+  applicationStatusSchema,
+  ngoProfileSchema,
+  ngosSchema,
+  parseResponse,
+  streamsSchema,
+  withdrawalsSchema,
+} from './api-schemas';
 import { API_URL } from './config';
 import type { ApplicationStatus, StreamStatus } from './status';
 
@@ -78,7 +86,7 @@ export async function getNgos(signal?: AbortSignal): Promise<Ngo[]> {
   if (!res.ok) {
     throw new Error(`Failed to fetch NGOs: ${res.status}`);
   }
-  return res.json();
+  return parseResponse('/ngos', ngosSchema, await res.json());
 }
 
 export type NgoProfile = Ngo & {
@@ -121,7 +129,7 @@ export async function getNgo(id: string, signal?: AbortSignal): Promise<NgoProfi
   if (!res.ok) {
     throw new Error(`Failed to fetch NGO ${id}: ${res.status}`);
   }
-  return res.json();
+  return parseResponse(`/ngos/${id}`, ngoProfileSchema, await res.json());
 }
 
 /**
@@ -146,7 +154,7 @@ export async function lookupNgoByAddress(address: string): Promise<NgoProfile | 
   if (!res.ok) {
     throw new Error(`Failed to look up NGO for ${address}: ${res.status}`);
   }
-  return res.json();
+  return parseResponse('/ngos/lookup', ngoProfileSchema, await res.json());
 }
 
 export type Stream = {
@@ -192,7 +200,7 @@ export async function getStreams(
   if (!res.ok) {
     throw new Error(`Failed to fetch streams: ${res.status}`);
   }
-  return res.json();
+  return parseResponse('/streams', streamsSchema, await res.json());
 }
 
 export type Withdrawal = {
@@ -225,7 +233,11 @@ export async function getWithdrawals(ngoId: string, signal?: AbortSignal): Promi
   if (!res.ok) {
     throw new Error(`Failed to fetch withdrawals for NGO ${ngoId}: ${res.status}`);
   }
-  return res.json();
+  return parseResponse(
+    `/ngos/${ngoId}/withdrawals`,
+    withdrawalsSchema,
+    await res.json(),
+  );
 }
 
 export type NgoApplicationInput = {
@@ -274,7 +286,11 @@ export async function getApplicationStatus(
   if (!res.ok) {
     throw new Error(`Failed to fetch application status: ${res.status}`);
   }
-  return res.json();
+  return parseResponse(
+    '/ngo-applications/status',
+    applicationStatusSchema,
+    await res.json(),
+  ) as NgoApplicationStatus;
 }
 
 /** Shape of the backend's error responses: a top-level message plus,
