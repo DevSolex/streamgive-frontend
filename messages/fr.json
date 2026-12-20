@@ -62,6 +62,7 @@
     "wrongNetworkHelp": "Votre portefeuille est connecté à un autre réseau. Passez à {network} avant d'effectuer des transactions.",
     "noWalletDetected": "Aucun portefeuille détecté",
     "installWallet": "Installez l'un de ces portefeuilles, puis réessayez :",
+    "lockedWallet": "Votre portefeuille est verrouillé. Ouvrez l'extension de votre portefeuille, saisissez votre mot de passe pour le déverrouiller, puis réessayez de vous connecter.",
     "dismiss": "Fermer"
   },
   "ConnectWalletPrompt": {
