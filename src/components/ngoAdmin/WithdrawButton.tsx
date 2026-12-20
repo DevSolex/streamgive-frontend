@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useToast } from '@/components/toast/ToastProvider';
@@ -24,6 +25,7 @@ export function WithdrawButton({
   const { address } = useWallet();
   const { client, ready } = useDonationVaultClient();
   const { showToast } = useToast();
+  const t = useTranslations('WithdrawButton');
   const [step, setStep] = useState<Step>('idle');
   const [accrued, setAccrued] = useState<bigint | null>(null);
   const [nothingToWithdraw, setNothingToWithdraw] = useState(false);
@@ -60,7 +62,7 @@ export function WithdrawButton({
       const sent = await tx.signAndSend();
       showToast(
         'success',
-        'Withdrawal submitted — may take a few seconds to show below.',
+        t('submitted'),
         txToastAction(sent, tx),
       );
       onWithdrawn();
@@ -77,14 +79,14 @@ export function WithdrawButton({
     return (
       <div className="flex flex-wrap items-center justify-end gap-2">
         <span className="text-sm text-gray-600 dark:text-gray-400">
-          Withdraw {formatAmount(accrued.toString())} now?
+          {t('confirmPrompt', { amount: formatAmount(accrued.toString()) })}
         </span>
         <button
           type="button"
           onClick={() => void handleWithdraw()}
           className={`${BUTTON_BASE} bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200`}
         >
-          Confirm
+          {t('confirm')}
         </button>
         <button
           type="button"
@@ -94,7 +96,7 @@ export function WithdrawButton({
           }}
           className={`${BUTTON_BASE} border border-gray-300 dark:border-gray-700`}
         >
-          Cancel
+          {t('cancel')}
         </button>
       </div>
     );
@@ -106,11 +108,11 @@ export function WithdrawButton({
     <span className="inline-flex items-center gap-2">
       {nothingToWithdraw && (
         <span role="status" className="text-xs text-gray-500 dark:text-gray-400">
-          Nothing to withdraw yet — funds accrue as the stream runs.
+          {t('nothing')}
         </span>
       )}
       {step === 'withdrawing' && estimatedFee && (
-        <span className="text-xs text-gray-500 dark:text-gray-400">Fee {estimatedFee}</span>
+        <span className="text-xs text-gray-500 dark:text-gray-400">{t('fee', { fee: estimatedFee })}</span>
       )}
       <button
         type="button"
@@ -119,12 +121,12 @@ export function WithdrawButton({
         className={`${BUTTON_BASE} bg-black text-white hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200`}
       >
         {step === 'checking'
-          ? 'Checking…'
+          ? t('checking')
           : step === 'withdrawing'
-            ? 'Withdrawing…'
+            ? t('withdrawing')
             : ready
-              ? 'Withdraw'
-              : 'Loading…'}
+              ? t('withdraw')
+              : t('loading')}
       </button>
     </span>
   );

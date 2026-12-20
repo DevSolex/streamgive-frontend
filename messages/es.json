@@ -459,6 +459,18 @@
       "actions": "Acciones"
     }
   },
+  "WithdrawButton": {
+    "submitted": "Retiro enviado: puede tardar unos segundos en aparecer abajo.",
+    "confirmPrompt": "¿Retirar {amount} ahora?",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "nothing": "Aún no hay nada que retirar: los fondos se acumulan mientras el flujo está activo.",
+    "fee": "Comisión {fee}",
+    "checking": "Comprobando…",
+    "withdrawing": "Retirando…",
+    "withdraw": "Retirar",
+    "loading": "Cargando…"
+  },
   "EmbedSnippet": {
     "title": "Inserta tu widget de donaciones",
     "intro": "Pega esto en tu propio sitio web para aceptar donaciones en flujo directamente. No apliques un atributo <code>sandbox</code> restrictivo: la conexión de la billetera necesita ventanas emergentes y scripts.",

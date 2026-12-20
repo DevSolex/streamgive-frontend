@@ -459,6 +459,18 @@
       "actions": "Actions"
     }
   },
+  "WithdrawButton": {
+    "submitted": "Withdrawal submitted — may take a few seconds to show below.",
+    "confirmPrompt": "Withdraw {amount} now?",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "nothing": "Nothing to withdraw yet — funds accrue as the stream runs.",
+    "fee": "Fee {fee}",
+    "checking": "Checking…",
+    "withdrawing": "Withdrawing…",
+    "withdraw": "Withdraw",
+    "loading": "Loading…"
+  },
   "EmbedSnippet": {
     "title": "Embed your donate widget",
     "intro": "Paste this on your own website to accept streaming donations directly. Don't apply a restrictive <code>sandbox</code> attribute — wallet connection needs popups and scripts.",
