@@ -6,6 +6,7 @@ import { Suspense, type ReactNode } from 'react';
 import { BackendStatusNotice } from '@/components/common/BackendStatusNotice';
 import { EnvironmentBanner } from '@/components/common/EnvironmentBanner';
 import { OfflineBanner } from '@/components/common/OfflineBanner';
+import { RouteFocus } from '@/components/common/RouteFocus';
 import { RouteProgressBar } from '@/components/common/RouteProgressBar';
 import { ToastProvider } from '@/components/toast/ToastProvider';
 import { WalletProvider } from '@/components/wallet/WalletProvider';
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <RouteProgressBar />
         </Suspense>
       )}
+      {!isEmbed && <RouteFocus />}
       <ToastProvider hideHost={isEmbed}>
         <WalletProvider>{children}</WalletProvider>
       </ToastProvider>
