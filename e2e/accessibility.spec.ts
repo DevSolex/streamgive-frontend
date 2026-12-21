@@ -6,6 +6,8 @@ const pages = [
   { name: 'NGO explorer', path: '/ngos', heading: /explore ngos/i },
   { name: 'impact', path: '/impact', heading: /platform impact/i },
   { name: 'donate', path: '/ngos', heading: /start streaming to/i },
+  // No wallet is connected in this suite, so this scans the connect prompt state.
+  { name: 'dashboard', path: '/dashboard', heading: /your donations/i },
 ] as const;
 
 for (const theme of ['light', 'dark'] as const) {
