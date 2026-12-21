@@ -357,7 +357,18 @@
     "contractError7": "El depósito es demasiado pequeño para esta duración. Prueba con un importe mayor o una duración más corta.",
     "contractError8": "Esta ONG no está verificada y no puede recibir flujos en este momento.",
     "contractError9": "El contrato de donaciones no acepta este token.",
-    "contractError10": "El saldo de tu billetera es insuficiente para cubrir este depósito."
+    "contractError10": "El saldo de tu billetera es insuficiente para cubrir este depósito.",
+    "stepsLabel": "Progreso de la creación del flujo",
+    "stepReview": "Revisar",
+    "stepApprove": "Aprobar",
+    "stepSign": "Firmar",
+    "stepConfirm": "Confirmar",
+    "stepStatusDone": "completado",
+    "stepStatusCurrent": "paso actual",
+    "stepStatusFailed": "fallido",
+    "stepStatusUpcoming": "sin empezar",
+    "stepAnnouncement": "Paso {current} de {total}: {name}",
+    "stepFailedAnnouncement": "El paso {current} de {total} falló: {name}"
   },
   "DonateSuccess": {
     "metaTitle": "Flujo iniciado — {ngoName}",

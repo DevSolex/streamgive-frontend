@@ -8,6 +8,7 @@ import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
 import { useToast } from '@/components/toast/ToastProvider';
 import { useWallet } from '@/components/wallet/WalletProvider';
 import { ConfirmDonationSummary } from '@/components/donate/ConfirmDonationSummary';
+import { CreateStreamSteps, type CreateStreamStep } from '@/components/donate/CreateStreamSteps';
 import { RatePreview } from '@/components/donate/RatePreview';
 import { calculateMaxSpendable, calculateStreamRate } from '@/components/donate/streamCalculations';
 import { TokenPicker, type TokenChoice } from '@/components/donate/TokenPicker';
@@ -67,6 +68,10 @@ export function CreateStreamForm({
   const [durationSeconds, setDurationSeconds] = useState(DURATIONS[1].seconds);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Which wallet step is running while submitState is 'signing', and which one
+  // failed once it is 'error' (the stepper shows both).
+  const [signingStep, setSigningStep] = useState<CreateStreamStep>('approve');
+  const [failedStep, setFailedStep] = useState<CreateStreamStep | null>(null);
   const [streamId, setStreamId] = useState<string | null>(null);
   const [estimatedFee, setEstimatedFee] = useState<string | null>(null);
   // Computed once, at the moment the confirmation step opens (inside the
@@ -326,6 +331,11 @@ export function CreateStreamForm({
       return;
     }
 
+    // Tracked in a local too: the catch block below needs the step that was
+    // running when the error was thrown, which state would report stale.
+    let step: CreateStreamStep = 'approve';
+    setSigningStep(step);
+    setFailedStep(null);
     setSubmitState('signing');
     setErrorMessage(null);
     setEstimatedFee(null);
@@ -344,7 +354,18 @@ export function CreateStreamForm({
       // signAndSend() goes on to trigger the wallet's signing prompt.
       setEstimatedFee(formatEstimatedFee(tx.built?.fee));
 
-      const sent = await tx.signAndSend();
+      step = 'sign';
+      setSigningStep(step);
+      const sent = await tx.signAndSend({
+        // The signed transaction has been submitted; what remains is waiting
+        // for the network to confirm it.
+        watcher: {
+          onSubmitted: () => {
+            step = 'confirm';
+            setSigningStep(step);
+          },
+        },
+      });
       const newStreamId = String(sent?.result ?? '');
 
       setStreamId(newStreamId);
@@ -376,6 +397,7 @@ export function CreateStreamForm({
       setErrorMessage(
         knownContractError ? t(`contractError${contractCode}`) : t('transactionFailed'),
       );
+      setFailedStep(step);
       setSubmitState('error');
     } finally {
       setEstimatedFee(null);
@@ -645,6 +667,16 @@ export function CreateStreamForm({
         leftoverRaw={leftoverRaw}
         decimals={tokenDecimals ?? TOKEN_DECIMALS}
       />
+
+      {(submitState === 'confirming' || submitState === 'signing' || submitState === 'error') &&
+        (submitState !== 'error' || failedStep !== null) && (
+          <CreateStreamSteps
+            current={
+              submitState === 'confirming' ? 'review' : submitState === 'error' ? failedStep! : signingStep
+            }
+            failed={submitState === 'error'}
+          />
+        )}
 
       {submitState === 'signing' && estimatedFee && (
         <p className="text-sm text-gray-500 dark:text-gray-400">

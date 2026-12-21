@@ -357,7 +357,18 @@
     "contractError7": "The deposit is too small to stream over this duration. Try a larger amount or a shorter duration.",
     "contractError8": "This NGO is not verified and cannot receive streams at this time.",
     "contractError9": "This token isn't accepted by the donation vault.",
-    "contractError10": "Your wallet balance is too low to cover this deposit."
+    "contractError10": "Your wallet balance is too low to cover this deposit.",
+    "stepsLabel": "Stream creation progress",
+    "stepReview": "Review",
+    "stepApprove": "Approve",
+    "stepSign": "Sign",
+    "stepConfirm": "Confirm",
+    "stepStatusDone": "completed",
+    "stepStatusCurrent": "current step",
+    "stepStatusFailed": "failed",
+    "stepStatusUpcoming": "not started",
+    "stepAnnouncement": "Step {current} of {total}: {name}",
+    "stepFailedAnnouncement": "Step {current} of {total} failed: {name}"
   },
   "DonateSuccess": {
     "metaTitle": "Stream started — {ngoName}",
