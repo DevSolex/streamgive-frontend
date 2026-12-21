@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { getStreams, type Stream } from '@/lib/api';
 import { useLatestRequest } from '@/lib/useLatestRequest';
+import { usePolling } from '@/lib/usePolling';
 
 // Keeps balances/withdrawn amounts from going stale while the tab sits
-// open, same polling approach as the impact page (src/app/impact/page.tsx).
+// open, polled through usePolling, like the impact page.
 const POLL_INTERVAL_MS = 30_000;
 
 /**
@@ -82,70 +83,29 @@ export function useDonorStreams(
     refresh();
   }, [refresh]);
 
-  useEffect(() => {
-    if (!address) return;
-
-    // A quiet background refresh. Unlike refresh() above, it never flips
-    // `loading` on (the list would otherwise flash "Loading your streams…"
-    // every 30s) and never re-runs the first-load filter auto-selection.
-    // It shares refresh()'s request guard: starting a poll supersedes an
-    // in-flight refresh and vice versa, and a superseded or post-cleanup
-    // response is dropped. Because it can supersede a refresh, a poll that
-    // settles also clears `loading`.
-    let interval: ReturnType<typeof setInterval> | null = null;
-
-    function poll() {
-      const request = begin();
-      getStreams({ donor: address as string }, request.signal)
-        .then((data) => {
-          if (!request.isCurrent()) return;
-          setStreams(data);
-          setLoadError(false);
-          setLoading(false);
-        })
-        .catch((err: unknown) => {
-          if (!request.isCurrent()) return;
-          if (!(err instanceof DOMException && err.name === 'AbortError')) {
-            setLoadError(true);
-          }
-          setLoading(false);
-        });
-    }
-
-    function startPolling() {
-      if (interval !== null) return;
-      interval = setInterval(poll, POLL_INTERVAL_MS);
-    }
-
-    function stopPolling() {
-      if (interval === null) return;
-      clearInterval(interval);
-      interval = null;
-    }
-
-    // Pausing while the tab is hidden means actually stopping the
-    // interval (not just skipping a tick on a timer that keeps running),
-    // and catching up with one immediate poll on becoming visible again.
-    function handleVisibilityChange() {
-      if (document.visibilityState === 'visible') {
-        poll();
-        startPolling();
-      } else {
-        stopPolling();
-      }
-    }
-
-    if (document.visibilityState === 'visible') {
-      startPolling();
-    }
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      stopPolling();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      cancel();
-    };
-  }, [address, begin, cancel]);
+  // A quiet background refresh. Unlike refresh() above, it never flips
+  // `loading` on (the list would otherwise flash "Loading your streams…"
+  // every 30s) and never re-runs the first-load filter auto-selection.
+  // It shares refresh()'s request guard: starting a poll supersedes an
+  // in-flight refresh and vice versa, and a superseded or post-cleanup
+  // response is dropped. Because it can supersede a refresh, a poll that
+  // settles also clears `loading`.
+  usePolling({
+    fetcher: (signal) => getStreams({ donor: address as string }, signal),
+    intervalMs: POLL_INTERVAL_MS,
+    enabled: Boolean(address),
+    resetKey: address,
+    guard: { begin, cancel },
+    onData: (data) => {
+      setStreams(data);
+      setLoadError(false);
+      setLoading(false);
+    },
+    onError: (_error, aborted) => {
+      if (!aborted) setLoadError(true);
+      setLoading(false);
+    },
+  });
 
   return { streams, loading, loadError, refresh };
 }
