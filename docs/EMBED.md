@@ -112,6 +112,59 @@ Add an `id` to your `<iframe>` (or reference it directly) and listen for `messag
 </script>
 ```
 
+## Parameters and messages reference
+
+Everything an embedding page can pass to the widget, and everything the widget
+sends back, is listed here. There is nothing else.
+
+### Query parameters
+
+The route is `/embed/[ngoId]`. `ngoId` is a path segment, not a query
+parameter.
+
+| Parameter | Required | Values | Default | Example |
+| --------- | -------- | ------ | ------- | ------- |
+| `locale` | No | `en`, `es` | `en` | `/embed/YOUR_NGO_ID?locale=es` |
+
+A missing, repeated or unsupported `locale` falls back to `en`. When it is
+repeated, only the first value is read and it is checked like any other.
+
+### Messages from the widget to the host page
+
+The widget sends one event with `window.parent.postMessage`. It is sent with a
+target origin of `*`, so check `event.origin` and `event.source` in your
+listener if you need to know the message came from your iframe.
+
+| `type` | Payload | When it is sent |
+| ------ | ------- | --------------- |
+| `streamgive:resize` | `height`: number, the content height in whole CSS pixels | Once when the widget mounts, then every time its content height changes |
+
+Example message:
+
+```json
+{ "type": "streamgive:resize", "height": 520 }
+```
+
+Example listener that only trusts messages from your own iframe:
+
+```js
+var frame = document.getElementById('streamgive-widget');
+window.addEventListener('message', function (event) {
+  if (event.source !== frame.contentWindow) return;
+  if (event.data && event.data.type === 'streamgive:resize') {
+    frame.style.height = event.data.height + 'px';
+  }
+});
+```
+
+The message is sent while the form is shown and when the API-unreachable
+fallback is shown. It is not sent for the "not verified" notice.
+
+### Messages from the host page to the widget
+
+None. The widget does not listen for `message` events, so nothing the host
+page posts to the iframe has any effect.
+
 ## Security headers
 
 Every route in this app sends `X-Frame-Options: DENY` **except** `/embed/*`,
