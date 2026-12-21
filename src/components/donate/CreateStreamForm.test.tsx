@@ -86,6 +86,8 @@ vi.mock('@/lib/donationVaultClient', () => ({
 
 describe('CreateStreamForm', () => {
   beforeEach(() => {
+    // The last token choice is remembered in localStorage; start each test clean.
+    window.localStorage.clear();
     mockNetworkMismatch = false;
     mockCreateStream.mockReset();
     mockPush.mockReset();
@@ -450,6 +452,45 @@ describe('CreateStreamForm', () => {
 
     expect(await screen.findByText(/wallet balance: 2,000/i)).toBeInTheDocument();
     expect(mockGetTokenBalance).toHaveBeenCalledWith('CUSDCFAKE', DONOR_ADDRESS);
+  });
+
+  it('defaults to the token the donor chose last time', async () => {
+    window.localStorage.setItem('streamgive:lastToken', 'usdc');
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    expect(screen.getByLabelText(/usdc/i)).toBeChecked();
+    await waitFor(() =>
+      expect(mockGetTokenBalance).toHaveBeenCalledWith('CUSDCFAKE', DONOR_ADDRESS),
+    );
+  });
+
+  it('remembers a newly chosen token for the next visit', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    await user.click(screen.getByLabelText(/usdc/i));
+    unmount();
+
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+    expect(screen.getByLabelText(/usdc/i)).toBeChecked();
+  });
+
+  it('falls back to the native token when the stored token is no longer available', () => {
+    window.localStorage.setItem('streamgive:lastToken', 'eurc');
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    expect(screen.getByLabelText(/usdc/i)).not.toBeChecked();
+    expect(screen.getByLabelText(/xlm/i)).toBeChecked();
+  });
+
+  it('falls back to the native token when storage is blocked', () => {
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    expect(screen.getByLabelText(/xlm/i)).toBeChecked();
+    getItem.mockRestore();
   });
 
   it('shows a retry message instead of a balance when the check fails, and recovers on retry', async () => {

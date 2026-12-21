@@ -13,6 +13,7 @@ import { calculateMaxSpendable, calculateStreamRate } from '@/components/donate/
 import { TokenPicker, type TokenChoice } from '@/components/donate/TokenPicker';
 import { useDonationVaultClient } from '@/lib/donationVaultClient';
 import { DURATIONS } from '@/lib/durations';
+import { getStoredTokenChoice, storeTokenChoice } from '@/lib/lastToken';
 import { calculateMonthlyStream, SECONDS_PER_MONTH } from '@/lib/monthlyStream';
 import {
   formatAmount,
@@ -200,6 +201,14 @@ export function CreateStreamForm({
     submitState !== 'confirming' &&
     ready;
 
+  // Default to the token the donor chose last time. Read after mount, not in
+  // the useState initializer, so the server render and first client render
+  // agree; falls back to native when nothing usable is stored.
+  useEffect(() => {
+    const remembered = getStoredTokenChoice();
+    if (remembered) setTokenChoice(remembered);
+  }, []);
+
   // Looks up the real decimals for a custom token (issue #204) — native XLM
   // and USDC are both Stellar Asset Contracts, which are always 7, so only
   // the 'custom' path needs a network round trip. Runs on selectedTokenAddress
@@ -262,6 +271,7 @@ export function CreateStreamForm({
 
   function handleTokenChoiceChange(choice: TokenChoice): void {
     setTokenChoice(choice);
+    storeTokenChoice(choice);
     setDecimalsLookup(null);
     setBalanceLookup(null);
   }
@@ -348,7 +358,11 @@ export function CreateStreamForm({
       setMonthlyAmount('');
       setMonthsCount('1');
       setDurationSeconds(DURATIONS[1].seconds);
-      handleTokenChoiceChange('native');
+      // Back to the donor's remembered token (not 'native'), so a finished
+      // donation does not overwrite the saved choice.
+      setTokenChoice(getStoredTokenChoice() ?? 'native');
+      setDecimalsLookup(null);
+      setBalanceLookup(null);
       setCustomToken('');
       if (ngoId) {
         router.push(`/ngos/${ngoId}/donate/success?streamId=${newStreamId}`);
