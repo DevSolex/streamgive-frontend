@@ -44,3 +44,4 @@ Every guide in the repository, with one line on what it covers.
 ## Reference
 
 - [GLOSSARY](./GLOSSARY.md): terms used across the app, such as streams, rates and stroops.
+- [ESTIMATED_BALANCE](./ESTIMATED_BALANCE.md): how the dashboard estimates a live balance, when it clamps or stops, and why it drifts from the chain.
