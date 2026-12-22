@@ -1,18 +1,32 @@
 import { screen, fireEvent, within } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 import { NgoExplorer } from './NgoExplorer';
 import type { NgoProfile } from '@/lib/api';
 import { renderWithIntl } from '@/test/renderWithIntl';
 
 const mockReplace = vi.fn();
+const mockPrefetch = vi.fn();
 let mockSearchParams = new URLSearchParams();
 
 vi.mock('next/navigation', () => ({
-  useRouter: () => ({ replace: mockReplace }),
+  useRouter: () => ({ replace: mockReplace, prefetch: mockPrefetch }),
   usePathname: () => '/ngos',
   useSearchParams: () => mockSearchParams,
 }));
+
+function setConnection(
+  connection: { saveData?: boolean; effectiveType?: string } | undefined,
+): void {
+  if (connection === undefined) {
+    Reflect.deleteProperty(navigator, 'connection');
+  } else {
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      value: connection,
+    });
+  }
+}
 
 function makeNgo(overrides: Partial<NgoProfile>): NgoProfile {
   return {
@@ -61,7 +75,12 @@ function buildNgos(): NgoProfile[] {
 describe('NgoExplorer', () => {
   beforeEach(() => {
     mockReplace.mockClear();
+    mockPrefetch.mockClear();
     mockSearchParams = new URLSearchParams();
+  });
+
+  afterEach(() => {
+    setConnection(undefined);
   });
 
   it.each([
@@ -247,5 +266,53 @@ describe('NgoExplorer', () => {
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5);
     expect(screen.getByText('Education Fund 0')).toBeInTheDocument();
     expect(screen.queryByText('Clean Water Org 0')).not.toBeInTheDocument();
+  });
+
+  it('prefetches a profile route and data once per card on hover and focus', () => {
+    const ngos = [makeNgo({ id: 'a', name: 'Alpha' }), makeNgo({ id: 'b', name: 'Beta' })];
+    renderWithIntl(<NgoExplorer ngos={ngos} />);
+    const alpha = screen.getByRole('link', { name: /Alpha/ });
+    const beta = screen.getByRole('link', { name: /Beta/ });
+
+    fireEvent.mouseEnter(alpha);
+    expect(mockPrefetch).toHaveBeenCalledTimes(1);
+    expect(mockPrefetch).toHaveBeenCalledWith('/ngos/a', { kind: 'full' });
+
+    // Repeat hover and focus on the same card do not prefetch again.
+    fireEvent.mouseEnter(alpha);
+    fireEvent.focus(alpha);
+    expect(mockPrefetch).toHaveBeenCalledTimes(1);
+
+    fireEvent.focus(beta);
+    expect(mockPrefetch).toHaveBeenCalledTimes(2);
+    expect(mockPrefetch).toHaveBeenLastCalledWith('/ngos/b', { kind: 'full' });
+
+    fireEvent.focus(beta);
+    fireEvent.mouseEnter(beta);
+    expect(mockPrefetch).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    { saveData: true, effectiveType: '4g' },
+    { saveData: false, effectiveType: 'slow-2g' },
+    { saveData: false, effectiveType: '2g' },
+  ])('skips prefetching on slow or data saver connections: %o', (connection) => {
+    setConnection(connection);
+    renderWithIntl(<NgoExplorer ngos={[makeNgo({ id: 'a', name: 'Alpha' })]} />);
+    const card = screen.getByRole('link', { name: /Alpha/ });
+
+    fireEvent.mouseEnter(card);
+    fireEvent.focus(card);
+
+    expect(mockPrefetch).not.toHaveBeenCalled();
+  });
+
+  it('prefetches on a fast connection with saveData off', () => {
+    setConnection({ saveData: false, effectiveType: '4g' });
+    renderWithIntl(<NgoExplorer ngos={[makeNgo({ id: 'a', name: 'Alpha' })]} />);
+
+    fireEvent.focus(screen.getByRole('link', { name: /Alpha/ }));
+
+    expect(mockPrefetch).toHaveBeenCalledWith('/ngos/a', { kind: 'full' });
   });
 });
