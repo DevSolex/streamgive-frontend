@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   applyTheme,
   applyThemePreference,
+  CONTRAST_STORAGE_KEY,
   getAppliedTheme,
   getStoredPreference,
   getSystemTheme,
@@ -215,6 +216,22 @@ describe('THEME_INIT_SCRIPT', () => {
       expect(window.matchMedia).toHaveBeenCalledWith('(prefers-color-scheme: dark)');
     },
   );
+
+  it.each(['on', 'off'])('sets data-contrast to the stored value %s', (stored) => {
+    localStorage.setItem(CONTRAST_STORAGE_KEY, stored);
+
+    const html = runThemeInitScript();
+
+    expect(html).toHaveAttribute('data-contrast', stored);
+  });
+
+  it.each([null, '', 'high'])('leaves data-contrast unset for the stored value %s', (stored) => {
+    if (stored !== null) localStorage.setItem(CONTRAST_STORAGE_KEY, stored);
+
+    const html = runThemeInitScript();
+
+    expect(html).not.toHaveAttribute('data-contrast');
+  });
 
   it('does not throw when storage is unavailable before hydration', () => {
     const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {

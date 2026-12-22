@@ -3,6 +3,17 @@
 Donor and NGO web app for StreamGive, a recurring/streaming donation
 platform for verified NGOs on Stellar.
 
+## Screenshots
+
+The main pages in light and dark mode. They were captured from a local dev build
+against a mock API with sample NGOs, so the names and numbers are illustrative.
+
+| Page | Light | Dark |
+| --- | --- | --- |
+| Home | ![Home, light](docs/screenshots/home-light.png) | ![Home, dark](docs/screenshots/home-dark.png) |
+| NGO explorer | ![NGO explorer, light](docs/screenshots/explorer-light.png) | ![NGO explorer, dark](docs/screenshots/explorer-dark.png) |
+| Dashboard | ![Dashboard, light](docs/screenshots/dashboard-light.png) | ![Dashboard, dark](docs/screenshots/dashboard-dark.png) |
+
 ## Stack
 
 - Next.js (App Router), React, TypeScript

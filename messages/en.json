@@ -196,7 +196,8 @@
     "withdrawn": "Withdrawn",
     "created": "Created",
     "lastUpdated": "Last updated",
-    "onChainId": "On-chain ID"
+    "onChainId": "On-chain ID",
+    "streamId": "Stream ID"
   },
   "Explorer": {
     "heading": "Explore NGOs",
@@ -226,7 +227,9 @@
     "compareEmpty": "Select at least two NGOs to compare.",
     "compareBack": "Back to explorer",
     "verification": "Verification",
-    "notVerified": "Not verified"
+    "notVerified": "Not verified",
+    "backToTop": "Back to top",
+    "resultCount": "{count, plural, =0 {No NGOs found} one {# NGO found} other {# NGOs found}}"
   },
   "Apply": {
     "heading": "Apply as an NGO",
@@ -357,7 +360,18 @@
     "contractError7": "The deposit is too small to stream over this duration. Try a larger amount or a shorter duration.",
     "contractError8": "This NGO is not verified and cannot receive streams at this time.",
     "contractError9": "This token isn't accepted by the donation vault.",
-    "contractError10": "Your wallet balance is too low to cover this deposit."
+    "contractError10": "Your wallet balance is too low to cover this deposit.",
+    "stepsLabel": "Stream creation progress",
+    "stepReview": "Review",
+    "stepApprove": "Approve",
+    "stepSign": "Sign",
+    "stepConfirm": "Confirm",
+    "stepStatusDone": "completed",
+    "stepStatusCurrent": "current step",
+    "stepStatusFailed": "failed",
+    "stepStatusUpcoming": "not started",
+    "stepAnnouncement": "Step {current} of {total}: {name}",
+    "stepFailedAnnouncement": "Step {current} of {total} failed: {name}"
   },
   "DonateSuccess": {
     "metaTitle": "Stream started — {ngoName}",
@@ -371,6 +385,42 @@
     "shareBody": "Share {ngoName}'s profile so others can start their own stream.",
     "viewProfile": "View {ngoName}'s profile",
     "seeAllStreams": "See all your streams"
+  },
+  "RouteLoading": {
+    "dashboard": "Your donations",
+    "ngoAdmin": "NGO admin",
+    "platformAdmin": "Platform admin"
+  },
+  "Privacy": {
+    "title": "Privacy Policy",
+    "notPublished": "StreamGive hasn't published a privacy policy yet.",
+    "dataBeforeCode": "In the meantime, what we actually hold: the frontend keeps no server-side session. Wallet addresses, NGO applications and transaction records are handled by",
+    "dataAfterCode": ", and donation and withdrawal activity is itself public on the Stellar network, independent of this site.",
+    "questions": "Questions about data handling?",
+    "issueLink": "Open an issue on GitHub",
+    "newTabCue": "(opens in a new tab)"
+  },
+  "Terms": {
+    "title": "Terms of Service",
+    "notPublished": "StreamGive hasn't published formal terms of service yet.",
+    "openSourceBeforeLink": "StreamGive is open-source software (see the",
+    "githubOrg": "GitHub organization",
+    "openSourceAfterLink": ") that lets donors stream funds to verified NGOs on the Stellar network. Every donation, stream and withdrawal it facilitates is an on-chain transaction you sign yourself. The site is a client for the Stellar network, not a custodian of your funds.",
+    "questions": "Questions in the meantime?",
+    "issueLink": "Open an issue on GitHub",
+    "newTabCue": "(opens in a new tab)"
+  },
+  "Accessibility": {
+    "title": "Accessibility Statement",
+    "intro": "StreamGive aims to meet the Web Content Accessibility Guidelines (WCAG) 2.1 level AA. The site supports keyboard navigation, screen readers, reduced motion, and light, dark and high contrast themes.",
+    "limitationsHeading": "Known limitations",
+    "limitationWallet": "Wallet extensions and their signing prompts are outside our control and may not be fully accessible.",
+    "limitationTranslations": "Some translated pages may lag behind the English version.",
+    "limitationLive": "Live-updating figures, such as the impact page, refresh automatically.",
+    "reportHeading": "Report a barrier",
+    "reportBody": "If you run into an accessibility barrier, please tell us what page you were on and what assistive technology you use.",
+    "reportLink": "Open an issue on GitHub",
+    "newTabCue": "(opens in a new tab)"
   },
   "Metadata": {
     "title": "StreamGive — Transparent Donations for NGOs",
@@ -459,6 +509,38 @@
       "actions": "Actions"
     }
   },
+  "WithdrawButton": {
+    "submitted": "Withdrawal submitted — may take a few seconds to show below.",
+    "confirmPrompt": "Withdraw {amount} now?",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "nothing": "Nothing to withdraw yet — funds accrue as the stream runs.",
+    "fee": "Fee {fee}",
+    "checking": "Checking…",
+    "withdrawing": "Withdrawing…",
+    "withdraw": "Withdraw",
+    "loading": "Loading…"
+  },
+  "EmbedSnippet": {
+    "title": "Embed your donate widget",
+    "intro": "Paste this on your own website to accept streaming donations directly. Don't apply a restrictive <code>sandbox</code> attribute — wallet connection needs popups and scripts.",
+    "size": "Size",
+    "width": "Width",
+    "height": "Height",
+    "preset": {
+      "compact": "Compact (300×500)",
+      "standard": "Standard (400×600)",
+      "wide": "Wide (600×400)",
+      "custom": "Custom"
+    },
+    "copy": "Copy snippet",
+    "copied": "Snippet copied!",
+    "copyFailed": "Copy failed",
+    "srCopied": "Snippet copied to clipboard.",
+    "srError": "Could not copy the snippet. Select the text above and copy it manually.",
+    "preview": "Preview",
+    "previewTitle": "Donate widget preview"
+  },
   "Offline": {
     "title": "You are offline",
     "description": "It looks like you've lost your internet connection. Some features may be unavailable until you reconnect.",
@@ -467,6 +549,8 @@
   "Faq": {
     "title": "Frequently asked questions",
     "description": "Answers about streams, fees, cancelling, refunds and wallets.",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
     "items": [
       {
         "question": "What is a stream?",
@@ -515,6 +599,20 @@
     "ariaLabel": "Copy address {address}",
     "announceCopied": "Address copied to clipboard.",
     "announceFailed": "Could not copy the address. Copy it manually instead."
+  },
+  "RouteError": {
+    "eyebrow": "Something went wrong",
+    "heading": "We hit an unexpected issue.",
+    "body": "{subject} couldn’t be loaded right now. Please try again, or keep exploring StreamGive using the links above.",
+    "defaultSubject": "This page",
+    "reference": "Error reference:",
+    "retry": "Try again"
+  },
+  "Toast": {
+    "dismiss": "Dismiss notification"
+  },
+  "ShareButton": {
+    "share": "Share"
   },
   "CopyLinkButton": {
     "copy": "Copy link",

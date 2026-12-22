@@ -3,7 +3,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getNgos, type Ngo } from '@/lib/api';
 
 const BASE_URL = 'https://streamgive.example.com';
-const STATIC_URLS = [BASE_URL, `${BASE_URL}/ngos`, `${BASE_URL}/impact`, `${BASE_URL}/apply`];
+const STATIC_URLS = [
+  BASE_URL,
+  `${BASE_URL}/ngos`,
+  `${BASE_URL}/impact`,
+  `${BASE_URL}/apply`,
+  `${BASE_URL}/faq`,
+  `${BASE_URL}/verification`,
+  `${BASE_URL}/accessibility`,
+  `${BASE_URL}/privacy`,
+  `${BASE_URL}/terms`,
+];
 
 vi.mock('@/lib/api', () => ({
   getNgos: vi.fn(),

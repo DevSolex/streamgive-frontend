@@ -8,11 +8,13 @@ import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
 import { useToast } from '@/components/toast/ToastProvider';
 import { useWallet } from '@/components/wallet/WalletProvider';
 import { ConfirmDonationSummary } from '@/components/donate/ConfirmDonationSummary';
+import { CreateStreamSteps, type CreateStreamStep } from '@/components/donate/CreateStreamSteps';
 import { RatePreview } from '@/components/donate/RatePreview';
 import { calculateMaxSpendable, calculateStreamRate } from '@/components/donate/streamCalculations';
 import { TokenPicker, type TokenChoice } from '@/components/donate/TokenPicker';
 import { useDonationVaultClient } from '@/lib/donationVaultClient';
 import { DURATIONS } from '@/lib/durations';
+import { getStoredTokenChoice, storeTokenChoice } from '@/lib/lastToken';
 import { calculateMonthlyStream, SECONDS_PER_MONTH } from '@/lib/monthlyStream';
 import {
   formatAmount,
@@ -66,6 +68,10 @@ export function CreateStreamForm({
   const [durationSeconds, setDurationSeconds] = useState(DURATIONS[1].seconds);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Which wallet step is running while submitState is 'signing', and which one
+  // failed once it is 'error' (the stepper shows both).
+  const [signingStep, setSigningStep] = useState<CreateStreamStep>('approve');
+  const [failedStep, setFailedStep] = useState<CreateStreamStep | null>(null);
   const [streamId, setStreamId] = useState<string | null>(null);
   const [estimatedFee, setEstimatedFee] = useState<string | null>(null);
   // Computed once, at the moment the confirmation step opens (inside the
@@ -200,6 +206,14 @@ export function CreateStreamForm({
     submitState !== 'confirming' &&
     ready;
 
+  // Default to the token the donor chose last time. Read after mount, not in
+  // the useState initializer, so the server render and first client render
+  // agree; falls back to native when nothing usable is stored.
+  useEffect(() => {
+    const remembered = getStoredTokenChoice();
+    if (remembered) setTokenChoice(remembered);
+  }, []);
+
   // Looks up the real decimals for a custom token (issue #204) — native XLM
   // and USDC are both Stellar Asset Contracts, which are always 7, so only
   // the 'custom' path needs a network round trip. Runs on selectedTokenAddress
@@ -262,6 +276,7 @@ export function CreateStreamForm({
 
   function handleTokenChoiceChange(choice: TokenChoice): void {
     setTokenChoice(choice);
+    storeTokenChoice(choice);
     setDecimalsLookup(null);
     setBalanceLookup(null);
   }
@@ -316,6 +331,11 @@ export function CreateStreamForm({
       return;
     }
 
+    // Tracked in a local too: the catch block below needs the step that was
+    // running when the error was thrown, which state would report stale.
+    let step: CreateStreamStep = 'approve';
+    setSigningStep(step);
+    setFailedStep(null);
     setSubmitState('signing');
     setErrorMessage(null);
     setEstimatedFee(null);
@@ -334,7 +354,18 @@ export function CreateStreamForm({
       // signAndSend() goes on to trigger the wallet's signing prompt.
       setEstimatedFee(formatEstimatedFee(tx.built?.fee));
 
-      const sent = await tx.signAndSend();
+      step = 'sign';
+      setSigningStep(step);
+      const sent = await tx.signAndSend({
+        // The signed transaction has been submitted; what remains is waiting
+        // for the network to confirm it.
+        watcher: {
+          onSubmitted: () => {
+            step = 'confirm';
+            setSigningStep(step);
+          },
+        },
+      });
       const newStreamId = String(sent?.result ?? '');
 
       setStreamId(newStreamId);
@@ -348,7 +379,11 @@ export function CreateStreamForm({
       setMonthlyAmount('');
       setMonthsCount('1');
       setDurationSeconds(DURATIONS[1].seconds);
-      handleTokenChoiceChange('native');
+      // Back to the donor's remembered token (not 'native'), so a finished
+      // donation does not overwrite the saved choice.
+      setTokenChoice(getStoredTokenChoice() ?? 'native');
+      setDecimalsLookup(null);
+      setBalanceLookup(null);
       setCustomToken('');
       if (ngoId) {
         router.push(`/ngos/${ngoId}/donate/success?streamId=${newStreamId}`);
@@ -362,6 +397,7 @@ export function CreateStreamForm({
       setErrorMessage(
         knownContractError ? t(`contractError${contractCode}`) : t('transactionFailed'),
       );
+      setFailedStep(step);
       setSubmitState('error');
     } finally {
       setEstimatedFee(null);
@@ -631,6 +667,16 @@ export function CreateStreamForm({
         leftoverRaw={leftoverRaw}
         decimals={tokenDecimals ?? TOKEN_DECIMALS}
       />
+
+      {(submitState === 'confirming' || submitState === 'signing' || submitState === 'error') &&
+        (submitState !== 'error' || failedStep !== null) && (
+          <CreateStreamSteps
+            current={
+              submitState === 'confirming' ? 'review' : submitState === 'error' ? failedStep! : signingStep
+            }
+            failed={submitState === 'error'}
+          />
+        )}
 
       {submitState === 'signing' && estimatedFee && (
         <p className="text-sm text-gray-500 dark:text-gray-400">

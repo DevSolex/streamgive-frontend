@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
 import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
+import { RetryBlock } from '@/components/common/RetryBlock';
 import { DonateQrCode } from '@/components/ngos/DonateQrCode';
 import { EmbedSnippet } from '@/components/ngoAdmin/EmbedSnippet';
 import { NgoAdminStreamList } from '@/components/ngoAdmin/NgoAdminStreamList';
@@ -110,18 +111,10 @@ export default function NgoAdminPage() {
         )}
 
         {address && loadError && ngo === undefined && (
-          <div className="mt-8">
-            <p className="text-red-600 dark:text-red-400">
-              Couldn&apos;t load your NGO data. Please check your connection and try again.
-            </p>
-            <button
-              type="button"
-              onClick={() => void refresh()}
-              className="mt-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
-            >
-              Retry
-            </button>
-          </div>
+          <RetryBlock
+            message="Couldn't load your NGO data. Please check your connection and try again."
+            onRetry={() => void refresh()}
+          />
         )}
 
         {/* A background refresh failing must not blank out data we already

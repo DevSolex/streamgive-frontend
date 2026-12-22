@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useSyncExternalStore } from 'react';
 
 import { useCopyToClipboard } from '@/lib/useCopyToClipboard';
@@ -28,6 +29,9 @@ function getServerSnapshot() {
  * available, and falls back to a clipboard copy button with accessible status feedback.
  */
 export function ShareButton({ path, title, text, ariaLabel }: ShareButtonProps = {}) {
+  const t = useTranslations('ShareButton');
+  // The copy fallback reuses the wording of CopyLinkButton.
+  const tc = useTranslations('CopyLinkButton');
   const canNativeShare = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const { status, copy } = useCopyToClipboard();
 
@@ -61,10 +65,10 @@ export function ShareButton({ path, title, text, ariaLabel }: ShareButtonProps =
       <button
         type="button"
         onClick={handleShare}
-        aria-label={ariaLabel || 'Share'}
+        aria-label={ariaLabel || t('share')}
         className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
       >
-        Share
+        {t('share')}
       </button>
     );
   }
@@ -76,10 +80,10 @@ export function ShareButton({ path, title, text, ariaLabel }: ShareButtonProps =
         onClick={handleShare}
         aria-label={
           status === 'copied'
-            ? 'Link copied!'
+            ? tc('copied')
             : status === 'error'
-              ? 'Copy failed'
-              : (ariaLabel || 'Copy link')
+              ? tc('failed')
+              : (ariaLabel || tc('copy'))
         }
         className={`rounded-md border px-3 py-1.5 text-sm font-medium ${
           status === 'error'
@@ -87,11 +91,11 @@ export function ShareButton({ path, title, text, ariaLabel }: ShareButtonProps =
             : 'border-gray-300 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800'
         }`}
       >
-        {status === 'copied' ? 'Link copied!' : status === 'error' ? 'Copy failed' : 'Copy link'}
+        {status === 'copied' ? tc('copied') : status === 'error' ? tc('failed') : tc('copy')}
       </button>
       <span role="status" aria-live="polite" className="sr-only">
-        {status === 'copied' && 'Link copied to clipboard.'}
-        {status === 'error' && 'Could not copy the link. Copy it from the address bar instead.'}
+        {status === 'copied' && tc('announceCopied')}
+        {status === 'error' && tc('announceFailed')}
       </span>
     </>
   );

@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 
 import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
+import { RetryBlock } from '@/components/common/RetryBlock';
 import { ApplicationQueue } from '@/components/platformAdmin/ApplicationQueue';
 import { useApplicationReview } from '@/components/platformAdmin/useApplicationReview';
 import { usePlatformAdminData } from '@/components/platformAdmin/usePlatformAdminData';
