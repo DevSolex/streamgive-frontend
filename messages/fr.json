@@ -71,7 +71,39 @@
     "troubleConnecting": "Un problème de connexion ?"
   },
   "ImpactPage": {
-    "updated": "Mis à jour {time}"
+    "updated": "Mis à jour {time}",
+    "title": "Impact de la plateforme",
+    "autoUpdate": "Mise à jour automatique toutes les {seconds} secondes.",
+    "loadError": "Impossible de charger les statistiques de la plateforme. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "refreshError": "Actualisation impossible : derniers chiffres chargés affichés.",
+    "refreshErrorAt": "Actualisation impossible : derniers chiffres chargés affichés (dernière mise à jour {time}).",
+    "loading": "Chargement…",
+    "totalCommitted": "Total engagé",
+    "totalWithdrawn": "Retiré par les ONG",
+    "activeStreams": "Flux actifs",
+    "verifiedNgos": "ONG vérifiées"
+  },
+  "VerifiedNgoList": {
+    "title": "ONG vérifiées",
+    "empty": "Aucune ONG vérifiée.",
+    "registered": "Inscrite le {date}",
+    "cancel": "Annuler",
+    "working": "En cours…",
+    "confirmRevoke": "Confirmer la révocation",
+    "revoke": "Révoquer"
+  },
+  "DonatePage": {
+    "loadError": "Impossible de charger les détails de cette ONG. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "heading": "Commencer à diffuser vers {ngoName}",
+    "unverified": "{ngoName} n'est pas encore vérifiée et ne peut pas recevoir de flux pour le moment."
+  },
+  "NotFoundPage": {
+    "title": "Page introuvable",
+    "body": "Nous n'avons pas trouvé ce que vous cherchiez. Elle a peut-être été déplacée ou le lien n'est plus à jour.",
+    "home": "Retour à l'accueil",
+    "explore": "Explorer les ONG"
   },
   "RouteProgressBar": {
     "loadingPage": "Chargement de la page"
