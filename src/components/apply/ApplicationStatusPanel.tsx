@@ -4,6 +4,13 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import type { NgoApplicationStatus } from '@/lib/api';
+import {
+  type ApplicationStatus,
+  assertNever,
+  isApprovedApplication,
+  isPendingApplication,
+  isRejectedApplication,
+} from '@/lib/status';
 
 const PANEL_STYLES = {
   PENDING:
@@ -14,14 +21,27 @@ const PANEL_STYLES = {
     'border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-200',
 } as const;
 
+function panelStyle(status: ApplicationStatus): string {
+  switch (status) {
+    case 'PENDING':
+      return PANEL_STYLES.PENDING;
+    case 'APPROVED':
+      return PANEL_STYLES.APPROVED;
+    case 'REJECTED':
+      return PANEL_STYLES.REJECTED;
+    default:
+      return assertNever(status);
+  }
+}
+
 export function ApplicationStatusPanel({ application }: { application: NgoApplicationStatus }) {
   const t = useTranslations('ApplicationStatus');
   return (
     <div
       role="status"
-      className={`mt-8 max-w-md rounded-lg border p-6 ${PANEL_STYLES[application.status]}`}
+      className={`mt-8 max-w-md rounded-lg border p-6 ${panelStyle(application.status)}`}
     >
-      {application.status === 'PENDING' && (
+      {isPendingApplication(application) && (
         <>
           <p className="font-medium">{t('pending')}</p>
           <p className="mt-1 text-sm">
@@ -30,7 +50,7 @@ export function ApplicationStatusPanel({ application }: { application: NgoApplic
         </>
       )}
 
-      {application.status === 'APPROVED' && (
+      {isApprovedApplication(application) && (
         <>
           <p className="font-medium">{t('approved')}</p>
           <p className="mt-1 text-sm">
@@ -43,7 +63,7 @@ export function ApplicationStatusPanel({ application }: { application: NgoApplic
         </>
       )}
 
-      {application.status === 'REJECTED' && (
+      {isRejectedApplication(application) && (
         <>
           <p className="font-medium">{t('rejected')}</p>
           {application.reviewNote && (

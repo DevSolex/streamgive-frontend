@@ -52,7 +52,8 @@
     "privacy": "Confidentialité",
     "terms": "Conditions d'utilisation",
     "accessibility": "Accessibilité",
-    "newTabCue": "(s'ouvre dans un nouvel onglet)"
+    "newTabCue": "(s'ouvre dans un nouvel onglet)",
+    "verification": "Vérification"
   },
   "WalletButton": {
     "connectWallet": "Connecter le portefeuille",
@@ -620,5 +621,42 @@
       "reject": "Impossible de rejeter la candidature.",
       "revoke": "Impossible de révoquer l'approbation."
     }
+  },
+  "Offline": {
+    "title": "Vous êtes hors ligne",
+    "description": "Il semble que vous ayez perdu votre connexion Internet. Certaines fonctionnalités peuvent être indisponibles jusqu'à votre reconnexion.",
+    "retry": "Réessayer"
+  },
+  "Verification": {
+    "title": "Comment les ONG sont vérifiées",
+    "description": "Un badge « vérifiée » signifie que StreamGive a examiné l'ONG avant qu'elle puisse recevoir des dons. Voici ce que nous contrôlons et ce que nous ne contrôlons pas.",
+    "stepsHeading": "Ce que nous vérifions",
+    "steps": [
+      {
+        "title": "Identité",
+        "description": "Nous confirmons que l'ONG est une véritable organisation et que la personne qui postule est autorisée à agir en son nom."
+      },
+      {
+        "title": "Mission et activités",
+        "description": "Nous examinons ce que l'ONG déclare faire afin de nous assurer qu'il s'agit d'une cause caritative légitime."
+      },
+      {
+        "title": "Portefeuille et enregistrement on-chain",
+        "description": "L'ONG enregistre son propre portefeuille Stellar dans le registre on-chain. Nous vérifions que le portefeuille avec lequel elle recevra les dons correspond à la candidature."
+      },
+      {
+        "title": "Approbation de l'administrateur",
+        "description": "Un administrateur de la plateforme approuve la candidature on-chain. C'est seulement alors que l'ONG apparaît dans l'explorateur avec un badge de vérification."
+      }
+    ],
+    "limitsHeading": "Ce que la vérification ne signifie pas",
+    "limits": [
+      "Nous n'auditons pas les finances, les dépenses ni l'impact d'une ONG.",
+      "Un badge n'est ni une recommandation ni une promesse qu'un don sera utilisé d'une manière particulière.",
+      "La vérification peut être révoquée et peut expirer. Le profil indique le statut actuel.",
+      "Faites toujours vos propres recherches avant de donner, surtout pour des montants importants."
+    ],
+    "footerNote": "Vous pouvez signaler un problème concernant une ONG depuis sa page de profil.",
+    "backToNgos": "Explorer les ONG vérifiées"
   }
 }
