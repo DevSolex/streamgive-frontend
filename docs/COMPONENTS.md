@@ -24,7 +24,11 @@ src/components/
 │   ├── EndingSoonBadge.tsx      - Amber badge for a stream that is close to running out of funds. Used on the dashboard page.
 │   └── StreamControls.tsx       — Donor controls for an active stream: top up, modify the rate, or cancel it.
 ├── donate/
-│   └── CreateStreamForm.tsx     — Form to start a new donation stream to an NGO (amount, token, duration).
+│   ├── ConfirmDonationSummary.tsx - Confirmation dialog shown before a donor signs: NGO, token, amount, per-second rate, duration and end date, with Cancel and Confirm & Sign buttons. Used by CreateStreamForm.
+│   ├── CreateStreamForm.tsx     — Form to start a new donation stream to an NGO (amount, token, duration).
+│   ├── RatePreview.tsx          - Shows the per-second rate for the entered amount, a "too small" warning, and the remainder that stays in the stream's balance. Used by CreateStreamForm.
+│   ├── TokenPicker.tsx          - Radio choice between XLM, USDC and a custom token contract address, with address validation messages. Used by CreateStreamForm.
+│   └── streamCalculations.ts    - Pure helpers: calculateStreamRate (rate, leftover and effective total for a deposit and duration) and calculateMaxSpendable (balance minus the native XLM reserve). Used by CreateStreamForm.
 ├── embed/
 │   └── EmbedAutoResizer.tsx     - Posts the widget's height to the parent window as streamgive:resize so a host page can resize its iframe. Used on the embed page.
 ├── faq/
@@ -48,6 +52,13 @@ src/components/
 │   ├── DonateQrCode.tsx         — QR code linking to an NGO's donate page, with a PNG download link for offline/print sharing.
 │   ├── NgoCardSkeleton.tsx      — Loading placeholder matching the shape of a rendered NGO card.
 │   └── NgoExplorer.tsx          — Searchable, sortable, paginated grid of verified NGOs.
+├── platformAdmin/
+│   ├── ApplicationQueue.tsx     - Status tabs (pending, approved, rejected), the application cards and the load-more button. Used by the platform-admin page.
+│   ├── ApplicationReviewActions.tsx - The review column of an application card: reviewer note, approve and reject confirm steps, and retry. Used by ApplicationQueue.
+│   ├── VerifiedNgoList.tsx      - List of verified NGOs with a revoke confirm step. Used by the platform-admin page.
+│   ├── useApplicationReview.ts  - Hook holding the approve and reject flow, including the fee estimate and confirm steps. Used by the platform-admin page.
+│   ├── usePlatformAdminData.ts  - Hook that loads the application queue (per status, with load more) and the verified NGO list for the admin wallet. Used by the platform-admin page.
+│   └── useRevokeNgo.ts          - Hook holding the revoke flow for a verified NGO, with its confirm step. Used by the platform-admin page through VerifiedNgoList.
 ├── streams/
 │   └── StreamDetailsModal.tsx   — Modal showing the full detail of a single stream (donor, token, rate, balance, timestamps).
 ├── toast/
