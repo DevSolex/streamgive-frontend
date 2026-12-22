@@ -52,6 +52,13 @@ src/components/
 │   ├── DonateQrCode.tsx         — QR code linking to an NGO's donate page, with a PNG download link for offline/print sharing.
 │   ├── NgoCardSkeleton.tsx      — Loading placeholder matching the shape of a rendered NGO card.
 │   └── NgoExplorer.tsx          — Searchable, sortable, paginated grid of verified NGOs.
+├── platformAdmin/
+│   ├── ApplicationQueue.tsx     - Status tabs (pending, approved, rejected), the application cards and the load-more button. Used by the platform-admin page.
+│   ├── ApplicationReviewActions.tsx - The review column of an application card: reviewer note, approve and reject confirm steps, and retry. Used by ApplicationQueue.
+│   ├── VerifiedNgoList.tsx      - List of verified NGOs with a revoke confirm step. Used by the platform-admin page.
+│   ├── useApplicationReview.ts  - Hook holding the approve and reject flow, including the fee estimate and confirm steps. Used by the platform-admin page.
+│   ├── usePlatformAdminData.ts  - Hook that loads the application queue (per status, with load more) and the verified NGO list for the admin wallet. Used by the platform-admin page.
+│   └── useRevokeNgo.ts          - Hook holding the revoke flow for a verified NGO, with its confirm step. Used by the platform-admin page through VerifiedNgoList.
 ├── streams/
 │   └── StreamDetailsModal.tsx   — Modal showing the full detail of a single stream (donor, token, rate, balance, timestamps).
 ├── toast/
