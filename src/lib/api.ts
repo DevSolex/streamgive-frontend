@@ -1,4 +1,13 @@
+import {
+  applicationStatusSchema,
+  ngoProfileSchema,
+  ngosSchema,
+  parseResponse,
+  streamsSchema,
+  withdrawalsSchema,
+} from './api-schemas';
 import { API_URL } from './config';
+import type { ApplicationStatus, StreamStatus } from './status';
 
 // A hung backend should fail loudly rather than leave the UI on a loading
 // spinner forever. AbortSignal.timeout() rejects the fetch with a
@@ -77,7 +86,7 @@ export async function getNgos(signal?: AbortSignal): Promise<Ngo[]> {
   if (!res.ok) {
     throw new Error(`Failed to fetch NGOs: ${res.status}`);
   }
-  return res.json();
+  return parseResponse('/ngos', ngosSchema, await res.json());
 }
 
 export type NgoProfile = Ngo & {
@@ -120,7 +129,7 @@ export async function getNgo(id: string, signal?: AbortSignal): Promise<NgoProfi
   if (!res.ok) {
     throw new Error(`Failed to fetch NGO ${id}: ${res.status}`);
   }
-  return res.json();
+  return parseResponse(`/ngos/${id}`, ngoProfileSchema, await res.json());
 }
 
 /**
@@ -145,7 +154,7 @@ export async function lookupNgoByAddress(address: string): Promise<NgoProfile | 
   if (!res.ok) {
     throw new Error(`Failed to look up NGO for ${address}: ${res.status}`);
   }
-  return res.json();
+  return parseResponse('/ngos/lookup', ngoProfileSchema, await res.json());
 }
 
 export type Stream = {
@@ -156,7 +165,7 @@ export type Stream = {
   balance: string;
   withdrawn: string;
   /** PAUSED is only sent by backends that track paused streams. */
-  status: 'ACTIVE' | 'PAUSED' | 'CANCELLED';
+  status: StreamStatus;
   createdAt: string;
   updatedAt: string;
   /** Optional start time of a stream created with a delayed start. */
@@ -191,7 +200,7 @@ export async function getStreams(
   if (!res.ok) {
     throw new Error(`Failed to fetch streams: ${res.status}`);
   }
-  return res.json();
+  return parseResponse('/streams', streamsSchema, await res.json());
 }
 
 export type Withdrawal = {
@@ -224,7 +233,11 @@ export async function getWithdrawals(ngoId: string, signal?: AbortSignal): Promi
   if (!res.ok) {
     throw new Error(`Failed to fetch withdrawals for NGO ${ngoId}: ${res.status}`);
   }
-  return res.json();
+  return parseResponse(
+    `/ngos/${ngoId}/withdrawals`,
+    withdrawalsSchema,
+    await res.json(),
+  );
 }
 
 export type NgoApplicationInput = {
@@ -244,7 +257,7 @@ export type NgoApplication = {
   website: string | null;
   contactEmail: string;
   country: string | null;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: ApplicationStatus;
   reviewNote: string | null;
   createdAt: string;
   updatedAt: string;
@@ -273,7 +286,11 @@ export async function getApplicationStatus(
   if (!res.ok) {
     throw new Error(`Failed to fetch application status: ${res.status}`);
   }
-  return res.json();
+  return parseResponse(
+    '/ngo-applications/status',
+    applicationStatusSchema,
+    await res.json(),
+  ) as NgoApplicationStatus;
 }
 
 /** Shape of the backend's error responses: a top-level message plus,

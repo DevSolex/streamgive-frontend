@@ -72,7 +72,39 @@
     "troubleConnecting": "Trouble connecting?"
   },
   "ImpactPage": {
-    "updated": "Updated {time}"
+    "updated": "Updated {time}",
+    "title": "Platform impact",
+    "autoUpdate": "Updates automatically every {seconds} seconds.",
+    "loadError": "Couldn't load platform stats. Please check your connection and try again.",
+    "retry": "Retry",
+    "refreshError": "Couldn't refresh — showing the last numbers we loaded.",
+    "refreshErrorAt": "Couldn't refresh — showing the last numbers we loaded (last updated {time}).",
+    "loading": "Loading…",
+    "totalCommitted": "Total committed",
+    "totalWithdrawn": "Withdrawn by NGOs",
+    "activeStreams": "Active streams",
+    "verifiedNgos": "Verified NGOs"
+  },
+  "VerifiedNgoList": {
+    "title": "Verified NGOs",
+    "empty": "No verified NGOs.",
+    "registered": "Registered {date}",
+    "cancel": "Cancel",
+    "working": "Working…",
+    "confirmRevoke": "Confirm Revoke",
+    "revoke": "Revoke"
+  },
+  "DonatePage": {
+    "loadError": "Couldn't load this NGO's details. Please check your connection and try again.",
+    "retry": "Retry",
+    "heading": "Start streaming to {ngoName}",
+    "unverified": "{ngoName} is not yet verified and cannot receive streams at this time."
+  },
+  "NotFoundPage": {
+    "title": "Page not found",
+    "body": "We couldn't find what you were looking for. It may have been moved or the link may be out of date.",
+    "home": "Go home",
+    "explore": "Explore NGOs"
   },
   "RouteProgressBar": {
     "loadingPage": "Loading page"
@@ -509,37 +541,40 @@
       "actions": "Actions"
     }
   },
-  "WithdrawButton": {
-    "submitted": "Withdrawal submitted — may take a few seconds to show below.",
-    "confirmPrompt": "Withdraw {amount} now?",
-    "confirm": "Confirm",
-    "cancel": "Cancel",
-    "nothing": "Nothing to withdraw yet — funds accrue as the stream runs.",
-    "fee": "Fee {fee}",
-    "checking": "Checking…",
-    "withdrawing": "Withdrawing…",
-    "withdraw": "Withdraw",
-    "loading": "Loading…"
+  "NgoAdminPage": {
+    "title": "NGO admin",
+    "connectPrompt": "Connect your NGO's wallet to manage your streams.",
+    "loading": "Loading…",
+    "loadError": "Couldn't load your NGO data. Please check your connection and try again.",
+    "retry": "Retry",
+    "refreshError": "Couldn't refresh — showing the last data we loaded.",
+    "notRegistered": "This wallet isn't registered as an NGO yet.",
+    "applyHere": "Apply here",
+    "awaitingReview": "Your application is awaiting review.",
+    "awaitingReviewHelp": "We've received the application for {name}. You'll be able to manage streams here once it's verified.",
+    "managing": "Managing streams for {name}.",
+    "totalWithdrawn": "Total withdrawn",
+    "remainingBalance": "Remaining balance",
+    "activeStreams": "Active streams"
   },
-  "EmbedSnippet": {
-    "title": "Embed your donate widget",
-    "intro": "Paste this on your own website to accept streaming donations directly. Don't apply a restrictive <code>sandbox</code> attribute — wallet connection needs popups and scripts.",
-    "size": "Size",
-    "width": "Width",
-    "height": "Height",
-    "preset": {
-      "compact": "Compact (300×500)",
-      "standard": "Standard (400×600)",
-      "wide": "Wide (600×400)",
-      "custom": "Custom"
+  "NgoAdminStreamList": {
+    "status": "Status",
+    "all": "All",
+    "active": "Active",
+    "paused": "Paused",
+    "cancelled": "Cancelled",
+    "sortBy": "Sort by",
+    "sort": {
+      "date-desc": "Newest first",
+      "date-asc": "Oldest first",
+      "amount-desc": "Largest balance first",
+      "amount-asc": "Smallest balance first"
     },
-    "copy": "Copy snippet",
-    "copied": "Snippet copied!",
-    "copyFailed": "Copy failed",
-    "srCopied": "Snippet copied to clipboard.",
-    "srError": "Could not copy the snippet. Select the text above and copy it manually.",
-    "preview": "Preview",
-    "previewTitle": "Donate widget preview"
+    "empty": "No one has started a stream to you yet.",
+    "noMatch": "No streams match this filter.",
+    "balance": "Balance {amount}",
+    "withdrawn": "Withdrawn {amount}",
+    "viewDetails": "View details"
   },
   "Offline": {
     "title": "You are offline",

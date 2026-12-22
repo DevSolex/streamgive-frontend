@@ -63,27 +63,33 @@ export default function ImpactPage() {
 
   return (
     <main id="main" className="px-6 py-16 sm:px-12">
-        <h1 className="text-2xl font-bold">Platform impact</h1>
+        <h1 className="text-2xl font-bold">{t('title')}</h1>
         <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          Updates automatically every {POLL_INTERVAL_MS / 1000} seconds.
+          {t('autoUpdate', { seconds: POLL_INTERVAL_MS / 1000 })}
         </p>
 
         {loadError && !impact && (
-          <RetryBlock
-            message="Couldn't load platform stats. Please check your connection and try again."
-            onRetry={() => {
-              setLoadError(false);
-              setRetryCount((c) => c + 1);
-            }}
-          />
+          <div className="mt-8">
+            <p className="text-red-600 dark:text-red-400">
+              {t('loadError')}
+            </p>
+            <button
+              type="button"
+              onClick={() => { setLoadError(false); setRetryCount((c) => c + 1); }}
+              className="mt-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+            >
+              {t('retry')}
+            </button>
+          </div>
         )}
 
         {/* Keep the last good numbers on screen when a later poll fails;
             the next successful poll clears the notice. */}
         {loadError && impact && (
           <p role="status" className="mt-8 text-sm text-amber-700 dark:text-amber-400">
-            Couldn&apos;t refresh — showing the last numbers we loaded
-            {lastUpdated ? ` (last updated ${lastUpdated.toLocaleTimeString()})` : ''}.
+            {lastUpdated
+              ? t('refreshErrorAt', { time: lastUpdated.toLocaleTimeString() })
+              : t('refreshError')}
           </p>
         )}
 
@@ -95,30 +101,30 @@ export default function ImpactPage() {
                 <div className="mt-2 h-8 w-32 rounded bg-gray-200 dark:bg-gray-800" />
               </div>
             ))}
-            <span className="sr-only">Loading…</span>
+            <span className="sr-only">{t('loading')}</span>
           </div>
         )}
 
         {impact && (
           <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Total committed</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('totalCommitted')}</dt>
               <dd className="text-2xl font-bold">
                 {formatAmount(impact.totalCommitted.toString())}
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Withdrawn by NGOs</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('totalWithdrawn')}</dt>
               <dd className="text-2xl font-bold">
                 {formatAmount(impact.totalWithdrawn.toString())}
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Active streams</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('activeStreams')}</dt>
               <dd className="text-2xl font-bold">{impact.activeStreams}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Verified NGOs</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('verifiedNgos')}</dt>
               <dd className="text-2xl font-bold">{impact.ngoCount}</dd>
             </div>
           </dl>
