@@ -47,7 +47,7 @@ describe('FaqAccordion', () => {
     const user = userEvent.setup();
     render(<FaqAccordion items={items} />);
 
-    await user.tab();
+    screen.getByRole('button', { name: 'What is a stream?' }).focus();
     expect(screen.getByRole('button', { name: 'What is a stream?' })).toHaveFocus();
     await user.keyboard('{Enter}');
     expect(screen.getByText('A recurring donation.')).toBeVisible();
@@ -76,5 +76,18 @@ describe('FaqAccordion', () => {
     const region = screen.getByRole('region', { name: 'Can I cancel?' });
     expect(button).toHaveAttribute('aria-controls', region.id);
     expect(region).toHaveTextContent('Yes, at any time.');
+  });
+
+  it('opens and closes every answer with the expand all button', async () => {
+    const user = userEvent.setup();
+    render(<FaqAccordion items={items} />);
+
+    await user.click(screen.getByRole('button', { name: 'Expand all' }));
+    expect(screen.getByText('A recurring donation.')).toBeVisible();
+    expect(screen.getByText('Yes, at any time.')).toBeVisible();
+
+    await user.click(screen.getByRole('button', { name: 'Collapse all' }));
+    expect(screen.queryByText('A recurring donation.')).not.toBeVisible();
+    expect(screen.queryByText('Yes, at any time.')).not.toBeVisible();
   });
 });

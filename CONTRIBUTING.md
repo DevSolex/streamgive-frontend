@@ -269,6 +269,14 @@ staged files only (see the `lint-staged` block in `package.json`).
 To skip it for one commit, use `git commit --no-verify` (or `HUSKY=0 git commit`).
 CI still runs lint and typecheck, so a skipped hook only moves the failure later.
 
+## Translations checklist
+
+User-facing text lives in the message files under `messages/` (`en.json`,
+`es.json` and `fr.json`). Before opening a PR that adds or changes text:
+
+- [ ] Update every message file in the same pull request. A key added only
+  to `en.json` leaves Spanish and French visitors with missing text.
+
 ## Accessibility checklist
 
 This project has already had a pass of accessibility fixes (color contrast,

@@ -1,5 +1,7 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { renderWithIntl } from '@/test/renderWithIntl';
 
 import { ShareButton } from './ShareButton';
 
@@ -37,7 +39,7 @@ describe('ShareButton', () => {
         value: mockShare,
       });
 
-      render(<ShareButton title="Test NGO" ariaLabel="Share Test NGO" />);
+      renderWithIntl(<ShareButton title="Test NGO" ariaLabel="Share Test NGO" />);
 
       const button = screen.getByRole('button', { name: 'Share Test NGO' });
       expect(button).toBeInTheDocument();
@@ -63,7 +65,7 @@ describe('ShareButton', () => {
         value: mockShare,
       });
 
-      render(<ShareButton title="Test NGO" />);
+      renderWithIntl(<ShareButton title="Test NGO" />);
       const button = screen.getByRole('button', { name: 'Share' });
 
       await act(async () => {
@@ -87,7 +89,7 @@ describe('ShareButton', () => {
         value: { writeText: mockWriteText },
       });
 
-      render(<ShareButton title="Test NGO" />);
+      renderWithIntl(<ShareButton title="Test NGO" />);
       const button = screen.getByRole('button', { name: 'Share' });
 
       await act(async () => {
@@ -109,7 +111,7 @@ describe('ShareButton', () => {
     });
 
     it('falls back to copy button when navigator.share does not exist', async () => {
-      render(<ShareButton path="/ngos/ngo-455" ariaLabel="Copy profile link" />);
+      renderWithIntl(<ShareButton path="/ngos/ngo-455" ariaLabel="Copy profile link" />);
 
       const button = screen.getByRole('button', { name: 'Copy profile link' });
       expect(button).toBeInTheDocument();
@@ -134,7 +136,7 @@ describe('ShareButton', () => {
 
     it('shows error state when clipboard copy fails', async () => {
       vi.mocked(navigator.clipboard.writeText).mockRejectedValue(new Error('Clipboard denied'));
-      render(<ShareButton />);
+      renderWithIntl(<ShareButton />);
 
       const button = screen.getByRole('button', { name: 'Copy link' });
       await act(async () => {

@@ -1,9 +1,11 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
+import { RetryBlock } from '@/components/common/RetryBlock';
 import { DonateQrCode } from '@/components/ngos/DonateQrCode';
 import { EmbedSnippet } from '@/components/ngoAdmin/EmbedSnippet';
 import { NgoAdminStreamList } from '@/components/ngoAdmin/NgoAdminStreamList';
@@ -15,6 +17,7 @@ import { formatTokenTotals } from '@/lib/format';
 import { useLatestRequest } from '@/lib/useLatestRequest';
 
 export default function NgoAdminPage() {
+  const t = useTranslations('NgoAdminPage');
   const { address } = useWallet();
   // undefined = not looked up yet, null = this address has no NGO record at all
   const [ngo, setNgo] = useState<Ngo | null | undefined>(undefined);
@@ -90,12 +93,12 @@ export default function NgoAdminPage() {
   return (
     <>
       <main id="main" className="px-6 py-16 sm:px-12">
-        <h1 className="text-2xl font-bold">NGO admin</h1>
+        <h1 className="text-2xl font-bold">{t('title')}</h1>
 
         {!address && (
           <ConnectWalletPrompt
             className="mt-8"
-            message="Connect your NGO's wallet to manage your streams."
+            message={t('connectPrompt')}
           />
         )}
 
@@ -105,21 +108,21 @@ export default function NgoAdminPage() {
             mounted while it runs in the background. */}
         {address && loading && ngo === undefined && (
           <p role="status" className="mt-8 text-gray-500 dark:text-gray-400">
-            Loading…
+            {t('loading')}
           </p>
         )}
 
         {address && loadError && ngo === undefined && (
           <div className="mt-8">
             <p className="text-red-600 dark:text-red-400">
-              Couldn&apos;t load your NGO data. Please check your connection and try again.
+              {t('loadError')}
             </p>
             <button
               type="button"
               onClick={() => void refresh()}
               className="mt-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
             >
-              Retry
+              {t('retry')}
             </button>
           </div>
         )}
@@ -128,15 +131,15 @@ export default function NgoAdminPage() {
             have — same reasoning as the impact page's poll failures. */}
         {address && loadError && ngo !== undefined && (
           <p role="status" className="mt-8 text-sm text-amber-700 dark:text-amber-400">
-            Couldn&apos;t refresh — showing the last data we loaded.
+            {t('refreshError')}
           </p>
         )}
 
         {address && ngo === null && (
           <p className="mt-8 text-gray-600">
-            This wallet isn&apos;t registered as an NGO yet.{' '}
+            {t('notRegistered')}{' '}
             <Link href="/apply" className="underline">
-              Apply here
+              {t('applyHere')}
             </Link>
             .
           </p>
@@ -144,10 +147,9 @@ export default function NgoAdminPage() {
 
         {address && ngo && !ngo.verified && (
           <div className="mt-8 rounded-lg border border-gray-200 p-6">
-            <p className="font-medium">Your application is awaiting review.</p>
+            <p className="font-medium">{t('awaitingReview')}</p>
             <p className="mt-1 text-sm text-gray-600">
-              We&apos;ve received the application for {ngo.name}. You&apos;ll be able to manage
-              streams here once it&apos;s verified.
+              {t('awaitingReviewHelp', { name: ngo.name })}
             </p>
           </div>
         )}
@@ -155,7 +157,7 @@ export default function NgoAdminPage() {
         {address && ngo?.verified && (
           <>
             <p className="mt-2 text-gray-600 dark:text-gray-400">
-              Managing streams for {ngo.name}.
+              {t('managing', { name: ngo.name })}
             </p>
 
             <div className="flex flex-wrap items-start gap-8">
@@ -164,15 +166,15 @@ export default function NgoAdminPage() {
             </div>
             <dl className="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3">
               <div>
-                <dt className="text-sm text-gray-500 dark:text-gray-400">Total withdrawn</dt>
+                <dt className="text-sm text-gray-500 dark:text-gray-400">{t('totalWithdrawn')}</dt>
                 <dd className="text-lg font-semibold">{totalWithdrawn}</dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500 dark:text-gray-400">Remaining balance</dt>
+                <dt className="text-sm text-gray-500 dark:text-gray-400">{t('remainingBalance')}</dt>
                 <dd className="text-lg font-semibold">{remainingBalance}</dd>
               </div>
               <div>
-                <dt className="text-sm text-gray-500 dark:text-gray-400">Active streams</dt>
+                <dt className="text-sm text-gray-500 dark:text-gray-400">{t('activeStreams')}</dt>
                 <dd className="text-lg font-semibold">{activeCount}</dd>
               </div>
             </dl>

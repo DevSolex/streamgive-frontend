@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
 import { CopyAddressButton } from '@/components/common/CopyAddressButton';
@@ -10,12 +11,7 @@ import { formatTokenAmount, truncateAddress } from '@/lib/format';
 type StatusFilter = 'all' | 'active' | 'cancelled';
 type SortOption = 'date-desc' | 'date-asc' | 'amount-desc' | 'amount-asc';
 
-const SORT_LABELS: Record<SortOption, string> = {
-  'date-desc': 'Newest first',
-  'date-asc': 'Oldest first',
-  'amount-desc': 'Largest balance first',
-  'amount-asc': 'Smallest balance first',
-};
+const SORT_OPTIONS: SortOption[] = ['date-desc', 'date-asc', 'amount-desc', 'amount-asc'];
 
 /**
  * Filters and sorts client-side — the NGO admin page already fetches every
@@ -59,6 +55,7 @@ export function NgoAdminStreamList({
   onWithdrawn: () => void;
   onViewDetails: (stream: Stream) => void;
 }) {
+  const t = useTranslations('NgoAdminStreamList');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [sort, setSort] = useState<SortOption>('date-desc');
 
@@ -70,7 +67,7 @@ export function NgoAdminStreamList({
   if (streams.length === 0) {
     return (
       <p className="mt-8 text-gray-600 dark:text-gray-400">
-        No one has started a stream to you yet.
+        {t('empty')}
       </p>
     );
   }
@@ -79,28 +76,28 @@ export function NgoAdminStreamList({
     <>
       <div className="mt-8 flex flex-wrap items-center gap-4 text-sm">
         <label className="flex items-center gap-2">
-          <span className="font-medium">Status</span>
+          <span className="font-medium">{t('status')}</span>
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
             className="rounded-md border border-gray-300 px-2 py-1 dark:border-gray-700 dark:bg-gray-900"
           >
-            <option value="all">All</option>
-            <option value="active">Active</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="all">{t('all')}</option>
+            <option value="active">{t('active')}</option>
+            <option value="cancelled">{t('cancelled')}</option>
           </select>
         </label>
 
         <label className="flex items-center gap-2">
-          <span className="font-medium">Sort by</span>
+          <span className="font-medium">{t('sortBy')}</span>
           <select
             value={sort}
             onChange={(event) => setSort(event.target.value as SortOption)}
             className="rounded-md border border-gray-300 px-2 py-1 dark:border-gray-700 dark:bg-gray-900"
           >
-            {(Object.entries(SORT_LABELS) as [SortOption, string][]).map(([value, label]) => (
+            {SORT_OPTIONS.map((value) => (
               <option key={value} value={value}>
-                {label}
+                {t(`sort.${value}`)}
               </option>
             ))}
           </select>
@@ -108,7 +105,7 @@ export function NgoAdminStreamList({
       </div>
 
       {visibleStreams.length === 0 ? (
-        <p className="mt-4 text-gray-600 dark:text-gray-400">No streams match this filter.</p>
+        <p className="mt-4 text-gray-600 dark:text-gray-400">{t('noMatch')}</p>
       ) : (
         <ul className="mt-4 space-y-4">
           {visibleStreams.map((stream) => (
@@ -123,13 +120,17 @@ export function NgoAdminStreamList({
                     <CopyAddressButton address={stream.donor.address} />
                   </div>
                   <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    {stream.status === 'ACTIVE' ? 'Active' : stream.status === 'PAUSED' ? 'Paused' : 'Cancelled'}
+                    {stream.status === 'ACTIVE'
+                      ? t('active')
+                      : stream.status === 'PAUSED'
+                        ? t('paused')
+                        : t('cancelled')}
                   </p>
                   <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
-                    Balance {formatTokenAmount(stream.balance, stream.tokenAddress)}
+                    {t('balance', { amount: formatTokenAmount(stream.balance, stream.tokenAddress) })}
                   </p>
                   <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">
-                    Withdrawn {formatTokenAmount(stream.withdrawn, stream.tokenAddress)}
+                    {t('withdrawn', { amount: formatTokenAmount(stream.withdrawn, stream.tokenAddress) })}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2">
@@ -138,7 +139,7 @@ export function NgoAdminStreamList({
                     onClick={() => onViewDetails(stream)}
                     className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
                   >
-                    View details
+                    {t('viewDetails')}
                   </button>
                   {stream.status === 'ACTIVE' && (
                     <WithdrawButton streamOnChainId={stream.onChainId} onWithdrawn={onWithdrawn} />

@@ -17,6 +17,29 @@ const MAX_COMPARE = 3;
 
 type SortOption = 'newest' | 'most-active-streams' | 'most-committed';
 
+type PrefetchOptions = NonNullable<Parameters<ReturnType<typeof useRouter>['prefetch']>[1]>;
+
+// 'full' prefetches the whole dynamic profile RSC payload, including its
+// server-fetched data; the default only reaches the loading.tsx boundary.
+const FULL_PREFETCH = { kind: 'full' } as PrefetchOptions;
+
+type NetworkInformation = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
+// Save-data and 2G/slow-2G users skip the background fetch.
+function canPrefetchProfile(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  if (!connection) return true;
+  return (
+    !connection.saveData &&
+    connection.effectiveType !== 'slow-2g' &&
+    connection.effectiveType !== '2g'
+  );
+}
+
 function sortNgos(ngos: NgoProfile[], sort: SortOption): NgoProfile[] {
   const copy = [...ngos];
   if (sort === 'most-active-streams') {
@@ -62,7 +85,15 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLUListElement>(null);
+  const prefetchedIdsRef = useRef<Set<string>>(new Set());
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  function prefetchProfile(id: string): void {
+    if (prefetchedIdsRef.current.has(id) || !canPrefetchProfile()) return;
+    prefetchedIdsRef.current.add(id);
+    router.prefetch(`/ngos/${id}`, FULL_PREFETCH);
+  }
 
   function toggleCompare(id: string): void {
     setCompareIds((current) => {
@@ -91,6 +122,21 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Show the back to top button once the reader has scrolled down a screen.
+  useEffect(() => {
+    function handleScroll(): void {
+      setShowBackToTop(window.scrollY > 400);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  function backToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    searchInputRef.current?.focus({ preventScroll: true });
+  }
 
   const queryString = searchParams.toString();
 
@@ -213,6 +259,10 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
         </p>
       )}
 
+      <p aria-live="polite" className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+        {t('resultCount', { count: filteredNgos.length })}
+      </p>
+
       {filteredNgos.length === 0 ? (
         <p className="mt-8 text-gray-600 dark:text-gray-400">
           {t('noSearchResults', { query: searchQuery.trim() })}
@@ -228,6 +278,9 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
             <li key={ngo.id}>
               <Link
                 href={`/ngos/${ngo.id}`}
+                prefetch={false}
+                onMouseEnter={() => prefetchProfile(ngo.id)}
+                onFocus={() => prefetchProfile(ngo.id)}
                 className="block rounded-lg border border-gray-200 p-6 hover:bg-gray-50 focus-visible:border-gray-400 focus-visible:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 dark:border-gray-800 dark:hover:bg-gray-900 dark:focus-visible:border-gray-600 dark:focus-visible:bg-gray-900 dark:focus-visible:ring-white"
               >
                 <div className="flex items-center gap-2">
@@ -284,6 +337,16 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
             {t('loadMore')}
           </button>
         </div>
+      )}
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={backToTop}
+          className="fixed bottom-6 right-6 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium shadow hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
+        >
+          {t('backToTop')}
+        </button>
       )}
     </>
   );

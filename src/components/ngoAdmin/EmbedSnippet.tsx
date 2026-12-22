@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState, useSyncExternalStore } from 'react';
 
 import { APP_URL } from '@/lib/config';
@@ -12,10 +13,10 @@ import { useCopyToClipboard } from '@/lib/useCopyToClipboard';
 const noopSubscribe = () => () => {};
 
 const SIZE_PRESETS = {
-  compact: { label: 'Compact (300×500)', width: 300, height: 500 },
-  standard: { label: 'Standard (400×600)', width: 400, height: 600 },
-  wide: { label: 'Wide (600×400)', width: 600, height: 400 },
-  custom: { label: 'Custom', width: 400, height: 600 },
+  compact: { width: 300, height: 500 },
+  standard: { width: 400, height: 600 },
+  wide: { width: 600, height: 400 },
+  custom: { width: 400, height: 600 },
 } as const;
 
 type PresetKey = keyof typeof SIZE_PRESETS;
@@ -29,6 +30,7 @@ type PresetKey = keyof typeof SIZE_PRESETS;
  * server-render fallback, replaced the moment the page hydrates.
  */
 export function EmbedSnippet({ ngoId }: { ngoId: string }) {
+  const t = useTranslations('EmbedSnippet');
   const origin = useSyncExternalStore(
     noopSubscribe,
     () => window.location.origin,
@@ -48,27 +50,29 @@ export function EmbedSnippet({ ngoId }: { ngoId: string }) {
 
   return (
     <div className="mt-8 rounded-lg border border-gray-200 p-6 dark:border-gray-800">
-      <h2 className="font-semibold">Embed your donate widget</h2>
+      <h2 className="font-semibold">{t('title')}</h2>
       <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        Paste this on your own website to accept streaming donations directly. Don&apos;t apply a
-        restrictive <code className="rounded bg-gray-100 px-1 dark:bg-gray-800">sandbox</code>{' '}
-        attribute — wallet connection needs popups and scripts.
+        {t.rich('intro', {
+          code: (chunks) => (
+            <code className="rounded bg-gray-100 px-1 dark:bg-gray-800">{chunks}</code>
+          ),
+        })}
       </p>
 
       <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-start">
         <div className="flex-1">
           <div className="flex flex-wrap items-end gap-3">
             <label className="block">
-              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Size</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{t('size')}</span>
               <select
-                aria-label="Size"
+                aria-label={t('size')}
                 value={preset}
                 onChange={(event) => setPreset(event.target.value as PresetKey)}
                 className="mt-1 block rounded-md border border-gray-300 bg-white px-3 py-2 text-sm dark:border-gray-700 dark:bg-gray-900"
               >
-                {Object.entries(SIZE_PRESETS).map(([key, { label }]) => (
+                {Object.keys(SIZE_PRESETS).map((key) => (
                   <option key={key} value={key}>
-                    {label}
+                    {t(`preset.${key}`)}
                   </option>
                 ))}
               </select>
@@ -77,10 +81,10 @@ export function EmbedSnippet({ ngoId }: { ngoId: string }) {
             {preset === 'custom' && (
               <>
                 <label className="block">
-                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Width</span>
+                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{t('width')}</span>
                   <input
                     type="number"
-                    aria-label="Width"
+                    aria-label={t('width')}
                     min={100}
                     value={customWidth}
                     onChange={(event) => setCustomWidth(Number(event.target.value) || 0)}
@@ -88,10 +92,10 @@ export function EmbedSnippet({ ngoId }: { ngoId: string }) {
                   />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Height</span>
+                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{t('height')}</span>
                   <input
                     type="number"
-                    aria-label="Height"
+                    aria-label={t('height')}
                     min={100}
                     value={customHeight}
                     onChange={(event) => setCustomHeight(Number(event.target.value) || 0)}
@@ -119,26 +123,25 @@ export function EmbedSnippet({ ngoId }: { ngoId: string }) {
             }`}
           >
             {status === 'copied'
-              ? 'Snippet copied!'
+              ? t('copied')
               : status === 'error'
-              ? 'Copy failed'
-              : 'Copy snippet'}
+              ? t('copyFailed')
+              : t('copy')}
           </button>
           <span role="status" aria-live="polite" className="sr-only">
-            {status === 'copied' && 'Snippet copied to clipboard.'}
-            {status === 'error' &&
-              'Could not copy the snippet. Select the text above and copy it manually.'}
+            {status === 'copied' && t('srCopied')}
+            {status === 'error' && t('srError')}
           </span>
         </div>
 
         <div className="shrink-0">
-          <span className="block text-xs font-medium text-gray-500 dark:text-gray-400">Preview</span>
+          <span className="block text-xs font-medium text-gray-500 dark:text-gray-400">{t('preview')}</span>
           <div className="mt-2 overflow-hidden rounded-md border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900">
             <iframe
               src={`${origin}/embed/${ngoId}`}
               width={width}
               height={height}
-              title="Donate widget preview"
+              title={t('previewTitle')}
               style={{ border: 0 }}
             />
           </div>

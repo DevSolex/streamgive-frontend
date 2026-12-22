@@ -1,10 +1,12 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
+import { RetryBlock } from '@/components/common/RetryBlock';
 import { formatAmount } from '@/lib/format';
 import { loadPlatformImpact, type PlatformImpact } from '@/lib/impact';
+import { usePolling } from '@/lib/usePolling';
 import { useSharedClock } from '@/lib/useSharedClock';
 
 // Polling architecture (acknowledged tech debt — see README's Troubleshooting
@@ -40,95 +42,43 @@ export default function ImpactPage() {
   // Incrementing this triggers the effect to remount and retry immediately.
   const [retryCount, setRetryCount] = useState(0);
 
-  useEffect(() => {
-    // Guards every setState below against a tick that is still in flight
-    // (or fires) after the component has unmounted (issue #157): the
-    // interval itself is cleared on cleanup, but a request already in
-    // flight at that moment would otherwise resolve or reject later and
-    // call setImpact/setLoadError on an unmounted component, which React
-    // warns about and which abandons the fetch's own underlying resources.
-    let cancelled = false;
-
-    function refresh() {
-      const controller = new AbortController();
-      loadPlatformImpact(controller.signal)
-        .then((next) => {
-          if (!cancelled) {
-            setImpact(next);
-            setLastUpdated(new Date());
-            setLoadError(false);
-          }
-        })
-        .catch((err: unknown) => {
-          // An aborted fetch (component unmounted mid-request) is not a
-          // real load failure -- the AbortError is expected and must not
-          // flip the error UI on, which a plain catch-all would do.
-          if (!cancelled && !(err instanceof DOMException && err.name === 'AbortError')) {
-            setLoadError(true);
-          }
-        });
-      return controller;
-    }
-
-    let activeController = refresh();
-    let interval: ReturnType<typeof setInterval> | undefined;
-
-    function startPolling() {
-      stopPolling();
-      interval = setInterval(() => {
-        activeController = refresh();
-      }, POLL_INTERVAL_MS);
-    }
-
-    function stopPolling() {
-      if (interval !== undefined) {
-        clearInterval(interval);
-        interval = undefined;
-      }
-    }
-
-    // Pause the interval while the tab is hidden and catch up with one
-    // fetch as soon as it becomes visible again.
-    function handleVisibilityChange() {
-      if (document.visibilityState === 'visible') {
-        activeController = refresh();
-        startPolling();
-      } else {
-        stopPolling();
-      }
-    }
-
-    if (document.visibilityState === 'visible') {
-      startPolling();
-    }
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      cancelled = true;
-      stopPolling();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      activeController.abort();
-    };
-  }, [retryCount]);
+  // Interval, abort handling and tab visibility live in usePolling. Bumping
+  // retryCount restarts polling, which fetches again straight away.
+  usePolling({
+    fetcher: loadPlatformImpact,
+    intervalMs: POLL_INTERVAL_MS,
+    immediate: true,
+    resetKey: retryCount,
+    onData: (next) => {
+      setImpact(next);
+      setLastUpdated(new Date());
+      setLoadError(false);
+    },
+    // An aborted fetch (component unmounted mid-request) is not a real load
+    // failure and must not flip the error UI on.
+    onError: (_error, aborted) => {
+      if (!aborted) setLoadError(true);
+    },
+  });
 
   return (
     <main id="main" className="px-6 py-16 sm:px-12">
-        <h1 className="text-2xl font-bold">Platform impact</h1>
+        <h1 className="text-2xl font-bold">{t('title')}</h1>
         <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          Updates automatically every {POLL_INTERVAL_MS / 1000} seconds.
+          {t('autoUpdate', { seconds: POLL_INTERVAL_MS / 1000 })}
         </p>
 
         {loadError && !impact && (
           <div className="mt-8">
             <p className="text-red-600 dark:text-red-400">
-              Couldn&apos;t load platform stats. Please check your connection and try again.
+              {t('loadError')}
             </p>
             <button
               type="button"
               onClick={() => { setLoadError(false); setRetryCount((c) => c + 1); }}
               className="mt-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
             >
-              Retry
+              {t('retry')}
             </button>
           </div>
         )}
@@ -137,8 +87,9 @@ export default function ImpactPage() {
             the next successful poll clears the notice. */}
         {loadError && impact && (
           <p role="status" className="mt-8 text-sm text-amber-700 dark:text-amber-400">
-            Couldn&apos;t refresh — showing the last numbers we loaded
-            {lastUpdated ? ` (last updated ${lastUpdated.toLocaleTimeString()})` : ''}.
+            {lastUpdated
+              ? t('refreshErrorAt', { time: lastUpdated.toLocaleTimeString() })
+              : t('refreshError')}
           </p>
         )}
 
@@ -150,30 +101,30 @@ export default function ImpactPage() {
                 <div className="mt-2 h-8 w-32 rounded bg-gray-200 dark:bg-gray-800" />
               </div>
             ))}
-            <span className="sr-only">Loading…</span>
+            <span className="sr-only">{t('loading')}</span>
           </div>
         )}
 
         {impact && (
           <dl className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Total committed</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('totalCommitted')}</dt>
               <dd className="text-2xl font-bold">
                 {formatAmount(impact.totalCommitted.toString())}
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Withdrawn by NGOs</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('totalWithdrawn')}</dt>
               <dd className="text-2xl font-bold">
                 {formatAmount(impact.totalWithdrawn.toString())}
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Active streams</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('activeStreams')}</dt>
               <dd className="text-2xl font-bold">{impact.activeStreams}</dd>
             </div>
             <div>
-              <dt className="text-sm text-gray-500 dark:text-gray-400">Verified NGOs</dt>
+              <dt className="text-sm text-gray-500 dark:text-gray-400">{t('verifiedNgos')}</dt>
               <dd className="text-2xl font-bold">{impact.ngoCount}</dd>
             </div>
           </dl>

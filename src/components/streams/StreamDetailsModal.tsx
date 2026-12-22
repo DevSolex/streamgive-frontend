@@ -194,6 +194,13 @@ export function StreamDetailsModal({ stream, onClose }: { stream: Stream; onClos
               <CopyAddressButton address={stream.onChainId} />
             </dd>
           </div>
+          <div className="flex items-center justify-between gap-4">
+            <dt className="shrink-0 text-gray-500 dark:text-gray-400">{t('streamId')}</dt>
+            <dd className="flex items-center justify-end gap-2 break-all text-right font-mono text-xs">
+              {stream.id}
+              <CopyAddressButton address={stream.id} />
+            </dd>
+          </div>
         </dl>
       </div>
     </div>

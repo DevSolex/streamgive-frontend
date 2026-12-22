@@ -1,4 +1,13 @@
+import {
+  applicationStatusSchema,
+  ngoProfileSchema,
+  ngosSchema,
+  parseResponse,
+  streamsSchema,
+  withdrawalsSchema,
+} from './api-schemas';
 import { API_URL } from './config';
+import type { ApplicationStatus, StreamStatus } from './status';
 
 // A hung backend should fail loudly rather than leave the UI on a loading
 // spinner forever. AbortSignal.timeout() rejects the fetch with a
@@ -88,7 +97,7 @@ export type Ngo = {
  */
 export async function getNgos(signal?: AbortSignal): Promise<Ngo[]> {
   const res = await request(`${API_URL}/ngos`, { next: { revalidate: 30 } }, signal);
-  return parseJson(res, 'Failed to fetch NGOs');
+  return parseResponse('/ngos', ngosSchema, await parseJson(res, 'Failed to fetch NGOs'));
 }
 
 export type NgoProfile = Ngo & {
@@ -129,7 +138,7 @@ export async function getNgo(id: string, signal?: AbortSignal): Promise<NgoProfi
   if (res.status === 404) {
     return null;
   }
-  return parseJson(res, `Failed to fetch NGO ${id}`);
+  return parseResponse(`/ngos/${id}`, ngoProfileSchema, await parseJson(res, `Failed to fetch NGO ${id}`));
 }
 
 /**
@@ -149,7 +158,7 @@ export async function lookupNgoByAddress(address: string): Promise<NgoProfile | 
   if (res.status === 404) {
     return null;
   }
-  return parseJson(res, `Failed to look up NGO for ${address}`);
+  return parseResponse('/ngos/lookup', ngoProfileSchema, await parseJson(res, `Failed to look up NGO for ${address}`));
 }
 
 export type Stream = {
@@ -160,7 +169,7 @@ export type Stream = {
   balance: string;
   withdrawn: string;
   /** PAUSED is only sent by backends that track paused streams. */
-  status: 'ACTIVE' | 'PAUSED' | 'CANCELLED';
+  status: StreamStatus;
   createdAt: string;
   updatedAt: string;
   /** Optional start time of a stream created with a delayed start. */
@@ -190,7 +199,7 @@ export async function getStreams(
   if (filter.limit) params.set('limit', String(filter.limit));
 
   const res = await request(`${API_URL}/streams?${params.toString()}`, {}, signal);
-  return parseJson(res, 'Failed to fetch streams');
+  return parseResponse('/streams', streamsSchema, await parseJson(res, 'Failed to fetch streams'));
 }
 
 export type Withdrawal = {
@@ -222,7 +231,11 @@ export async function getWithdrawals(ngoId: string, signal?: AbortSignal): Promi
     {},
     signal,
   );
-  return parseJson(res, `Failed to fetch withdrawals for NGO ${ngoId}`);
+  return parseResponse(
+    `/ngos/${ngoId}/withdrawals`,
+    withdrawalsSchema,
+    await parseJson(res, `Failed to fetch withdrawals for NGO ${ngoId}`),
+  );
 }
 
 export type NgoApplicationInput = {
@@ -242,7 +255,7 @@ export type NgoApplication = {
   website: string | null;
   contactEmail: string;
   country: string | null;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
+  status: ApplicationStatus;
   reviewNote: string | null;
   createdAt: string;
   updatedAt: string;
@@ -266,7 +279,11 @@ export async function getApplicationStatus(
   if (res.status === 404) {
     return null;
   }
-  return parseJson(res, 'Failed to fetch application status');
+  return parseResponse(
+    '/ngo-applications/status',
+    applicationStatusSchema,
+    await parseJson(res, 'Failed to fetch application status'),
+  ) as NgoApplicationStatus;
 }
 
 /** Shape of the backend's error responses: a top-level message plus,

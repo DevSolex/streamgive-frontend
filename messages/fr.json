@@ -52,7 +52,8 @@
     "privacy": "Confidentialité",
     "terms": "Conditions d'utilisation",
     "accessibility": "Accessibilité",
-    "newTabCue": "(s'ouvre dans un nouvel onglet)"
+    "newTabCue": "(s'ouvre dans un nouvel onglet)",
+    "verification": "Vérification"
   },
   "WalletButton": {
     "connectWallet": "Connecter le portefeuille",
@@ -71,7 +72,39 @@
     "troubleConnecting": "Un problème de connexion ?"
   },
   "ImpactPage": {
-    "updated": "Mis à jour {time}"
+    "updated": "Mis à jour {time}",
+    "title": "Impact de la plateforme",
+    "autoUpdate": "Mise à jour automatique toutes les {seconds} secondes.",
+    "loadError": "Impossible de charger les statistiques de la plateforme. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "refreshError": "Actualisation impossible : derniers chiffres chargés affichés.",
+    "refreshErrorAt": "Actualisation impossible : derniers chiffres chargés affichés (dernière mise à jour {time}).",
+    "loading": "Chargement…",
+    "totalCommitted": "Total engagé",
+    "totalWithdrawn": "Retiré par les ONG",
+    "activeStreams": "Flux actifs",
+    "verifiedNgos": "ONG vérifiées"
+  },
+  "VerifiedNgoList": {
+    "title": "ONG vérifiées",
+    "empty": "Aucune ONG vérifiée.",
+    "registered": "Inscrite le {date}",
+    "cancel": "Annuler",
+    "working": "En cours…",
+    "confirmRevoke": "Confirmer la révocation",
+    "revoke": "Révoquer"
+  },
+  "DonatePage": {
+    "loadError": "Impossible de charger les détails de cette ONG. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "heading": "Commencer à diffuser vers {ngoName}",
+    "unverified": "{ngoName} n'est pas encore vérifiée et ne peut pas recevoir de flux pour le moment."
+  },
+  "NotFoundPage": {
+    "title": "Page introuvable",
+    "body": "Nous n'avons pas trouvé ce que vous cherchiez. Elle a peut-être été déplacée ou le lien n'est plus à jour.",
+    "home": "Retour à l'accueil",
+    "explore": "Explorer les ONG"
   },
   "RouteProgressBar": {
     "loadingPage": "Chargement de la page"
@@ -128,7 +161,11 @@
     "hoursRemaining": "~{count, plural, one {# heure} other {# heures}} restantes",
     "daysRemaining": "~{count, plural, one {# jour} other {# jours}} restantes",
     "viewDetails": "Voir les détails",
-    "loadMore": "Afficher plus"
+    "loadMore": "Afficher plus",
+    "tokenLabel": "Jeton :",
+    "tokenFilterLabel": "Filtrer par jeton",
+    "allTokens": "Tous les jetons",
+    "endedStreamsSection": "Flux terminés ({count})"
   },
   "StreamControls": {
     "topUpSuccess": "Flux rechargé — les données ci-dessous peuvent mettre quelques secondes à s'afficher.",
@@ -191,7 +228,8 @@
     "withdrawn": "Retiré",
     "created": "Créé le",
     "lastUpdated": "Dernière mise à jour",
-    "onChainId": "Identifiant on-chain"
+    "onChainId": "Identifiant on-chain",
+    "streamId": "Identifiant du flux"
   },
   "Explorer": {
     "heading": "Découvrir les ONG",
@@ -221,7 +259,9 @@
     "compareEmpty": "Sélectionnez au moins deux ONG à comparer.",
     "compareBack": "Retour à l'explorateur",
     "verification": "Vérification",
-    "notVerified": "Non vérifiée"
+    "notVerified": "Non vérifiée",
+    "backToTop": "Retour en haut",
+    "resultCount": "{count, plural, =0 {Aucune ONG trouvée} one {# ONG trouvée} other {# ONG trouvées}}"
   },
   "Apply": {
     "heading": "Déposer une demande en tant qu'ONG",
@@ -345,7 +385,14 @@
     "contractError7": "Le dépôt est trop faible pour être réparti sur cette durée. Essayez un montant plus élevé ou une durée plus courte.",
     "contractError8": "Cette ONG n'est pas vérifiée et ne peut pas recevoir de dons en flux pour le moment.",
     "contractError9": "Ce jeton n'est pas accepté par le coffre de dons.",
-    "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt."
+    "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt.",
+    "amountMode": "Mode de don",
+    "modeTotal": "Montant total",
+    "modeMonthly": "Montant mensuel",
+    "monthlyAmount": "Montant par mois",
+    "numberOfMonths": "Nombre de mois",
+    "monthUnit": "mois",
+    "previewTotal": "Dépôt total : {amount} sur {months} mois"
   },
   "DonateSuccess": {
     "metaTitle": "Flux démarré — {ngoName}",
@@ -359,6 +406,42 @@
     "shareBody": "Partagez le profil de {ngoName} pour que d'autres démarrent leur propre flux.",
     "viewProfile": "Voir le profil de {ngoName}",
     "seeAllStreams": "Voir tous vos flux"
+  },
+  "RouteLoading": {
+    "dashboard": "Vos dons",
+    "ngoAdmin": "Administration de l'ONG",
+    "platformAdmin": "Administration de la plateforme"
+  },
+  "Privacy": {
+    "title": "Politique de confidentialité",
+    "notPublished": "StreamGive n'a pas encore publié de politique de confidentialité.",
+    "dataBeforeCode": "En attendant, voici ce que nous conservons réellement : le frontend ne garde aucune session côté serveur. Les adresses de portefeuille, les candidatures des ONG et les enregistrements de transactions sont gérés par",
+    "dataAfterCode": ", et l'activité de dons et de retraits est elle-même publique sur le réseau Stellar, indépendamment de ce site.",
+    "questions": "Des questions sur le traitement des données ?",
+    "issueLink": "Ouvrir un ticket sur GitHub",
+    "newTabCue": "(s'ouvre dans un nouvel onglet)"
+  },
+  "Terms": {
+    "title": "Conditions d'utilisation",
+    "notPublished": "StreamGive n'a pas encore publié de conditions d'utilisation formelles.",
+    "openSourceBeforeLink": "StreamGive est un logiciel open source (voir",
+    "githubOrg": "l'organisation GitHub",
+    "openSourceAfterLink": ") qui permet aux donateurs de diffuser des fonds vers des ONG vérifiées sur le réseau Stellar. Chaque don, flux et retrait qu'il facilite est une transaction on-chain que vous signez vous-même. Le site est un client du réseau Stellar, pas un dépositaire de vos fonds.",
+    "questions": "Des questions en attendant ?",
+    "issueLink": "Ouvrir un ticket sur GitHub",
+    "newTabCue": "(s'ouvre dans un nouvel onglet)"
+  },
+  "Accessibility": {
+    "title": "Déclaration d'accessibilité",
+    "intro": "StreamGive vise à respecter les Règles pour l'accessibilité des contenus Web (WCAG) 2.1 niveau AA. Le site prend en charge la navigation au clavier, les lecteurs d'écran, la réduction des animations et les thèmes clair, sombre et à contraste élevé.",
+    "limitationsHeading": "Limites connues",
+    "limitationWallet": "Les extensions de portefeuille et leurs fenêtres de signature échappent à notre contrôle et peuvent ne pas être entièrement accessibles.",
+    "limitationTranslations": "Certaines pages traduites peuvent être en retard sur la version anglaise.",
+    "limitationLive": "Les chiffres mis à jour en direct, comme la page d'impact, s'actualisent automatiquement.",
+    "reportHeading": "Signaler un obstacle",
+    "reportBody": "Si vous rencontrez un obstacle d'accessibilité, indiquez-nous la page concernée et la technologie d'assistance que vous utilisez.",
+    "reportLink": "Ouvrir un ticket sur GitHub",
+    "newTabCue": "(s'ouvre dans un nouvel onglet)"
   },
   "Metadata": {
     "title": "StreamGive — Des dons transparents pour les ONG",
@@ -379,6 +462,20 @@
     "ariaLabel": "Copier l’adresse {address}",
     "announceCopied": "Adresse copiée dans le presse-papiers.",
     "announceFailed": "Impossible de copier l’adresse. Copiez-la manuellement."
+  },
+  "RouteError": {
+    "eyebrow": "Une erreur s’est produite",
+    "heading": "Nous avons rencontré un problème inattendu.",
+    "body": "Impossible de charger {subject} pour le moment. Veuillez réessayer ou continuer à explorer StreamGive avec les liens ci-dessus.",
+    "defaultSubject": "cette page",
+    "reference": "Référence de l’erreur :",
+    "retry": "Réessayer"
+  },
+  "Toast": {
+    "dismiss": "Fermer la notification"
+  },
+  "ShareButton": {
+    "share": "Partager"
   },
   "CopyLinkButton": {
     "copy": "Copier le lien",
@@ -405,6 +502,8 @@
   "Faq": {
     "title": "Questions fréquentes",
     "description": "Réponses sur les flux, les frais, l'annulation, les remboursements et les portefeuilles.",
+    "expandAll": "Tout développer",
+    "collapseAll": "Tout réduire",
     "items": [
       {
         "question": "Qu'est-ce qu'un flux ?",
@@ -470,6 +569,41 @@
       "actions": "Actions"
     }
   },
+  "NgoAdminPage": {
+    "title": "Administration de l'ONG",
+    "connectPrompt": "Connectez le portefeuille de votre ONG pour gérer vos flux.",
+    "loading": "Chargement…",
+    "loadError": "Impossible de charger les données de votre ONG. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "refreshError": "Actualisation impossible — les dernières données chargées sont affichées.",
+    "notRegistered": "Ce portefeuille n'est pas encore enregistré comme ONG.",
+    "applyHere": "Postulez ici",
+    "awaitingReview": "Votre candidature est en cours d'examen.",
+    "awaitingReviewHelp": "Nous avons reçu la candidature de {name}. Vous pourrez gérer les flux ici une fois qu'elle sera vérifiée.",
+    "managing": "Gestion des flux de {name}.",
+    "totalWithdrawn": "Total retiré",
+    "remainingBalance": "Solde restant",
+    "activeStreams": "Flux actifs"
+  },
+  "NgoAdminStreamList": {
+    "status": "Statut",
+    "all": "Tous",
+    "active": "Actif",
+    "paused": "En pause",
+    "cancelled": "Annulé",
+    "sortBy": "Trier par",
+    "sort": {
+      "date-desc": "Les plus récents d'abord",
+      "date-asc": "Les plus anciens d'abord",
+      "amount-desc": "Solde le plus élevé d'abord",
+      "amount-asc": "Solde le plus bas d'abord"
+    },
+    "empty": "Personne n'a encore lancé de flux vers vous.",
+    "noMatch": "Aucun flux ne correspond à ce filtre.",
+    "balance": "Solde {amount}",
+    "withdrawn": "Retiré {amount}",
+    "viewDetails": "Voir les détails"
+  },
   "PlatformAdmin": {
     "title": "Administration de la plateforme",
     "description": "Gérez les candidatures et les approbations d'ONG.",
@@ -520,5 +654,42 @@
       "reject": "Impossible de rejeter la candidature.",
       "revoke": "Impossible de révoquer l'approbation."
     }
+  },
+  "Offline": {
+    "title": "Vous êtes hors ligne",
+    "description": "Il semble que vous ayez perdu votre connexion Internet. Certaines fonctionnalités peuvent être indisponibles jusqu'à votre reconnexion.",
+    "retry": "Réessayer"
+  },
+  "Verification": {
+    "title": "Comment les ONG sont vérifiées",
+    "description": "Un badge « vérifiée » signifie que StreamGive a examiné l'ONG avant qu'elle puisse recevoir des dons. Voici ce que nous contrôlons et ce que nous ne contrôlons pas.",
+    "stepsHeading": "Ce que nous vérifions",
+    "steps": [
+      {
+        "title": "Identité",
+        "description": "Nous confirmons que l'ONG est une véritable organisation et que la personne qui postule est autorisée à agir en son nom."
+      },
+      {
+        "title": "Mission et activités",
+        "description": "Nous examinons ce que l'ONG déclare faire afin de nous assurer qu'il s'agit d'une cause caritative légitime."
+      },
+      {
+        "title": "Portefeuille et enregistrement on-chain",
+        "description": "L'ONG enregistre son propre portefeuille Stellar dans le registre on-chain. Nous vérifions que le portefeuille avec lequel elle recevra les dons correspond à la candidature."
+      },
+      {
+        "title": "Approbation de l'administrateur",
+        "description": "Un administrateur de la plateforme approuve la candidature on-chain. C'est seulement alors que l'ONG apparaît dans l'explorateur avec un badge de vérification."
+      }
+    ],
+    "limitsHeading": "Ce que la vérification ne signifie pas",
+    "limits": [
+      "Nous n'auditons pas les finances, les dépenses ni l'impact d'une ONG.",
+      "Un badge n'est ni une recommandation ni une promesse qu'un don sera utilisé d'une manière particulière.",
+      "La vérification peut être révoquée et peut expirer. Le profil indique le statut actuel.",
+      "Faites toujours vos propres recherches avant de donner, surtout pour des montants importants."
+    ],
+    "footerNote": "Vous pouvez signaler un problème concernant une ONG depuis sa page de profil.",
+    "backToNgos": "Explorer les ONG vérifiées"
   }
 }
