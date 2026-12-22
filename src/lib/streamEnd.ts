@@ -1,4 +1,5 @@
 import type { Stream } from './api';
+import { isActiveStream } from './status';
 
 const SECONDS_PER_DAY = 86_400n;
 
@@ -16,7 +17,7 @@ type StreamFunds = Pick<Stream, 'status' | 'balance' | 'rate' | 'updatedAt'>;
  * `now` is injectable so the threshold can be tested without fake timers.
  */
 export function remainingSeconds(stream: StreamFunds, now: number = Date.now()): bigint {
-  if (stream.status !== 'ACTIVE') {
+  if (!isActiveStream(stream)) {
     return 0n;
   }
   const balance = BigInt(stream.balance);
@@ -41,7 +42,7 @@ export function isEndingSoon(
   thresholdDays: number = ENDING_SOON_DAYS,
   now: number = Date.now(),
 ): boolean {
-  if (stream.status !== 'ACTIVE') {
+  if (!isActiveStream(stream)) {
     return false;
   }
   const balance = BigInt(stream.balance);

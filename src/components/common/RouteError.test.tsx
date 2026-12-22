@@ -1,6 +1,8 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { renderWithIntl } from '@/test/renderWithIntl';
 
 import { RouteError } from './RouteError';
 
@@ -16,7 +18,7 @@ describe('RouteError', () => {
   it('calls reset when Try again is clicked', async () => {
     const user = userEvent.setup();
     const reset = vi.fn();
-    render(<RouteError error={new Error('boom')} reset={reset} />);
+    renderWithIntl(<RouteError error={new Error('boom')} reset={reset} />);
 
     await user.click(screen.getByRole('button', { name: 'Try again' }));
 
@@ -26,7 +28,7 @@ describe('RouteError', () => {
   it('can be retried with the keyboard', async () => {
     const user = userEvent.setup();
     const reset = vi.fn();
-    render(<RouteError error={new Error('boom')} reset={reset} />);
+    renderWithIntl(<RouteError error={new Error('boom')} reset={reset} />);
 
     await user.tab();
     expect(screen.getByRole('button', { name: 'Try again' })).toHaveFocus();
@@ -36,7 +38,7 @@ describe('RouteError', () => {
   });
 
   it('exposes the #main landmark, a level 1 heading and a non-submitting button', () => {
-    const { container } = render(<RouteError error={new Error('boom')} reset={() => {}} />);
+    const { container } = renderWithIntl(<RouteError error={new Error('boom')} reset={() => {}} />);
 
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main');
     expect(container.querySelector('main#main')).not.toBeNull();
@@ -47,20 +49,20 @@ describe('RouteError', () => {
   });
 
   it('names what failed with the subject, defaulting to "This page"', () => {
-    const { unmount } = render(<RouteError error={new Error('boom')} reset={() => {}} />);
+    const { unmount } = renderWithIntl(<RouteError error={new Error('boom')} reset={() => {}} />);
     expect(screen.getByText(/^This page couldn’t be loaded right now/)).toBeInTheDocument();
     unmount();
 
-    render(<RouteError error={new Error('boom')} reset={() => {}} subject="Your dashboard" />);
+    renderWithIntl(<RouteError error={new Error('boom')} reset={() => {}} subject="Your dashboard" />);
     expect(screen.getByText(/^Your dashboard couldn’t be loaded right now/)).toBeInTheDocument();
   });
 
   it('shows the error reference only when the error has a digest', () => {
-    const { unmount } = render(<RouteError error={new Error('boom')} reset={() => {}} />);
+    const { unmount } = renderWithIntl(<RouteError error={new Error('boom')} reset={() => {}} />);
     expect(screen.queryByText(/Error reference/)).not.toBeInTheDocument();
     unmount();
 
-    render(
+    renderWithIntl(
       <RouteError
         error={Object.assign(new Error('boom'), { digest: 'abc123' })}
         reset={() => {}}
@@ -78,7 +80,7 @@ describe('RouteError', () => {
     const summaries = () =>
       vi.mocked(console.error).mock.calls.filter(([value]) => value === '[StreamGive route error]');
 
-    const { rerender } = render(<RouteError error={first} reset={() => {}} />);
+    const { rerender } = renderWithIntl(<RouteError error={first} reset={() => {}} />);
 
     expect(rawErrors()).toEqual([[first]]);
     expect(summaries()).toHaveLength(1);

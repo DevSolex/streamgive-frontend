@@ -36,6 +36,21 @@ describe('security headers middleware', () => {
     expect(csp).not.toContain('frame-ancestors');
   });
 
+  it('gives /embed its own CSP: no frame-ancestors there, frame-ancestors none everywhere else', async () => {
+    const policyFor = async (path: string) =>
+      (await middleware(requestFor(path))).headers.get('Content-Security-Policy') ?? '';
+    const frameAncestors = (csp: string) =>
+      csp.split('; ').filter((directive) => directive.startsWith('frame-ancestors'));
+
+    for (const path of ['/embed/ngo-1', '/embed/ngo-2/']) {
+      expect(frameAncestors(await policyFor(path))).toEqual([]);
+    }
+
+    for (const path of ['/', '/dashboard', '/apply', '/ngo-admin']) {
+      expect(frameAncestors(await policyFor(path))).toEqual(["frame-ancestors 'none'"]);
+    }
+  });
+
   it('allows the configured API and Soroban RPC origins in connect-src', async () => {
     const csp = (await middleware(requestFor('/dashboard'))).headers.get('Content-Security-Policy');
     const connectSrc = csp?.split('; ').find((d) => d.startsWith('connect-src '));

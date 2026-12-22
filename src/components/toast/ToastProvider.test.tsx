@@ -1,5 +1,7 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { renderWithIntl } from '@/test/renderWithIntl';
 
 import { ToastProvider, useToast } from './ToastProvider';
 
@@ -39,7 +41,7 @@ describe('ToastProvider', () => {
   });
 
   it('shows a toast and removes it after 5 seconds', () => {
-    render(
+    renderWithIntl(
       <ToastProvider>
         <TestComponent />
       </ToastProvider>,
@@ -61,7 +63,7 @@ describe('ToastProvider', () => {
   });
 
   it('renders error-type toasts with role="alert" while other toast types render with role="status"', () => {
-    render(
+    renderWithIntl(
       <ToastProvider>
         <TestComponent />
       </ToastProvider>,
@@ -81,13 +83,13 @@ describe('ToastProvider', () => {
     const originalError = console.error;
     console.error = vi.fn();
     
-    expect(() => render(<OutsideProvider />)).toThrow('useToast must be used within a ToastProvider');
+    expect(() => renderWithIntl(<OutsideProvider />)).toThrow('useToast must be used within a ToastProvider');
     
     console.error = originalError;
   });
 
   it('renders an action link when action is provided', () => {
-    render(
+    renderWithIntl(
       <ToastProvider>
         <TestComponent />
       </ToastProvider>,
@@ -101,7 +103,7 @@ describe('ToastProvider', () => {
 
   describe('pause, resume and dismiss', () => {
     function renderWithToast(buttonLabel = 'Show Success') {
-      render(
+      renderWithIntl(
         <ToastProvider>
           <TestComponent />
         </ToastProvider>,
@@ -181,7 +183,7 @@ describe('ToastProvider', () => {
     });
 
     it('only pauses the toast that is hovered', () => {
-      render(
+      renderWithIntl(
         <ToastProvider>
           <TestComponent />
         </ToastProvider>,

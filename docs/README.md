@@ -40,6 +40,7 @@ Every guide in the repository, with one line on what it covers.
 - [DESIGN](./DESIGN.md): colour tokens, type scale, spacing rules and shared components.
 - [THEMING](./THEMING.md): Tailwind v4 theme tokens and the dark mode strategy.
 - [ACCESSIBILITY](./ACCESSIBILITY.md): focus, contrast and interaction patterns to follow.
+- [WRITING](./WRITING.md): rules and a reviewer checklist for plain language interface text.
 
 ## Reference
 

@@ -72,7 +72,39 @@
     "troubleConnecting": "¿Problemas para conectar?"
   },
   "ImpactPage": {
-    "updated": "Actualizado {time}"
+    "updated": "Actualizado {time}",
+    "title": "Impacto de la plataforma",
+    "autoUpdate": "Se actualiza automáticamente cada {seconds} segundos.",
+    "loadError": "No pudimos cargar las estadísticas de la plataforma. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "refreshError": "No pudimos actualizar: se muestran los últimos números cargados.",
+    "refreshErrorAt": "No pudimos actualizar: se muestran los últimos números cargados (última actualización {time}).",
+    "loading": "Cargando…",
+    "totalCommitted": "Total comprometido",
+    "totalWithdrawn": "Retirado por las ONG",
+    "activeStreams": "Flujos activos",
+    "verifiedNgos": "ONG verificadas"
+  },
+  "VerifiedNgoList": {
+    "title": "ONG verificadas",
+    "empty": "No hay ONG verificadas.",
+    "registered": "Registrada el {date}",
+    "cancel": "Cancelar",
+    "working": "Procesando…",
+    "confirmRevoke": "Confirmar revocación",
+    "revoke": "Revocar"
+  },
+  "DonatePage": {
+    "loadError": "No pudimos cargar los detalles de esta ONG. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "heading": "Empieza a enviar un flujo a {ngoName}",
+    "unverified": "{ngoName} aún no está verificada y no puede recibir flujos por el momento."
+  },
+  "NotFoundPage": {
+    "title": "Página no encontrada",
+    "body": "No pudimos encontrar lo que buscabas. Puede que se haya movido o que el enlace esté desactualizado.",
+    "home": "Ir al inicio",
+    "explore": "Explorar ONG"
   },
   "RouteProgressBar": {
     "loadingPage": "Cargando página"
@@ -196,7 +228,8 @@
     "withdrawn": "Retirado",
     "created": "Creado",
     "lastUpdated": "Última actualización",
-    "onChainId": "ID en cadena"
+    "onChainId": "ID en cadena",
+    "streamId": "ID del flujo"
   },
   "Explorer": {
     "heading": "Explorar ONG",
@@ -226,7 +259,9 @@
     "compareEmpty": "Selecciona al menos dos ONG para comparar.",
     "compareBack": "Volver al explorador",
     "verification": "Verificación",
-    "notVerified": "No verificada"
+    "notVerified": "No verificada",
+    "backToTop": "Volver arriba",
+    "resultCount": "{count, plural, =0 {No se encontraron ONG} one {# ONG encontrada} other {# ONG encontradas}}"
   },
   "Apply": {
     "heading": "Postular como ONG",
@@ -357,7 +392,18 @@
     "contractError7": "El depósito es demasiado pequeño para esta duración. Prueba con un importe mayor o una duración más corta.",
     "contractError8": "Esta ONG no está verificada y no puede recibir flujos en este momento.",
     "contractError9": "El contrato de donaciones no acepta este token.",
-    "contractError10": "El saldo de tu billetera es insuficiente para cubrir este depósito."
+    "contractError10": "El saldo de tu billetera es insuficiente para cubrir este depósito.",
+    "stepsLabel": "Progreso de la creación del flujo",
+    "stepReview": "Revisar",
+    "stepApprove": "Aprobar",
+    "stepSign": "Firmar",
+    "stepConfirm": "Confirmar",
+    "stepStatusDone": "completado",
+    "stepStatusCurrent": "paso actual",
+    "stepStatusFailed": "fallido",
+    "stepStatusUpcoming": "sin empezar",
+    "stepAnnouncement": "Paso {current} de {total}: {name}",
+    "stepFailedAnnouncement": "El paso {current} de {total} falló: {name}"
   },
   "DonateSuccess": {
     "metaTitle": "Flujo iniciado — {ngoName}",
@@ -371,6 +417,42 @@
     "shareBody": "Comparte el perfil de {ngoName} para que otros inicien su propio flujo.",
     "viewProfile": "Ver el perfil de {ngoName}",
     "seeAllStreams": "Ver todos tus flujos"
+  },
+  "RouteLoading": {
+    "dashboard": "Tus donaciones",
+    "ngoAdmin": "Administración de la ONG",
+    "platformAdmin": "Administración de la plataforma"
+  },
+  "Privacy": {
+    "title": "Política de privacidad",
+    "notPublished": "StreamGive todavía no ha publicado una política de privacidad.",
+    "dataBeforeCode": "Mientras tanto, esto es lo que realmente conservamos: el frontend no mantiene ninguna sesión en el servidor. Las direcciones de billetera, las solicitudes de ONG y los registros de transacciones los gestiona",
+    "dataAfterCode": ", y la actividad de donaciones y retiros es pública en la red Stellar, con independencia de este sitio.",
+    "questions": "¿Preguntas sobre el tratamiento de los datos?",
+    "issueLink": "Abre una incidencia en GitHub",
+    "newTabCue": "(se abre en una pestaña nueva)"
+  },
+  "Terms": {
+    "title": "Términos del servicio",
+    "notPublished": "StreamGive todavía no ha publicado unos términos de servicio formales.",
+    "openSourceBeforeLink": "StreamGive es software de código abierto (consulta la",
+    "githubOrg": "organización de GitHub",
+    "openSourceAfterLink": ") que permite a los donantes enviar fondos en flujo a ONG verificadas en la red Stellar. Cada donación, flujo y retiro que facilita es una transacción en cadena que firmas tú mismo. El sitio es un cliente de la red Stellar, no un custodio de tus fondos.",
+    "questions": "¿Preguntas mientras tanto?",
+    "issueLink": "Abre una incidencia en GitHub",
+    "newTabCue": "(se abre en una pestaña nueva)"
+  },
+  "Accessibility": {
+    "title": "Declaración de accesibilidad",
+    "intro": "StreamGive busca cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 nivel AA. El sitio admite navegación con teclado, lectores de pantalla, movimiento reducido y temas claro, oscuro y de alto contraste.",
+    "limitationsHeading": "Limitaciones conocidas",
+    "limitationWallet": "Las extensiones de billetera y sus ventanas de firma están fuera de nuestro control y pueden no ser totalmente accesibles.",
+    "limitationTranslations": "Algunas páginas traducidas pueden ir por detrás de la versión en inglés.",
+    "limitationLive": "Las cifras que se actualizan en vivo, como la página de impacto, se refrescan automáticamente.",
+    "reportHeading": "Informar de una barrera",
+    "reportBody": "Si encuentras una barrera de accesibilidad, cuéntanos en qué página estabas y qué tecnología de apoyo usas.",
+    "reportLink": "Abrir una incidencia en GitHub",
+    "newTabCue": "(se abre en una pestaña nueva)"
   },
   "Metadata": {
     "title": "StreamGive — Donaciones transparentes para ONG",
@@ -459,6 +541,41 @@
       "actions": "Acciones"
     }
   },
+  "NgoAdminPage": {
+    "title": "Administración de la ONG",
+    "connectPrompt": "Conecta la billetera de tu ONG para gestionar tus flujos.",
+    "loading": "Cargando…",
+    "loadError": "No pudimos cargar los datos de tu ONG. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "refreshError": "No pudimos actualizar: se muestran los últimos datos cargados.",
+    "notRegistered": "Esta billetera aún no está registrada como ONG.",
+    "applyHere": "Solicita aquí",
+    "awaitingReview": "Tu solicitud está pendiente de revisión.",
+    "awaitingReviewHelp": "Hemos recibido la solicitud de {name}. Podrás gestionar los flujos aquí una vez que sea verificada.",
+    "managing": "Gestionando los flujos de {name}.",
+    "totalWithdrawn": "Total retirado",
+    "remainingBalance": "Saldo restante",
+    "activeStreams": "Flujos activos"
+  },
+  "NgoAdminStreamList": {
+    "status": "Estado",
+    "all": "Todos",
+    "active": "Activo",
+    "paused": "En pausa",
+    "cancelled": "Cancelado",
+    "sortBy": "Ordenar por",
+    "sort": {
+      "date-desc": "Más recientes primero",
+      "date-asc": "Más antiguos primero",
+      "amount-desc": "Mayor saldo primero",
+      "amount-asc": "Menor saldo primero"
+    },
+    "empty": "Nadie ha iniciado un flujo hacia ti todavía.",
+    "noMatch": "Ningún flujo coincide con este filtro.",
+    "balance": "Saldo {amount}",
+    "withdrawn": "Retirado {amount}",
+    "viewDetails": "Ver detalles"
+  },
   "Offline": {
     "title": "Estás sin conexión",
     "description": "Parece que has perdido tu conexión a internet. Algunas funciones pueden no estar disponibles hasta que te reconectes.",
@@ -467,6 +584,8 @@
   "Faq": {
     "title": "Preguntas frecuentes",
     "description": "Respuestas sobre flujos, comisiones, cancelaciones, reembolsos y billeteras.",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Contraer todo",
     "items": [
       {
         "question": "¿Qué es un flujo?",
@@ -515,6 +634,20 @@
     "ariaLabel": "Copiar dirección {address}",
     "announceCopied": "Dirección copiada al portapapeles.",
     "announceFailed": "No se pudo copiar la dirección. Cópiala manualmente."
+  },
+  "RouteError": {
+    "eyebrow": "Algo salió mal",
+    "heading": "Hemos encontrado un problema inesperado.",
+    "body": "No se pudo cargar {subject} en este momento. Inténtalo de nuevo o sigue explorando StreamGive con los enlaces de arriba.",
+    "defaultSubject": "esta página",
+    "reference": "Referencia del error:",
+    "retry": "Intentar de nuevo"
+  },
+  "Toast": {
+    "dismiss": "Cerrar notificación"
+  },
+  "ShareButton": {
+    "share": "Compartir"
   },
   "CopyLinkButton": {
     "copy": "Copiar enlace",

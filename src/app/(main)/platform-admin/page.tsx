@@ -1,6 +1,7 @@
 'use client';
 
 import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
+import { RetryBlock } from '@/components/common/RetryBlock';
 import { ApplicationQueue } from '@/components/platformAdmin/ApplicationQueue';
 import { useApplicationReview } from '@/components/platformAdmin/useApplicationReview';
 import { usePlatformAdminData } from '@/components/platformAdmin/usePlatformAdminData';
@@ -38,18 +39,7 @@ export default function PlatformAdminPage() {
           <ConnectWalletPrompt className="mt-8" message="Connect the platform admin wallet." />
         )}
 
-        {address && initError && (
-          <div className="mt-8">
-            <p className="text-red-600 dark:text-red-400">{initError}</p>
-            <button
-              type="button"
-              onClick={retryInit}
-              className="mt-3 rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
-            >
-              Retry
-            </button>
-          </div>
-        )}
+        {address && initError && <RetryBlock message={initError} onRetry={retryInit} />}
 
         {address && (
           <ApplicationQueue
