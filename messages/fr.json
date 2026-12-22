@@ -535,6 +535,38 @@
       "actions": "Actions"
     }
   },
+  "WithdrawButton": {
+    "submitted": "Retrait envoyé — l'affichage ci-dessous peut prendre quelques secondes.",
+    "confirmPrompt": "Retirer {amount} maintenant ?",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "nothing": "Rien à retirer pour l'instant — les fonds s'accumulent pendant que le flux est actif.",
+    "fee": "Frais {fee}",
+    "checking": "Vérification…",
+    "withdrawing": "Retrait en cours…",
+    "withdraw": "Retirer",
+    "loading": "Chargement…"
+  },
+  "EmbedSnippet": {
+    "title": "Intégrez votre widget de don",
+    "intro": "Collez ceci sur votre propre site pour accepter directement des dons en flux. N'appliquez pas d'attribut <code>sandbox</code> restrictif : la connexion du portefeuille nécessite des fenêtres contextuelles et des scripts.",
+    "size": "Taille",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "preset": {
+      "compact": "Compact (300×500)",
+      "standard": "Standard (400×600)",
+      "wide": "Large (600×400)",
+      "custom": "Personnalisé"
+    },
+    "copy": "Copier l'extrait",
+    "copied": "Extrait copié !",
+    "copyFailed": "Échec de la copie",
+    "srCopied": "Extrait copié dans le presse-papiers.",
+    "srError": "Impossible de copier l'extrait. Sélectionnez le texte ci-dessus et copiez-le manuellement.",
+    "preview": "Aperçu",
+    "previewTitle": "Aperçu du widget de don"
+  },
   "PlatformAdmin": {
     "title": "Administration de la plateforme",
     "description": "Gérez les candidatures et les approbations d'ONG.",

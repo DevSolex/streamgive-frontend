@@ -509,6 +509,38 @@
       "actions": "Actions"
     }
   },
+  "WithdrawButton": {
+    "submitted": "Withdrawal submitted — may take a few seconds to show below.",
+    "confirmPrompt": "Withdraw {amount} now?",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "nothing": "Nothing to withdraw yet — funds accrue as the stream runs.",
+    "fee": "Fee {fee}",
+    "checking": "Checking…",
+    "withdrawing": "Withdrawing…",
+    "withdraw": "Withdraw",
+    "loading": "Loading…"
+  },
+  "EmbedSnippet": {
+    "title": "Embed your donate widget",
+    "intro": "Paste this on your own website to accept streaming donations directly. Don't apply a restrictive <code>sandbox</code> attribute — wallet connection needs popups and scripts.",
+    "size": "Size",
+    "width": "Width",
+    "height": "Height",
+    "preset": {
+      "compact": "Compact (300×500)",
+      "standard": "Standard (400×600)",
+      "wide": "Wide (600×400)",
+      "custom": "Custom"
+    },
+    "copy": "Copy snippet",
+    "copied": "Snippet copied!",
+    "copyFailed": "Copy failed",
+    "srCopied": "Snippet copied to clipboard.",
+    "srError": "Could not copy the snippet. Select the text above and copy it manually.",
+    "preview": "Preview",
+    "previewTitle": "Donate widget preview"
+  },
   "Offline": {
     "title": "You are offline",
     "description": "It looks like you've lost your internet connection. Some features may be unavailable until you reconnect.",
