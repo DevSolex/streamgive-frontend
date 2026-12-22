@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import {
   createContext,
   useCallback,
@@ -55,6 +56,7 @@ export function ToastProvider({
    * rather than helpful. */
   hideHost?: boolean;
 }) {
+  const t = useTranslations('Toast');
   const [toasts, setToasts] = useState<Toast[]>([]);
   // Mirrors `toasts` synchronously (state updates don't land until the next
   // render), so showToast can look up "is this a duplicate of what's on
@@ -191,7 +193,7 @@ export function ToastProvider({
                 <button
                   type="button"
                   onClick={() => dismissToast(toast.id)}
-                  aria-label="Dismiss notification"
+                  aria-label={t('dismiss')}
                   className="shrink-0 rounded-sm text-base leading-none opacity-80 hover:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   ×

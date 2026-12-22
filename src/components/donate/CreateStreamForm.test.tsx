@@ -1,4 +1,9 @@
-import { render as renderWithTestingLibrary, screen, waitFor } from '@testing-library/react';
+import {
+  render as renderWithTestingLibrary,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactElement } from 'react';
@@ -86,6 +91,8 @@ vi.mock('@/lib/donationVaultClient', () => ({
 
 describe('CreateStreamForm', () => {
   beforeEach(() => {
+    // The last token choice is remembered in localStorage; start each test clean.
+    window.localStorage.clear();
     mockNetworkMismatch = false;
     mockCreateStream.mockReset();
     mockPush.mockReset();
@@ -329,6 +336,94 @@ describe('CreateStreamForm', () => {
     expect(await screen.findByText(/estimated network fee: ≈ 0.1 xlm/i)).toBeInTheDocument();
   });
 
+  describe('stream creation steps', () => {
+    async function startConfirm() {
+      const user = userEvent.setup();
+      render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+      await user.type(screen.getByPlaceholderText('100'), '100');
+      await user.click(screen.getByRole('button', { name: /review & sign/i }));
+      return user;
+    }
+
+    function currentStep(): string | undefined {
+      const list = screen.getByRole('list', { name: /stream creation progress/i });
+      return within(list)
+        .getAllByRole('listitem')
+        .find((li) => li.getAttribute('aria-current') === 'step')?.textContent ?? undefined;
+    }
+
+    it('starts on the review step while the donor checks the summary', async () => {
+      await startConfirm();
+
+      await screen.findByRole('button', { name: /confirm & sign/i });
+      expect(currentStep()).toContain('Review');
+      expect(screen.getByText('Step 1 of 4: Review')).toBeInTheDocument();
+    });
+
+    it('is on the approve step while the transaction is prepared', async () => {
+      mockCreateStream.mockReturnValue(new Promise(() => {}));
+      const user = await startConfirm();
+      await user.click(await screen.findByRole('button', { name: /confirm & sign/i }));
+
+      await waitFor(() => expect(currentStep()).toContain('Approve'));
+    });
+
+    it('is on the sign step while the wallet is asked to sign', async () => {
+      mockCreateStream.mockResolvedValue({ signAndSend: () => new Promise(() => {}) });
+      const user = await startConfirm();
+      await user.click(await screen.findByRole('button', { name: /confirm & sign/i }));
+
+      await waitFor(() => expect(currentStep()).toContain('Sign'));
+    });
+
+    it('moves to the confirm step once the transaction is submitted', async () => {
+      mockCreateStream.mockResolvedValue({
+        signAndSend: (options?: { watcher?: { onSubmitted?: () => void } }) => {
+          options?.watcher?.onSubmitted?.();
+          return new Promise(() => {});
+        },
+      });
+      const user = await startConfirm();
+      await user.click(await screen.findByRole('button', { name: /confirm & sign/i }));
+
+      await waitFor(() => expect(currentStep()).toContain('Confirm'));
+    });
+
+    it('marks the approve step as failed when preparing the transaction fails', async () => {
+      mockCreateStream.mockRejectedValue(new Error('simulation failed'));
+      const user = await startConfirm();
+      await user.click(await screen.findByRole('button', { name: /confirm & sign/i }));
+
+      expect(await screen.findByText('Step 2 of 4 failed: Approve')).toBeInTheDocument();
+      expect(currentStep()).toContain('Approve');
+    });
+
+    it('marks the sign step as failed when the donor rejects the signature', async () => {
+      mockCreateStream.mockResolvedValue({
+        signAndSend: vi.fn().mockRejectedValue(new Error('User declined')),
+      });
+      const user = await startConfirm();
+      await user.click(await screen.findByRole('button', { name: /confirm & sign/i }));
+
+      expect(await screen.findByText('Step 3 of 4 failed: Sign')).toBeInTheDocument();
+      expect(currentStep()).toContain('Sign');
+    });
+
+    it('marks the confirm step as failed when the network rejects the transaction', async () => {
+      mockCreateStream.mockResolvedValue({
+        signAndSend: (options?: { watcher?: { onSubmitted?: () => void } }) => {
+          options?.watcher?.onSubmitted?.();
+          return Promise.reject(new Error('transaction failed'));
+        },
+      });
+      const user = await startConfirm();
+      await user.click(await screen.findByRole('button', { name: /confirm & sign/i }));
+
+      expect(await screen.findByText('Step 4 of 4 failed: Confirm')).toBeInTheDocument();
+      expect(currentStep()).toContain('Confirm');
+    });
+  });
+
   describe('quick-amount presets', () => {
     it('fills the amount field when a preset is clicked', async () => {
       const user = userEvent.setup();
@@ -450,6 +545,45 @@ describe('CreateStreamForm', () => {
 
     expect(await screen.findByText(/wallet balance: 2,000/i)).toBeInTheDocument();
     expect(mockGetTokenBalance).toHaveBeenCalledWith('CUSDCFAKE', DONOR_ADDRESS);
+  });
+
+  it('defaults to the token the donor chose last time', async () => {
+    window.localStorage.setItem('streamgive:lastToken', 'usdc');
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    expect(screen.getByLabelText(/usdc/i)).toBeChecked();
+    await waitFor(() =>
+      expect(mockGetTokenBalance).toHaveBeenCalledWith('CUSDCFAKE', DONOR_ADDRESS),
+    );
+  });
+
+  it('remembers a newly chosen token for the next visit', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    await user.click(screen.getByLabelText(/usdc/i));
+    unmount();
+
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+    expect(screen.getByLabelText(/usdc/i)).toBeChecked();
+  });
+
+  it('falls back to the native token when the stored token is no longer available', () => {
+    window.localStorage.setItem('streamgive:lastToken', 'eurc');
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    expect(screen.getByLabelText(/usdc/i)).not.toBeChecked();
+    expect(screen.getByLabelText(/xlm/i)).toBeChecked();
+  });
+
+  it('falls back to the native token when storage is blocked', () => {
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    render(<CreateStreamForm ngoAddress={NGO_ADDRESS} />);
+
+    expect(screen.getByLabelText(/xlm/i)).toBeChecked();
+    getItem.mockRestore();
   });
 
   it('shows a retry message instead of a balance when the check fails, and recovers on retry', async () => {

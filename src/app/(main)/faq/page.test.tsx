@@ -8,7 +8,7 @@ let messages: typeof en.Faq = en.Faq;
 
 vi.mock('next-intl/server', () => ({
   getTranslations: async () => {
-    const t = (key: 'title' | 'description') => messages[key];
+    const t = (key: 'title' | 'description' | 'expandAll' | 'collapseAll') => messages[key];
     t.raw = (key: 'items') => messages[key];
     return t;
   },
