@@ -509,37 +509,40 @@
       "actions": "Acciones"
     }
   },
-  "WithdrawButton": {
-    "submitted": "Retiro enviado: puede tardar unos segundos en aparecer abajo.",
-    "confirmPrompt": "¿Retirar {amount} ahora?",
-    "confirm": "Confirmar",
-    "cancel": "Cancelar",
-    "nothing": "Aún no hay nada que retirar: los fondos se acumulan mientras el flujo está activo.",
-    "fee": "Comisión {fee}",
-    "checking": "Comprobando…",
-    "withdrawing": "Retirando…",
-    "withdraw": "Retirar",
-    "loading": "Cargando…"
+  "NgoAdminPage": {
+    "title": "Administración de la ONG",
+    "connectPrompt": "Conecta la billetera de tu ONG para gestionar tus flujos.",
+    "loading": "Cargando…",
+    "loadError": "No pudimos cargar los datos de tu ONG. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "refreshError": "No pudimos actualizar: se muestran los últimos datos cargados.",
+    "notRegistered": "Esta billetera aún no está registrada como ONG.",
+    "applyHere": "Solicita aquí",
+    "awaitingReview": "Tu solicitud está pendiente de revisión.",
+    "awaitingReviewHelp": "Hemos recibido la solicitud de {name}. Podrás gestionar los flujos aquí una vez que sea verificada.",
+    "managing": "Gestionando los flujos de {name}.",
+    "totalWithdrawn": "Total retirado",
+    "remainingBalance": "Saldo restante",
+    "activeStreams": "Flujos activos"
   },
-  "EmbedSnippet": {
-    "title": "Inserta tu widget de donaciones",
-    "intro": "Pega esto en tu propio sitio web para aceptar donaciones en flujo directamente. No apliques un atributo <code>sandbox</code> restrictivo: la conexión de la billetera necesita ventanas emergentes y scripts.",
-    "size": "Tamaño",
-    "width": "Ancho",
-    "height": "Alto",
-    "preset": {
-      "compact": "Compacto (300×500)",
-      "standard": "Estándar (400×600)",
-      "wide": "Ancho (600×400)",
-      "custom": "Personalizado"
+  "NgoAdminStreamList": {
+    "status": "Estado",
+    "all": "Todos",
+    "active": "Activo",
+    "paused": "En pausa",
+    "cancelled": "Cancelado",
+    "sortBy": "Ordenar por",
+    "sort": {
+      "date-desc": "Más recientes primero",
+      "date-asc": "Más antiguos primero",
+      "amount-desc": "Mayor saldo primero",
+      "amount-asc": "Menor saldo primero"
     },
-    "copy": "Copiar fragmento",
-    "copied": "¡Fragmento copiado!",
-    "copyFailed": "Error al copiar",
-    "srCopied": "Fragmento copiado al portapapeles.",
-    "srError": "No se pudo copiar el fragmento. Selecciona el texto de arriba y cópialo manualmente.",
-    "preview": "Vista previa",
-    "previewTitle": "Vista previa del widget de donaciones"
+    "empty": "Nadie ha iniciado un flujo hacia ti todavía.",
+    "noMatch": "Ningún flujo coincide con este filtro.",
+    "balance": "Saldo {amount}",
+    "withdrawn": "Retirado {amount}",
+    "viewDetails": "Ver detalles"
   },
   "Offline": {
     "title": "Estás sin conexión",

@@ -127,7 +127,11 @@
     "hoursRemaining": "~{count, plural, one {# heure} other {# heures}} restantes",
     "daysRemaining": "~{count, plural, one {# jour} other {# jours}} restantes",
     "viewDetails": "Voir les détails",
-    "loadMore": "Afficher plus"
+    "loadMore": "Afficher plus",
+    "tokenLabel": "Jeton :",
+    "tokenFilterLabel": "Filtrer par jeton",
+    "allTokens": "Tous les jetons",
+    "endedStreamsSection": "Flux terminés ({count})"
   },
   "StreamControls": {
     "topUpSuccess": "Flux rechargé — les données ci-dessous peuvent mettre quelques secondes à s'afficher.",
@@ -348,17 +352,13 @@
     "contractError8": "Cette ONG n'est pas vérifiée et ne peut pas recevoir de dons en flux pour le moment.",
     "contractError9": "Ce jeton n'est pas accepté par le coffre de dons.",
     "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt.",
-    "stepsLabel": "Progression de la création du flux",
-    "stepReview": "Vérifier",
-    "stepApprove": "Approuver",
-    "stepSign": "Signer",
-    "stepConfirm": "Confirmer",
-    "stepStatusDone": "terminée",
-    "stepStatusCurrent": "étape en cours",
-    "stepStatusFailed": "échouée",
-    "stepStatusUpcoming": "pas commencée",
-    "stepAnnouncement": "Étape {current} sur {total} : {name}",
-    "stepFailedAnnouncement": "L'étape {current} sur {total} a échoué : {name}"
+    "amountMode": "Mode de don",
+    "modeTotal": "Montant total",
+    "modeMonthly": "Montant mensuel",
+    "monthlyAmount": "Montant par mois",
+    "numberOfMonths": "Nombre de mois",
+    "monthUnit": "mois",
+    "previewTotal": "Dépôt total : {amount} sur {months} mois"
   },
   "DonateSuccess": {
     "metaTitle": "Flux démarré — {ngoName}",
@@ -535,37 +535,40 @@
       "actions": "Actions"
     }
   },
-  "WithdrawButton": {
-    "submitted": "Retrait envoyé — l'affichage ci-dessous peut prendre quelques secondes.",
-    "confirmPrompt": "Retirer {amount} maintenant ?",
-    "confirm": "Confirmer",
-    "cancel": "Annuler",
-    "nothing": "Rien à retirer pour l'instant — les fonds s'accumulent pendant que le flux est actif.",
-    "fee": "Frais {fee}",
-    "checking": "Vérification…",
-    "withdrawing": "Retrait en cours…",
-    "withdraw": "Retirer",
-    "loading": "Chargement…"
+  "NgoAdminPage": {
+    "title": "Administration de l'ONG",
+    "connectPrompt": "Connectez le portefeuille de votre ONG pour gérer vos flux.",
+    "loading": "Chargement…",
+    "loadError": "Impossible de charger les données de votre ONG. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "refreshError": "Actualisation impossible — les dernières données chargées sont affichées.",
+    "notRegistered": "Ce portefeuille n'est pas encore enregistré comme ONG.",
+    "applyHere": "Postulez ici",
+    "awaitingReview": "Votre candidature est en cours d'examen.",
+    "awaitingReviewHelp": "Nous avons reçu la candidature de {name}. Vous pourrez gérer les flux ici une fois qu'elle sera vérifiée.",
+    "managing": "Gestion des flux de {name}.",
+    "totalWithdrawn": "Total retiré",
+    "remainingBalance": "Solde restant",
+    "activeStreams": "Flux actifs"
   },
-  "EmbedSnippet": {
-    "title": "Intégrez votre widget de don",
-    "intro": "Collez ceci sur votre propre site pour accepter directement des dons en flux. N'appliquez pas d'attribut <code>sandbox</code> restrictif : la connexion du portefeuille nécessite des fenêtres contextuelles et des scripts.",
-    "size": "Taille",
-    "width": "Largeur",
-    "height": "Hauteur",
-    "preset": {
-      "compact": "Compact (300×500)",
-      "standard": "Standard (400×600)",
-      "wide": "Large (600×400)",
-      "custom": "Personnalisé"
+  "NgoAdminStreamList": {
+    "status": "Statut",
+    "all": "Tous",
+    "active": "Actif",
+    "paused": "En pause",
+    "cancelled": "Annulé",
+    "sortBy": "Trier par",
+    "sort": {
+      "date-desc": "Les plus récents d'abord",
+      "date-asc": "Les plus anciens d'abord",
+      "amount-desc": "Solde le plus élevé d'abord",
+      "amount-asc": "Solde le plus bas d'abord"
     },
-    "copy": "Copier l'extrait",
-    "copied": "Extrait copié !",
-    "copyFailed": "Échec de la copie",
-    "srCopied": "Extrait copié dans le presse-papiers.",
-    "srError": "Impossible de copier l'extrait. Sélectionnez le texte ci-dessus et copiez-le manuellement.",
-    "preview": "Aperçu",
-    "previewTitle": "Aperçu du widget de don"
+    "empty": "Personne n'a encore lancé de flux vers vous.",
+    "noMatch": "Aucun flux ne correspond à ce filtre.",
+    "balance": "Solde {amount}",
+    "withdrawn": "Retiré {amount}",
+    "viewDetails": "Voir les détails"
   },
   "PlatformAdmin": {
     "title": "Administration de la plateforme",
