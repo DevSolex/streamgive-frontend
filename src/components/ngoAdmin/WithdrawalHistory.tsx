@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { getWithdrawals, type Withdrawal } from '@/lib/api';
@@ -42,6 +42,7 @@ export function WithdrawalHistory({ ngoId }: { ngoId: string }) {
 
 function WithdrawalHistoryContent({ ngoId, onRetry }: { ngoId: string; onRetry: () => void }) {
   const locale = useLocale();
+  const t = useTranslations('WithdrawalHistory');
   const [withdrawals, setWithdrawals] = useState<Withdrawal[] | null>(null);
   const [loadError, setLoadError] = useState(false);
   // Starts true: the fetch below begins on the very first render, so this
@@ -85,42 +86,42 @@ function WithdrawalHistoryContent({ ngoId, onRetry }: { ngoId: string; onRetry: 
   return (
     <div className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold">Transaction history</h2>
+        <h2 className="font-semibold">{t('title')}</h2>
         {!loading && !loadError && withdrawals !== null && withdrawals.length > 0 && (
           <button
             type="button"
             onClick={() => downloadWithdrawalHistoryCsv(withdrawals)}
             className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
           >
-            Export CSV
+            {t('exportCsv')}
           </button>
         )}
       </div>
 
       {loading && (
         <p role="status" className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          Loading withdrawals…
+          {t('loading')}
         </p>
       )}
 
       {!loading && loadError && (
         <div className="mt-2">
           <p className="text-sm text-red-600 dark:text-red-400">
-            Couldn&apos;t load withdrawal history. Please check your connection and try again.
+            {t('loadError')}
           </p>
           <button
             type="button"
             onClick={onRetry}
             className="mt-2 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
           >
-            Retry
+            {t('retry')}
           </button>
         </div>
       )}
 
       {!loading && !loadError && withdrawals !== null && withdrawals.length === 0 && (
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          No withdrawals yet.
+          {t('empty')}
         </p>
       )}
 
@@ -128,19 +129,18 @@ function WithdrawalHistoryContent({ ngoId, onRetry }: { ngoId: string; onRetry: 
         <>
           <table className="mt-4 w-full text-left text-sm">
             <caption className="sr-only">
-              Withdrawal history, {withdrawals.length}{' '}
-              {withdrawals.length === 1 ? 'transaction' : 'transactions'}
+              {t('caption', { count: withdrawals.length })}
             </caption>
             <thead>
               <tr className="border-b border-gray-200 text-gray-500 dark:border-gray-800 dark:text-gray-400">
                 <th scope="col" className="pb-2 font-medium">
-                  Date
+                  {t('date')}
                 </th>
                 <th scope="col" className="pb-2 font-medium">
-                  Stream
+                  {t('stream')}
                 </th>
                 <th scope="col" className="pb-2 text-right font-medium">
-                  Amount
+                  {t('amount')}
                 </th>
               </tr>
             </thead>
@@ -166,7 +166,7 @@ function WithdrawalHistoryContent({ ngoId, onRetry }: { ngoId: string; onRetry: 
                 onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
                 className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
               >
-                Load more
+                {t('loadMore')}
               </button>
             </div>
           )}

@@ -702,5 +702,54 @@
     ],
     "footerNote": "Puedes informar de un problema con una ONG desde su página de perfil.",
     "backToNgos": "Explorar ONG verificadas"
+  },
+  "ApplicationReviewActions": {
+    "noteOptional": "Nota de revisión (opcional)",
+    "notePlaceholder": "¿Por qué se aprueba o se rechaza?",
+    "approveConfirm": "¿Aprobar {name}?",
+    "estimatedFee": "Comisión estimada: {fee}.",
+    "working": "Procesando…",
+    "yesApprove": "Sí, aprobar",
+    "neverMind": "Cancelar",
+    "rejectConfirm": "¿Rechazar esta solicitud?",
+    "yesReject": "Sí, rechazar",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "retryNotice": "La ONG se verificó en la cadena, pero no se pudo marcar como aprobada en el sistema.",
+    "retrying": "Reintentando…",
+    "retryMark": "Reintentar marcar como aprobada",
+    "reviewNote": "Nota de revisión",
+    "noNote": "No se proporcionó ninguna nota."
+  },
+  "ApplicationQueue": {
+    "statusTabs": "Estado de la solicitud",
+    "pending": "Pendientes",
+    "approved": "Aprobadas",
+    "rejected": "Rechazadas",
+    "loading": "Cargando…",
+    "emptyPending": "No hay solicitudes pendientes.",
+    "emptyApproved": "No hay solicitudes aprobadas.",
+    "emptyRejected": "No hay solicitudes rechazadas.",
+    "submitted": "Enviada el {date}",
+    "loadMore": "Cargar más ({shown} de {total})"
+  },
+  "PlatformAdminPage": {
+    "title": "Administración de la plataforma",
+    "intro": "Revisa las solicitudes de ONG pendientes. Solo la billetera configurada como <code>ADMIN_ADDRESS</code> de la plataforma puede actuar aquí: aprobar llama al registro en la cadena y guarda la revisión.",
+    "connectPrompt": "Conecta la billetera de administración de la plataforma.",
+    "retry": "Reintentar"
+  },
+  "WithdrawalHistory": {
+    "title": "Historial de transacciones",
+    "exportCsv": "Exportar CSV",
+    "loading": "Cargando retiros…",
+    "loadError": "No se pudo cargar el historial de retiros. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "empty": "Aún no hay retiros.",
+    "caption": "Historial de retiros, {count, plural, one {# transacción} other {# transacciones}}",
+    "date": "Fecha",
+    "stream": "Flujo",
+    "amount": "Importe",
+    "loadMore": "Cargar más"
   }
 }

@@ -691,5 +691,54 @@
     ],
     "footerNote": "Vous pouvez signaler un problème concernant une ONG depuis sa page de profil.",
     "backToNgos": "Explorer les ONG vérifiées"
+  },
+  "ApplicationReviewActions": {
+    "noteOptional": "Note de révision (facultatif)",
+    "notePlaceholder": "Pourquoi est-elle approuvée ou refusée ?",
+    "approveConfirm": "Approuver {name} ?",
+    "estimatedFee": "Frais estimés : {fee}.",
+    "working": "Traitement…",
+    "yesApprove": "Oui, approuver",
+    "neverMind": "Annuler",
+    "rejectConfirm": "Refuser cette candidature ?",
+    "yesReject": "Oui, refuser",
+    "approve": "Approuver",
+    "reject": "Refuser",
+    "retryNotice": "L'ONG a été vérifiée sur la chaîne, mais n'a pas pu être marquée comme approuvée dans le système.",
+    "retrying": "Nouvelle tentative…",
+    "retryMark": "Réessayer de marquer comme approuvée",
+    "reviewNote": "Note de révision",
+    "noNote": "Aucune note fournie."
+  },
+  "ApplicationQueue": {
+    "statusTabs": "Statut de la candidature",
+    "pending": "En attente",
+    "approved": "Approuvées",
+    "rejected": "Refusées",
+    "loading": "Chargement…",
+    "emptyPending": "Aucune candidature en attente.",
+    "emptyApproved": "Aucune candidature approuvée.",
+    "emptyRejected": "Aucune candidature refusée.",
+    "submitted": "Soumise le {date}",
+    "loadMore": "Voir plus ({shown} sur {total})"
+  },
+  "PlatformAdminPage": {
+    "title": "Administration de la plateforme",
+    "intro": "Examinez les candidatures d'ONG en attente. Seul le portefeuille configuré comme <code>ADMIN_ADDRESS</code> de la plateforme peut agir ici : l'approbation appelle le registre sur la chaîne et enregistre la révision.",
+    "connectPrompt": "Connectez le portefeuille d'administration de la plateforme.",
+    "retry": "Réessayer"
+  },
+  "WithdrawalHistory": {
+    "title": "Historique des transactions",
+    "exportCsv": "Exporter en CSV",
+    "loading": "Chargement des retraits…",
+    "loadError": "Impossible de charger l'historique des retraits. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "empty": "Aucun retrait pour le moment.",
+    "caption": "Historique des retraits, {count, plural, one {# transaction} other {# transactions}}",
+    "date": "Date",
+    "stream": "Flux",
+    "amount": "Montant",
+    "loadMore": "Voir plus"
   }
 }
