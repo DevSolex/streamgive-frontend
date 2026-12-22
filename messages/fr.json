@@ -222,7 +222,8 @@
     "withdrawn": "Retiré",
     "created": "Créé le",
     "lastUpdated": "Dernière mise à jour",
-    "onChainId": "Identifiant on-chain"
+    "onChainId": "Identifiant on-chain",
+    "streamId": "Identifiant du flux"
   },
   "Explorer": {
     "heading": "Découvrir les ONG",
@@ -252,7 +253,9 @@
     "compareEmpty": "Sélectionnez au moins deux ONG à comparer.",
     "compareBack": "Retour à l'explorateur",
     "verification": "Vérification",
-    "notVerified": "Non vérifiée"
+    "notVerified": "Non vérifiée",
+    "backToTop": "Retour en haut",
+    "resultCount": "{count, plural, =0 {Aucune ONG trouvée} one {# ONG trouvée} other {# ONG trouvées}}"
   },
   "Apply": {
     "heading": "Déposer une demande en tant qu'ONG",
@@ -376,7 +379,18 @@
     "contractError7": "Le dépôt est trop faible pour être réparti sur cette durée. Essayez un montant plus élevé ou une durée plus courte.",
     "contractError8": "Cette ONG n'est pas vérifiée et ne peut pas recevoir de dons en flux pour le moment.",
     "contractError9": "Ce jeton n'est pas accepté par le coffre de dons.",
-    "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt."
+    "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt.",
+    "stepsLabel": "Progression de la création du flux",
+    "stepReview": "Vérifier",
+    "stepApprove": "Approuver",
+    "stepSign": "Signer",
+    "stepConfirm": "Confirmer",
+    "stepStatusDone": "terminée",
+    "stepStatusCurrent": "étape en cours",
+    "stepStatusFailed": "échouée",
+    "stepStatusUpcoming": "pas commencée",
+    "stepAnnouncement": "Étape {current} sur {total} : {name}",
+    "stepFailedAnnouncement": "L'étape {current} sur {total} a échoué : {name}"
   },
   "DonateSuccess": {
     "metaTitle": "Flux démarré — {ngoName}",
@@ -390,6 +404,42 @@
     "shareBody": "Partagez le profil de {ngoName} pour que d'autres démarrent leur propre flux.",
     "viewProfile": "Voir le profil de {ngoName}",
     "seeAllStreams": "Voir tous vos flux"
+  },
+  "RouteLoading": {
+    "dashboard": "Vos dons",
+    "ngoAdmin": "Administration de l'ONG",
+    "platformAdmin": "Administration de la plateforme"
+  },
+  "Privacy": {
+    "title": "Politique de confidentialité",
+    "notPublished": "StreamGive n'a pas encore publié de politique de confidentialité.",
+    "dataBeforeCode": "En attendant, voici ce que nous conservons réellement : le frontend ne garde aucune session côté serveur. Les adresses de portefeuille, les candidatures des ONG et les enregistrements de transactions sont gérés par",
+    "dataAfterCode": ", et l'activité de dons et de retraits est elle-même publique sur le réseau Stellar, indépendamment de ce site.",
+    "questions": "Des questions sur le traitement des données ?",
+    "issueLink": "Ouvrir un ticket sur GitHub",
+    "newTabCue": "(s'ouvre dans un nouvel onglet)"
+  },
+  "Terms": {
+    "title": "Conditions d'utilisation",
+    "notPublished": "StreamGive n'a pas encore publié de conditions d'utilisation formelles.",
+    "openSourceBeforeLink": "StreamGive est un logiciel open source (voir",
+    "githubOrg": "l'organisation GitHub",
+    "openSourceAfterLink": ") qui permet aux donateurs de diffuser des fonds vers des ONG vérifiées sur le réseau Stellar. Chaque don, flux et retrait qu'il facilite est une transaction on-chain que vous signez vous-même. Le site est un client du réseau Stellar, pas un dépositaire de vos fonds.",
+    "questions": "Des questions en attendant ?",
+    "issueLink": "Ouvrir un ticket sur GitHub",
+    "newTabCue": "(s'ouvre dans un nouvel onglet)"
+  },
+  "Accessibility": {
+    "title": "Déclaration d'accessibilité",
+    "intro": "StreamGive vise à respecter les Règles pour l'accessibilité des contenus Web (WCAG) 2.1 niveau AA. Le site prend en charge la navigation au clavier, les lecteurs d'écran, la réduction des animations et les thèmes clair, sombre et à contraste élevé.",
+    "limitationsHeading": "Limites connues",
+    "limitationWallet": "Les extensions de portefeuille et leurs fenêtres de signature échappent à notre contrôle et peuvent ne pas être entièrement accessibles.",
+    "limitationTranslations": "Certaines pages traduites peuvent être en retard sur la version anglaise.",
+    "limitationLive": "Les chiffres mis à jour en direct, comme la page d'impact, s'actualisent automatiquement.",
+    "reportHeading": "Signaler un obstacle",
+    "reportBody": "Si vous rencontrez un obstacle d'accessibilité, indiquez-nous la page concernée et la technologie d'assistance que vous utilisez.",
+    "reportLink": "Ouvrir un ticket sur GitHub",
+    "newTabCue": "(s'ouvre dans un nouvel onglet)"
   },
   "Metadata": {
     "title": "StreamGive — Des dons transparents pour les ONG",
@@ -410,6 +460,20 @@
     "ariaLabel": "Copier l’adresse {address}",
     "announceCopied": "Adresse copiée dans le presse-papiers.",
     "announceFailed": "Impossible de copier l’adresse. Copiez-la manuellement."
+  },
+  "RouteError": {
+    "eyebrow": "Une erreur s’est produite",
+    "heading": "Nous avons rencontré un problème inattendu.",
+    "body": "Impossible de charger {subject} pour le moment. Veuillez réessayer ou continuer à explorer StreamGive avec les liens ci-dessus.",
+    "defaultSubject": "cette page",
+    "reference": "Référence de l’erreur :",
+    "retry": "Réessayer"
+  },
+  "Toast": {
+    "dismiss": "Fermer la notification"
+  },
+  "ShareButton": {
+    "share": "Partager"
   },
   "CopyLinkButton": {
     "copy": "Copier le lien",
@@ -436,6 +500,8 @@
   "Faq": {
     "title": "Questions fréquentes",
     "description": "Réponses sur les flux, les frais, l'annulation, les remboursements et les portefeuilles.",
+    "expandAll": "Tout développer",
+    "collapseAll": "Tout réduire",
     "items": [
       {
         "question": "Qu'est-ce qu'un flux ?",
@@ -500,6 +566,38 @@
       "recipient": "Bénéficiaire",
       "actions": "Actions"
     }
+  },
+  "WithdrawButton": {
+    "submitted": "Retrait envoyé — l'affichage ci-dessous peut prendre quelques secondes.",
+    "confirmPrompt": "Retirer {amount} maintenant ?",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "nothing": "Rien à retirer pour l'instant — les fonds s'accumulent pendant que le flux est actif.",
+    "fee": "Frais {fee}",
+    "checking": "Vérification…",
+    "withdrawing": "Retrait en cours…",
+    "withdraw": "Retirer",
+    "loading": "Chargement…"
+  },
+  "EmbedSnippet": {
+    "title": "Intégrez votre widget de don",
+    "intro": "Collez ceci sur votre propre site pour accepter directement des dons en flux. N'appliquez pas d'attribut <code>sandbox</code> restrictif : la connexion du portefeuille nécessite des fenêtres contextuelles et des scripts.",
+    "size": "Taille",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "preset": {
+      "compact": "Compact (300×500)",
+      "standard": "Standard (400×600)",
+      "wide": "Large (600×400)",
+      "custom": "Personnalisé"
+    },
+    "copy": "Copier l'extrait",
+    "copied": "Extrait copié !",
+    "copyFailed": "Échec de la copie",
+    "srCopied": "Extrait copié dans le presse-papiers.",
+    "srError": "Impossible de copier l'extrait. Sélectionnez le texte ci-dessus et copiez-le manuellement.",
+    "preview": "Aperçu",
+    "previewTitle": "Aperçu du widget de don"
   },
   "PlatformAdmin": {
     "title": "Administration de la plateforme",

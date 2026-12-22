@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Suspense, useEffect, useId, useState } from 'react';
 
 import { ConnectWalletPrompt } from '@/components/common/ConnectWalletPrompt';
@@ -12,7 +12,7 @@ import { StreamDetailsModal } from '@/components/streams/StreamDetailsModal';
 import { useWallet } from '@/components/wallet/WalletProvider';
 import { type Stream } from '@/lib/api';
 import { buildDonationHistoryCsv } from '@/lib/csv';
-import { formatTokenAmount, formatTokenTotals, tokenSymbol } from '@/lib/format';
+import { formatDateTime, formatTokenAmount, formatTokenTotals, tokenSymbol } from '@/lib/format';
 import { isEndingSoon } from '@/lib/streamEnd';
 import {
   filterStreams,
@@ -31,6 +31,7 @@ const PAGE_SIZE = 10;
 
 function LiveBalance({ stream }: { stream: Stream }) {
   const t = useTranslations('Dashboard');
+  const locale = useLocale();
   // All rows share one clock instead of each starting its own timer.
   const now = useSharedClock();
   const [helpOpen, setHelpOpen] = useState(false);
@@ -49,7 +50,7 @@ function LiveBalance({ stream }: { stream: Stream }) {
           {t('scheduled')}
         </span>
         <span className="text-xs text-gray-600 dark:text-gray-400">
-          {t('startsOn', { date: new Date(startsAt).toLocaleString() })}
+          {t('startsOn', { date: formatDateTime(new Date(startsAt).toISOString(), locale) })}
         </span>
       </span>
     );

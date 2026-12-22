@@ -19,7 +19,11 @@ export default async function FaqPage() {
       <h1 className="text-2xl font-bold">{t('title')}</h1>
       <p className="mt-2 max-w-2xl text-gray-600 dark:text-gray-400">{t('description')}</p>
       <div className="mt-8 max-w-2xl">
-        <FaqAccordion items={items} />
+        <FaqAccordion
+          items={items}
+          expandAllLabel={t('expandAll')}
+          collapseAllLabel={t('collapseAll')}
+        />
       </div>
     </main>
   );

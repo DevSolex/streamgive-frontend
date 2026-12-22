@@ -1,10 +1,12 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
+import { RetryBlock } from '@/components/common/RetryBlock';
 import { formatAmount } from '@/lib/format';
 import { loadPlatformImpact, type PlatformImpact } from '@/lib/impact';
+import { usePolling } from '@/lib/usePolling';
 import { useSharedClock } from '@/lib/useSharedClock';
 
 // Polling architecture (acknowledged tech debt — see README's Troubleshooting
@@ -40,76 +42,24 @@ export default function ImpactPage() {
   // Incrementing this triggers the effect to remount and retry immediately.
   const [retryCount, setRetryCount] = useState(0);
 
-  useEffect(() => {
-    // Guards every setState below against a tick that is still in flight
-    // (or fires) after the component has unmounted (issue #157): the
-    // interval itself is cleared on cleanup, but a request already in
-    // flight at that moment would otherwise resolve or reject later and
-    // call setImpact/setLoadError on an unmounted component, which React
-    // warns about and which abandons the fetch's own underlying resources.
-    let cancelled = false;
-
-    function refresh() {
-      const controller = new AbortController();
-      loadPlatformImpact(controller.signal)
-        .then((next) => {
-          if (!cancelled) {
-            setImpact(next);
-            setLastUpdated(new Date());
-            setLoadError(false);
-          }
-        })
-        .catch((err: unknown) => {
-          // An aborted fetch (component unmounted mid-request) is not a
-          // real load failure -- the AbortError is expected and must not
-          // flip the error UI on, which a plain catch-all would do.
-          if (!cancelled && !(err instanceof DOMException && err.name === 'AbortError')) {
-            setLoadError(true);
-          }
-        });
-      return controller;
-    }
-
-    let activeController = refresh();
-    let interval: ReturnType<typeof setInterval> | undefined;
-
-    function startPolling() {
-      stopPolling();
-      interval = setInterval(() => {
-        activeController = refresh();
-      }, POLL_INTERVAL_MS);
-    }
-
-    function stopPolling() {
-      if (interval !== undefined) {
-        clearInterval(interval);
-        interval = undefined;
-      }
-    }
-
-    // Pause the interval while the tab is hidden and catch up with one
-    // fetch as soon as it becomes visible again.
-    function handleVisibilityChange() {
-      if (document.visibilityState === 'visible') {
-        activeController = refresh();
-        startPolling();
-      } else {
-        stopPolling();
-      }
-    }
-
-    if (document.visibilityState === 'visible') {
-      startPolling();
-    }
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      cancelled = true;
-      stopPolling();
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      activeController.abort();
-    };
-  }, [retryCount]);
+  // Interval, abort handling and tab visibility live in usePolling. Bumping
+  // retryCount restarts polling, which fetches again straight away.
+  usePolling({
+    fetcher: loadPlatformImpact,
+    intervalMs: POLL_INTERVAL_MS,
+    immediate: true,
+    resetKey: retryCount,
+    onData: (next) => {
+      setImpact(next);
+      setLastUpdated(new Date());
+      setLoadError(false);
+    },
+    // An aborted fetch (component unmounted mid-request) is not a real load
+    // failure and must not flip the error UI on.
+    onError: (_error, aborted) => {
+      if (!aborted) setLoadError(true);
+    },
+  });
 
   return (
     <main id="main" className="px-6 py-16 sm:px-12">

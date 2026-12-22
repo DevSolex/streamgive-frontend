@@ -63,6 +63,7 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLUListElement>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   function toggleCompare(id: string): void {
     setCompareIds((current) => {
@@ -91,6 +92,21 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  // Show the back to top button once the reader has scrolled down a screen.
+  useEffect(() => {
+    function handleScroll(): void {
+      setShowBackToTop(window.scrollY > 400);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  function backToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    searchInputRef.current?.focus({ preventScroll: true });
+  }
 
   const queryString = searchParams.toString();
 
@@ -213,6 +229,10 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
         </p>
       )}
 
+      <p aria-live="polite" className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+        {t('resultCount', { count: filteredNgos.length })}
+      </p>
+
       {filteredNgos.length === 0 ? (
         <p className="mt-8 text-gray-600 dark:text-gray-400">
           {t('noSearchResults', { query: searchQuery.trim() })}
@@ -284,6 +304,16 @@ export function NgoExplorer({ ngos }: { ngos: NgoProfile[] }) {
             {t('loadMore')}
           </button>
         </div>
+      )}
+
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={backToTop}
+          className="fixed bottom-6 right-6 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium shadow hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800"
+        >
+          {t('backToTop')}
+        </button>
       )}
     </>
   );

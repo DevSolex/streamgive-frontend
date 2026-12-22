@@ -7,7 +7,15 @@ export type FaqItem = { question: string; answer: string };
 /** Accordion following the WAI-ARIA disclosure pattern: each question is a
  * button inside a heading, and it controls the answer region below it.
  * Several answers can be open at once. */
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
+export function FaqAccordion({
+  items,
+  expandAllLabel = 'Expand all',
+  collapseAllLabel = 'Collapse all',
+}: {
+  items: FaqItem[];
+  expandAllLabel?: string;
+  collapseAllLabel?: string;
+}) {
   const baseId = useId();
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
 
@@ -23,7 +31,21 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
     });
   }
 
+  const allOpen = items.length > 0 && open.size === items.length;
+
+  function toggleAll() {
+    setOpen(allOpen ? new Set() : new Set(items.map((_, index) => index)));
+  }
+
   return (
+    <>
+    <button
+      type="button"
+      onClick={toggleAll}
+      className="mb-4 rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 dark:border-gray-700 dark:hover:bg-gray-800 dark:focus-visible:ring-teal-400"
+    >
+      {allOpen ? collapseAllLabel : expandAllLabel}
+    </button>
     <div className="divide-y divide-gray-200 border-y border-gray-200 dark:divide-gray-800 dark:border-gray-800">
       {items.map((item, index) => {
         const buttonId = `${baseId}-q${index}`;
@@ -60,5 +82,6 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
         );
       })}
     </div>
+    </>
   );
 }

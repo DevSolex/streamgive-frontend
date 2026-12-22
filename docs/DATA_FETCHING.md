@@ -21,7 +21,7 @@ requests use [src/lib/adminApi.ts](../src/lib/adminApi.ts).
 | `/ngos/[id]/donate/success` | Server, in [the success page](../src/app/ngos/[id]/donate/success/page.tsx) | NGO profile uses 30-second revalidation; a streams fetch checks the supplied stream ID, with no explicit revalidation option. No polling to wait for indexing. |
 | `/embed/[ngoId]` | Server page with a client donation form | [The widget page](../src/app/embed/[ngoId]/page.tsx) loads the NGO profile with 30-second revalidation. Wallet and transaction interactions run in the browser. No API polling. |
 | `/dashboard` | Client, in [the donor dashboard](../src/app/dashboard/page.tsx) | `getStreams({ donor: address })` on wallet connection/change, after stream actions, and every **30 seconds** while the tab is visible. Polling stops when hidden and refreshes immediately when visible again. |
-| `/impact` | Client, in [the impact page](../src/app/impact/page.tsx) | `loadPlatformImpact()` immediately on mount and every **20 seconds**, plus explicit retry. There is no visibility-based pause in this page. |
+| `/impact` | Client, in [the impact page](../src/app/impact/page.tsx) | `loadPlatformImpact()` immediately on mount and every **20 seconds**, plus explicit retry. The interval pauses while the tab is hidden. |
 | `/ngo-admin` | Client, in [the NGO admin page](../src/app/ngo-admin/page.tsx) | `lookupNgoByAddress(address)`, then `getStreams({ ngo: match.id })` for a verified NGO. Runs on wallet connection/change, retry, and after withdrawals. **No timed polling currently.** |
 | `/ngo-admin` withdrawal history | Client, in [WithdrawalHistory](../src/components/ngoAdmin/WithdrawalHistory.tsx) | `getWithdrawals(ngoId)` on mount, NGO ID change, or retry. The parent refresh temporarily unmounts this panel, so it fetches again when remounted after a withdrawal. No timer. |
 | `/apply` | Client, in [the application page](../src/app/apply/page.tsx) | `getApplicationStatus(address)` on wallet connection/change. Registration and application submission happen on user action. No polling. |
@@ -50,6 +50,26 @@ cancellations apply optimistic local updates before refreshing; subsequent
 API results replace them. Rate modification fetches the donor's stream list
 again immediately before computing the new rate. See
 [CONTRACT_CALLS.md](./CONTRACT_CALLS.md) for the transaction flows.
+
+## Polling intervals
+
+Every timer-driven refresh in the browser is listed here. All of them stop
+their interval while the tab is hidden and run one immediate refresh when the
+tab becomes visible again.
+
+| Interval | Where | Why this value | What pauses it | How to change it |
+| --- | --- | --- | --- | --- |
+| **30 s** | `POLL_INTERVAL_MS` in [useDonorStreams.ts](../src/lib/useDonorStreams.ts), used by the donor dashboard | Keeps balances and withdrawn amounts from going stale while the tab stays open. One request (`getStreams({ donor })`) per tick, so it can be fairly frequent. | Hidden tab; no connected wallet (no address, no polling). Unmounting the page or switching wallets clears it and drops in-flight responses. | Edit the constant. Keep it well under the 60 s backend status poll, which is meant to be the slower of the two. |
+| **20 s** | `POLL_INTERVAL_MS` in [the impact page](../src/app/(main)/impact/page.tsx) | There is no push channel (websocket or SSE) from the backend, so "live" totals are simulated by re-fetching on a timer. Each tick costs 1 + N requests (see below), which is why it is not shorter. | Hidden tab; unmounting the page. Retry restarts the effect and fetches at once. | Edit the constant. The "Updates automatically every N seconds" text on the page reads the same constant, so it follows. |
+| **60 s** | `BACKEND_STATUS_POLL_MS` in [BackendStatusNotice.tsx](../src/components/common/BackendStatusNotice.tsx) | The readiness probe hits the database and the Stellar RPC and is rate-limited by the backend, so it is deliberately much slower than the stream poll. | Hidden tab; unmounting the notice. Each check aborts the one before it. | Edit the exported constant. |
+| **1 s** | `TICK_MS` in [useSharedClock.ts](../src/lib/useSharedClock.ts) | Drives the estimated balance and the "time remaining" and "updated ago" text. It makes **no network request**; it only recomputes from the last fetched values. | Hidden tab; no subscribers (the one shared interval is cleared when the last component unsubscribes). | Edit the constant. All consumers share the one timer. |
+
+The NGO and profile fetches that run on the server use a separate
+30-second `revalidate` cache window. That is not a polling interval; see the
+section above.
+
+When a poll fails, the dashboard and impact page keep showing the last data
+they loaded and show a refresh error rather than blanking the list.
 
 ## Known 1+N fetch in platform impact
 

@@ -328,3 +328,85 @@ WCAG 1.4.4 requires that text can be enlarged to 200 % without loss of content o
    - Verify focus returns to the opening trigger when dialogs close.
 3. **Unit & component tests**:
    - When writing component tests in Vitest, assert accessible roles (`getByRole`), labels (`getByLabelText`), focus movement (`toHaveFocus()`), and live region updates.
+
+---
+
+## Screen reader testing checklist
+
+Automated scans and keyboard checks do not tell you what a screen reader actually says. Before merging a change that touches an interactive flow, walk through the flows below with at least one screen reader from the table, and check what you hear against the "Listen for" notes.
+
+### Setup
+
+| Platform | Screen reader | Browser | Start / stop |
+| -------- | ------------- | ------- | ------------ |
+| Windows | NVDA (free) | Firefox or Chrome | `Ctrl + Alt + N` to start, `Insert + Q` to quit |
+| macOS | VoiceOver | Safari | `Cmd + F5` to toggle |
+| iOS | VoiceOver | Safari | Settings > Accessibility > VoiceOver |
+| Android | TalkBack | Chrome | Settings > Accessibility > TalkBack |
+
+Test on the dev server (`npm run dev`, port 3001) against the testnet, and turn the screen reader's speech viewer on if it has one (NVDA: Tools > Speech viewer) so you can read back what was said.
+
+Useful keys:
+
+- **NVDA:** `H` next heading, `K` next link, `B` next button, `F` next form field, `D` next landmark, `Insert + Space` toggles browse and focus mode.
+- **VoiceOver (macOS):** `VO` is `Ctrl + Option`. `VO + Cmd + H` next heading, `VO + U` opens the rotor, `VO + Space` activates.
+- **VoiceOver (iOS) and TalkBack:** swipe right and left to move, double tap to activate. Use the rotor (VoiceOver) or reading controls (TalkBack) to jump by heading or link.
+
+### Every page
+
+- [ ] **Page title.** On load the title is read, for example "Explore NGOs — StreamGive".
+- [ ] **Skip link.** The first `Tab` lands on "Skip to content". Activating it moves focus to the main content, and the next `Tab` does not return to the header.
+- [ ] **Landmarks.** The header, main, and footer are announced as landmarks. There is exactly one main landmark.
+- [ ] **Headings.** Jumping by heading gives one `h1` followed by a logical order with no skipped levels.
+- [ ] **Banners.** If the offline, backend status, or testnet banner is showing, it is announced once and does not trap focus. `role="alert"` banners are read immediately without moving focus.
+- [ ] **Theme and language controls.** The theme toggle and the locale switcher have a name and state ("dark mode, toggle button, pressed"). After switching language, the page language is changed and the next page is read in that language.
+
+### Connect a wallet
+
+- [ ] **Button.** The header wallet button is read as a button with its action ("Connect wallet").
+- [ ] **No wallet installed.** The list of wallets to install is announced when it appears, and every link says which wallet it opens.
+- [ ] **Connecting.** A busy state is announced and the button is not left unnamed.
+- [ ] **Connected.** The address is read in a way that is understandable, with a copy button that names its target. Pressing copy announces "Copied" through the live region without moving focus.
+- [ ] **Wrong network.** A network mismatch warning is announced.
+- [ ] **Protected pages.** Visiting `/dashboard` or `/apply` while disconnected reads the "connect your wallet" prompt, and the connect button in it is reachable by the next `Tab`.
+
+### Browse NGOs (`/ngos`)
+
+- [ ] **Search.** The search field has a label. Typing a query announces the number of results (listen for "N NGOs found" or the empty-state message).
+- [ ] **Sort and filter.** Each select is read with its label and current value, and changing it announces the new result count or order.
+- [ ] **Cards.** Each NGO card reads name, verification status, and a link whose text makes sense out of context, not "Read more".
+- [ ] **Pagination.** Pagination controls state the current page, and the current page is marked.
+- [ ] **Loading.** Skeletons are not read one by one. A single status message is enough.
+
+### Start a stream (`/ngos/[id]/donate`)
+
+- [ ] **Fields.** Amount, token, and duration are each announced with label, current value, and any hint.
+- [ ] **Validation.** Submitting an invalid amount moves focus to, or announces, the error. The message names the field and says how to fix it. The invalid state is read as "invalid entry".
+- [ ] **Rate preview.** When the amount or duration changes, the updated rate is announced politely and without stealing focus.
+- [ ] **Confirmation dialog.** Opening it announces a dialog with its title, and focus moves inside. `Tab` and `Shift + Tab` stay inside until it is closed. `Esc` closes it and focus returns to the button that opened it. The content behind the dialog is not reachable.
+- [ ] **Signing.** While the wallet is signing, a status message tells the user to look at their wallet.
+- [ ] **Result.** Success or failure is announced through a toast or status message without moving focus. The success page has an `h1` and a link to the dashboard.
+
+### Dashboard (`/dashboard`)
+
+- [ ] **Tabs.** The tab list is announced with the selected tab, and arrow keys move between tabs.
+- [ ] **Stream list.** Each stream reads its NGO, token, rate, and balance in a sensible order. Status chips such as "Ending soon" are read as text, not just colour.
+- [ ] **Stream controls.** Top up, modify rate, and cancel each have a name that includes the stream they act on. Disabled controls are read as unavailable.
+- [ ] **Details modal.** The same dialog checks as the confirmation dialog above.
+- [ ] **Live updates.** The page polls in the background. A refresh does not move focus or re-read the whole list, and a failed refresh announces a single status message.
+
+### NGO admin and platform admin
+
+- [ ] **Tables and lists.** Column headers are associated with their cells. Sorting announces the new order.
+- [ ] **Withdraw.** The withdraw button names the stream, and the result is announced.
+- [ ] **Embed snippet.** The size presets are a labelled group and the copy button announces "Copied".
+
+### Toasts
+
+- [ ] **Announcement.** Each toast is announced once when it appears: errors assertively, success and info politely.
+- [ ] **Focus.** A toast never takes focus. Its action link, if it has one, can be reached with `Tab` while the toast is visible.
+- [ ] **Duplicates.** A burst of identical toasts is read as one message with a count, not repeated five times.
+
+### Recording results
+
+In the pull request, note which screen reader and browser you used and list any step that failed, with what you heard against what you expected. Fix real failures in the same pull request or open an issue and link it.
