@@ -347,7 +347,18 @@
     "contractError7": "Le dépôt est trop faible pour être réparti sur cette durée. Essayez un montant plus élevé ou une durée plus courte.",
     "contractError8": "Cette ONG n'est pas vérifiée et ne peut pas recevoir de dons en flux pour le moment.",
     "contractError9": "Ce jeton n'est pas accepté par le coffre de dons.",
-    "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt."
+    "contractError10": "Le solde de votre portefeuille est trop faible pour couvrir ce dépôt.",
+    "stepsLabel": "Progression de la création du flux",
+    "stepReview": "Vérifier",
+    "stepApprove": "Approuver",
+    "stepSign": "Signer",
+    "stepConfirm": "Confirmer",
+    "stepStatusDone": "terminée",
+    "stepStatusCurrent": "étape en cours",
+    "stepStatusFailed": "échouée",
+    "stepStatusUpcoming": "pas commencée",
+    "stepAnnouncement": "Étape {current} sur {total} : {name}",
+    "stepFailedAnnouncement": "L'étape {current} sur {total} a échoué : {name}"
   },
   "DonateSuccess": {
     "metaTitle": "Flux démarré — {ngoName}",
