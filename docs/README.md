@@ -24,6 +24,7 @@ Every guide in the repository, with one line on what it covers.
 - [STATE_ARCHITECTURE](./STATE_ARCHITECTURE.md): the wallet and toast contexts and the signature cache.
 - [STATE_CONVENTIONS](./STATE_CONVENTIONS.md): the loading, empty and error state patterns and wording.
 - [DATA_FETCHING](./DATA_FETCHING.md): server and client data loading, revalidation and polling.
+- [PAGE_API_MAP](./PAGE_API_MAP.md): a table of the API routes and contract calls each page uses and how often it refreshes.
 - [CONTRACT_CALLS](./CONTRACT_CALLS.md): every Soroban contract method the app calls and the UI flow behind it.
 - [adr/](./adr/README.md): accepted architecture decision records and the template for new ones.
 
@@ -44,3 +45,4 @@ Every guide in the repository, with one line on what it covers.
 ## Reference
 
 - [GLOSSARY](./GLOSSARY.md): terms used across the app, such as streams, rates and stroops.
+- [ESTIMATED_BALANCE](./ESTIMATED_BALANCE.md): how the dashboard estimates a live balance, when it clamps or stops, and why it drifts from the chain.
