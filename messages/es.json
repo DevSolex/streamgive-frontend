@@ -124,7 +124,6 @@
     "retry": "Reintentar",
     "emptyBeforeLink": "Aún no has iniciado ningún flujo.",
     "exploreNgos": "Explorar ONG",
-    "emptyAfterLink": ".",
     "refreshError": "No se pudo actualizar. Se muestran los últimos datos cargados.",
     "totalStreams": "{count, plural, one {Flujo total} other {Flujos totales}}",
     "totalCommitted": "Total comprometido",
