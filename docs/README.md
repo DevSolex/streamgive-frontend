@@ -15,6 +15,7 @@ Every guide in the repository, with one line on what it covers.
 - [LOCAL_BACKEND](./LOCAL_BACKEND.md): run the frontend against a local backend and the testnet contracts.
 - [local-backendd](./local-backendd.md): an identical copy of LOCAL_BACKEND.
 - [DEPLOYMENT](./DEPLOYMENT.md): deploy to Vercel or Docker, and the environment variables each needs.
+- [OFFLINE_FALLBACK](./OFFLINE_FALLBACK.md): what the service worker caches, what it never caches, and how to test the offline page.
 - [WALLET_TROUBLESHOOTING](./WALLET_TROUBLESHOOTING.md): fixes for common wallet connection problems.
 - [WALLET_SUPPORT_MATRIX](./WALLET_SUPPORT_MATRIX.md): which wallets the kit offers and what has been tested with each.
 
