@@ -5,6 +5,7 @@ import {
   formatAmountInput,
   formatDate,
   formatDateTime,
+  getAmountErrorReason,
   parseAmount,
   truncateAddress,
 } from './format';
@@ -181,6 +182,37 @@ describe('describeAmountError', () => {
 
   it('returns null for a valid amount', () => {
     expect(describeAmountError('5.5')).toBeNull();
+  });
+});
+
+describe('getAmountErrorReason', () => {
+  it('returns null for an empty input', () => {
+    expect(getAmountErrorReason('')).toBeNull();
+    expect(getAmountErrorReason('   ')).toBeNull();
+  });
+
+  it('returns nonPositive for zero', () => {
+    expect(getAmountErrorReason('0')).toBe('nonPositive');
+    expect(getAmountErrorReason('0.0000000')).toBe('nonPositive');
+  });
+
+  it('returns invalid for a negative amount', () => {
+    expect(getAmountErrorReason('-1')).toBe('invalid');
+    expect(getAmountErrorReason('-5.5')).toBe('invalid');
+  });
+
+  it('returns precision for more than the allowed decimal places', () => {
+    expect(getAmountErrorReason('1.23456789')).toBe('precision');
+  });
+
+  it('respects a custom decimals count', () => {
+    expect(getAmountErrorReason('1.1234567', 6)).toBe('precision');
+    expect(getAmountErrorReason('1.123456', 6)).toBeNull();
+  });
+
+  it('returns null for a valid amount', () => {
+    expect(getAmountErrorReason('5.5')).toBeNull();
+    expect(getAmountErrorReason('10')).toBeNull();
   });
 });
 
