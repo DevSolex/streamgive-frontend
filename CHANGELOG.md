@@ -56,6 +56,8 @@ work to date.
   confirmation step before withdrawing.
 - Status filtering on the donor dashboard stream list, and a live
   estimated balance shown for active streams.
+- NGO comparison page for reviewing multiple NGOs side by side.
+- Public verification page explaining how NGO verification works.
 
 ### Changed
 
