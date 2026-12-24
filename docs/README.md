@@ -36,6 +36,7 @@ Every guide in the repository, with one line on what it covers.
 - [RELEASE](./RELEASE.md): release process and checklist.
 - [EMBED](./EMBED.md): embed the donate widget in an iframe on another site.
 - [I18N](./I18N.md): how translations are wired up and how to add a language.
+- [STREAM_PAUSE](./STREAM_PAUSE.md): backend prerequisites, off-state UI behavior, and how to enable `NEXT_PUBLIC_STREAM_PAUSE_SUPPORTED`.
 
 ## Design and accessibility
 
