@@ -576,6 +576,27 @@
     "withdrawn": "Retirado {amount}",
     "viewDetails": "Ver detalles"
   },
+  "EmbedSnippet": {
+    "title": "Inserta tu widget de donaciones",
+    "intro": "Pega esto en tu propio sitio web para aceptar donaciones en flujo directamente. No apliques un atributo <code>sandbox</code> restrictivo: la conexión de la billetera necesita ventanas emergentes y scripts.",
+    "size": "Tamaño",
+    "width": "Ancho",
+    "height": "Alto",
+    "preset": {
+      "compact": "Compacto (300×500)",
+      "standard": "Estándar (400×600)",
+      "wide": "Ancho (600×400)",
+      "custom": "Personalizado"
+    },
+    "snippetLabel": "Fragmento de código para insertar",
+    "copy": "Copiar fragmento",
+    "copied": "¡Fragmento copiado!",
+    "copyFailed": "Error al copiar",
+    "srCopied": "Fragmento copiado al portapapeles.",
+    "srError": "No se pudo copiar el fragmento. Selecciona el texto de arriba y cópialo manualmente.",
+    "preview": "Vista previa",
+    "previewTitle": "Vista previa del widget de donaciones"
+  },
   "Offline": {
     "title": "Estás sin conexión",
     "description": "Parece que has perdido tu conexión a internet. Algunas funciones pueden no estar disponibles hasta que te reconectes.",
