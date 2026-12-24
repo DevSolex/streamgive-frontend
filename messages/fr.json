@@ -124,7 +124,6 @@
     "retry": "Réessayer",
     "emptyBeforeLink": "Vous n'avez encore lancé aucun flux de dons.",
     "exploreNgos": "Découvrir les ONG",
-    "emptyAfterLink": ".",
     "refreshError": "Impossible d'actualiser — les dernières données chargées sont affichées.",
     "totalStreams": "{count, plural, one {Flux total} other {Flux totaux}}",
     "totalCommitted": "Total engagé",

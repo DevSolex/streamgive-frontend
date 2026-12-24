@@ -124,7 +124,6 @@
     "retry": "Retry",
     "emptyBeforeLink": "You haven't started any streams yet.",
     "exploreNgos": "Explore NGOs",
-    "emptyAfterLink": ".",
     "refreshError": "Couldn't refresh — showing the last numbers we loaded.",
     "totalStreams": "{count, plural, one {Total stream} other {Total streams}}",
     "totalCommitted": "Total committed",
