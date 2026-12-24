@@ -11,6 +11,7 @@ import {
 } from './format';
 import { formatAmount, formatTokenAmount, formatTokenTotals } from './format';
 import { formatEstimatedFee, formatRate, formatRemainingDuration } from './format';
+import { tokenLabel, tokenSymbol } from './format';
 import { getNativeAssetAddress, getUsdcAssetAddress } from './stellar';
 
 describe('formatAmount', () => {
@@ -407,12 +408,8 @@ describe('date formatting', () => {
   });
 
   it('uses the selected locale for date and time in a fixed time zone', () => {
-    expect(formatDateTime(timestamp, 'en-US', { timeZone: 'UTC' })).toBe(
-      '1/15/2026, 12:30:00 AM',
-    );
-    expect(formatDateTime(timestamp, 'es-ES', { timeZone: 'UTC' })).toBe(
-      '15/1/2026, 0:30:00',
-    );
+    expect(formatDateTime(timestamp, 'en-US', { timeZone: 'UTC' })).toBe('1/15/2026, 12:30:00 AM');
+    expect(formatDateTime(timestamp, 'es-ES', { timeZone: 'UTC' })).toBe('15/1/2026, 0:30:00');
   });
 
   it('respects the requested time zone across a date boundary', () => {
@@ -424,12 +421,38 @@ describe('date formatting', () => {
     document.documentElement.lang = 'es-ES';
     try {
       expect(formatDate(timestamp, undefined, { timeZone: 'UTC' })).toBe('15/1/2026');
-      expect(formatDateTime(timestamp, undefined, { timeZone: 'UTC' })).toBe(
-        '15/1/2026, 0:30:00',
-      );
+      expect(formatDateTime(timestamp, undefined, { timeZone: 'UTC' })).toBe('15/1/2026, 0:30:00');
     } finally {
       document.documentElement.lang = previousLocale;
     }
   });
 });
 
+describe('tokenSymbol', () => {
+  it('returns XLM for the native asset', () => {
+    expect(tokenSymbol(getNativeAssetAddress())).toBe('XLM');
+  });
+
+  it('returns USDC for the configured USDC contract', () => {
+    expect(tokenSymbol(getUsdcAssetAddress())).toBe('USDC');
+  });
+
+  it('returns a shortened address for an unknown contract', () => {
+    expect(tokenSymbol('CABCDEFGHIJKLMNOPQRSTUVWXYZ')).toBe('CABC…WXYZ');
+  });
+});
+
+describe('tokenLabel', () => {
+  it('returns XLM for the native asset', () => {
+    expect(tokenLabel(getNativeAssetAddress())).toBe('XLM');
+  });
+
+  it('returns the full address for the configured USDC contract', () => {
+    expect(tokenLabel(getUsdcAssetAddress())).toBe(getUsdcAssetAddress());
+  });
+
+  it('returns the full address for an unknown contract', () => {
+    const unknown = 'CABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    expect(tokenLabel(unknown)).toBe(unknown);
+  });
+});
