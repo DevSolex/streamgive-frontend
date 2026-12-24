@@ -31,7 +31,9 @@ Every guide in the repository, with one line on what it covers.
 ## Features
 
 - [ADMIN_AUTH](./ADMIN_AUTH.md): how admin API requests are authenticated with a signed message.
-- [admin-auth-mock](./admin-auth-mock.md): an identical copy of ADMIN_AUTH.
+- [CSP](./CSP.md): Content Security Policy configuration.
+- [ERROR_REPORTING](./ERROR_REPORTING.md): error reporting setup and usage.
+- [RELEASE](./RELEASE.md): release process and checklist.
 - [EMBED](./EMBED.md): embed the donate widget in an iframe on another site.
 - [I18N](./I18N.md): how translations are wired up and how to add a language.
 
